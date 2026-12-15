@@ -14,6 +14,7 @@ header{position:sticky;top:0;z-index:5;background:#0b0b12eF;backdrop-filter:blur
 button,.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,var(--accent),#ff895d);color:white;font-weight:750;cursor:pointer;transition:.15s}
 button:active{transform:scale(.98)}
 button.secondary{background:var(--panel2);border:1px solid #ffffff18;color:var(--text)}
+button.success-btn{background:linear-gradient(110deg,#16a34a,#22c55e);color:#06210f}
 main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .hero{border-radius:24px;padding:30px;background:linear-gradient(115deg,#35204c,#19223c 60%,#20203a);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;overflow:hidden}
 .hero h1{font-size:clamp(32px,5vw,58px);line-height:1.02;margin:10px 0}.hero p{color:#ded9ed;max-width:560px}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 10px 30px #0008)}
@@ -31,6 +32,28 @@ main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#252538;display:block}.song-info{padding:11px}.song-title{font-weight:750;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta{font-size:12px;color:var(--muted);margin-top:6px}
 .rank{color:#ff8ba6;font-weight:900;margin-right:6px}
 .empty{background:var(--panel);border:1px dashed #ffffff30;border-radius:16px;padding:25px;color:var(--muted);text-align:center}
+
+/* Side Floating Non-Stop Song Box */
+.side-nonstop-box{position:fixed;right:14px;top:42%;transform:translateY(-50%);z-index:12;width:92px;background:linear-gradient(160deg,#2d1944,#181d34);border:1px solid #ff4d7888;border-radius:16px;padding:10px 8px;box-shadow:0 10px 28px #0009;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;cursor:pointer;transition:.2s}
+.side-nonstop-box:hover{transform:translateY(-50%) scale(1.04);border-color:#ff895d}
+.side-nonstop-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff895d);display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 12px #ff4d7855}
+.side-nonstop-label{font-size:11px;font-weight:800;line-height:1.25;color:#fff}
+.side-nonstop-badge{font-size:10px;font-weight:700;color:#86efac;background:#0f2419;border:1px solid #22c55e55;padding:2px 6px;border-radius:999px}
+
+/* Modal for ₹10 QR + Done + Link + Note */
+.nonstop-modal-backdrop{display:none;position:fixed;inset:0;background:#000c;z-index:40;overflow:auto;padding:18px}
+.nonstop-modal-backdrop.open{display:flex;align-items:center;justify-content:center}
+.nonstop-modal{background:#161624;border:1px solid #ffffff26;border-radius:20px;max-width:520px;width:100%;padding:22px;box-shadow:0 18px 45px #000c}
+.nonstop-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nonstop-qr-wrap{margin-top:14px;background:#10111d;border:1px solid #ffffff16;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.nonstop-qr-wrap img{width:190px;height:190px;object-fit:contain;background:#fff;padding:8px;border-radius:12px}
+.done-banner{display:none;margin-top:14px;background:#0d2518;border:1px solid #22c55e88;border-radius:14px;padding:14px}
+.done-banner.show{display:block}
+.done-tag{display:inline-block;background:#22c55e;color:#05200e;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px;letter-spacing:.5px}
+.unlocked-link-btn{display:inline-block;margin-top:10px;padding:11px 16px;border-radius:12px;background:#22c55e;color:#05200e;font-weight:800;text-decoration:none;font-size:14px}
+.guide-note{margin-top:12px;background:#171a2b;border-left:3px solid #8d6bff;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;color:#e6e6f5}
+.guide-note b{color:#ffb2c4}
+
 .release-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
 .release-card{background:var(--panel);border:1px solid #ffffff14;border-radius:18px;padding:20px}
 .release-form{display:grid;gap:10px;margin-top:12px}
@@ -46,11 +69,53 @@ input[type="range"]#seekLine{flex:1;height:6px;accent-color:var(--accent);backgr
 iframe{width:100%;max-width:0;height:0;border:0;position:absolute}
 dialog{background:#171725;color:var(--text);border:1px solid #ffffff25;border-radius:18px;max-width:520px;width:calc(100% - 30px);padding:24px}dialog::backdrop{background:#000b}.dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:650px){.hero{grid-template-columns:1fr;padding:23px}.hero-art{display:none}.nav{padding:13px 16px}main{padding:18px 15px 180px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.song-info{padding:9px}.player-inner{grid-template-columns:1fr}.player-actions{justify-content:space-between}.player-actions button{padding:8px 10px}.player-actions .label{display:none}}
+@media(max-width:650px){.hero{grid-template-columns:1fr;padding:23px}.hero-art{display:none}.nav{padding:13px 16px}main{padding:18px 15px 180px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.song-info{padding:9px}.player-inner{grid-template-columns:1fr}.player-actions{justify-content:space-between}.player-actions button{padding:8px 10px}.player-actions .label{display:none}.side-nonstop-box{right:8px;top:44%;width:78px;padding:8px 6px}}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">ASME <span>Music 🎵</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button><button class="secondary" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button><button class="secondary" id="settingsBtn">⚙ Settings</button></div></div></header>
+<header><div class="nav"><div class="logo">ASME <span>Music 🎵</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="openNonstopModal()">ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)</button><button class="secondary" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button><button class="secondary" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button><button class="secondary" id="settingsBtn">⚙ Settings</button></div></div></header>
+
+<div id="sideNonstopBox" class="side-nonstop-box" role="button" tabindex="0" aria-label="ਨੌਨ ਸਟਾਪ ਸੌਂਗ" onclick="openNonstopModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openNonstopModal();}">
+ <div class="side-nonstop-icon">🎶</div>
+ <div class="side-nonstop-label">ਨੌਨ ਸਟਾਪ ਸੌਂਗ</div>
+ <div id="sideStatusBadge" class="side-nonstop-badge">₹10 QR</div>
+</div>
+
+<div id="nonstopModal" class="nonstop-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nonstopModalTitle">
+ <div class="nonstop-modal">
+  <div class="nonstop-modal-head">
+   <div>
+    <div class="eyebrow">Non-Stop Song Pass</div>
+    <h2 id="nonstopModalTitle" style="margin:4px 0">🎶 ਨੌਨ ਸਟਾਪ ਸੌਂਗ — ₹10</h2>
+   </div>
+   <button type="button" class="secondary" onclick="closeNonstopModal()">✕</button>
+  </div>
+  <p class="meta" style="margin-top:6px">ਇਸ ਲਿੰਕ ਨੂੰ ਓਪਨ ਕਰਕੇ ਤੁਸੀਂ ਨੌਨ-ਸਟਾਪ ਸੌਂਗ ਸੁਣ ਸਕਦੇ ਹੋ, ਪਰ ਇਸ ਦੇ ਲਈ ਤੁਹਾਨੂੰ <b>10 ਰੁਪਏ</b> ਪੇ ਕਰਨਾ ਹੋਵੇਗਾ।</p>
+
+  <div id="qrScanStep" class="nonstop-qr-wrap">
+   <div style="font-weight:800;font-size:15px">₹10 ਸਕੈਨ ਬਾਰ ਕੋਡ (QR Code)</div>
+   <img src="payment-qr.png" alt="₹10 Payment Scan QR Code" onerror="this.alt='payment-qr.png ਫ਼ਾਈਲ GitHub ਵਿੱਚ ਅਪਲੋਡ ਕਰੋ';this.style.height='auto';">
+   <div class="meta">ਆਪਣੇ UPI ਐਪ ਨਾਲ ਇਹ ₹10 ਵਾਲਾ QR ਕੋਡ ਸਕੈਨ ਕਰਕੇ ਪੇਮੈਂਟ ਕਰੋ, ਫਿਰ ਹੇਠਾਂ <b>Done</b> ਦਬਾਓ।</div>
+   <button type="button" id="markDoneBtn" class="success-btn" style="width:100%">Done (₹10 Payment Complete)</button>
+  </div>
+
+  <div id="doneUnlockArea" class="done-banner">
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+    <span class="done-tag">✓ DONE</span>
+    <button type="button" id="lockAgainBtn" class="secondary" style="padding:5px 10px;font-size:11px">Lock Again</button>
+   </div>
+   <div style="margin-top:10px;font-weight:750;color:#86efac">ਪੇਮੈਂਟ ਡਨ ਹੋ ਗਈ ਹੈ! ਤੁਹਾਡਾ ਨੌਨ-ਸਟਾਪ ਸੌਂਗ ਲਿੰਕ ਹੇਠਾਂ ਸ਼ੋਅ ਹੋ ਰਿਹਾ ਹੈ:</div>
+   <a id="unlockedNonstopAnchor" class="unlocked-link-btn" href="https://brave.com/" target="_blank" rel="noopener noreferrer">▶ Open Non-Stop Song Link (https://brave.com/)</a>
+
+   <div class="guide-note">
+    <b>ਨੋਟ — ਲਿੰਕ ਓਪਨ ਕਿਵੇਂ ਕਰਨਾ ਹੈ ਅਤੇ ਸੌਂਗ ਨੌਨ-ਸਟਾਪ ਕਿਵੇਂ ਪਲੇ ਹੋਣਗੇ:</b><br>
+    1. ਲਿੰਕ ਨੂੰ ਕਾਪੀ ਕਰੋ ਅਤੇ ਇਸ ਐਪ ਦੇ ਵਿੱਚ ਆ ਕੇ ਪੇਸਟ ਕਰ ਦਿਓ, ਜਾਂ ਉੱਪਰ ਦਿੱਤੇ ਲਿੰਕ <b>(https://brave.com/)</b> 'ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਇਸ ਨੂੰ ਨਵੇਂ ਟੈਬ/ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਓਪਨ ਕਰੋ।<br>
+    2. ਲਿੰਕ ਓਪਨ ਹੋਣ ਤੋਂ ਬਾਅਦ ਆਪਣੀ ਪਲੇਲਿਸਟ ਜਾਂ ਗਾਣੇ ਚਲਾਓ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ <b>Autoplay / Background / Continuous Play</b> ਚਾਲੂ ਰੱਖੋ ਤਾਂ ਜੋ ਇੱਕ ਗਾਣਾ ਖ਼ਤਮ ਹੁੰਦਿਆਂ ਹੀ ਅਗਲਾ ਗਾਣਾ ਬਿਨਾਂ ਰੁਕੇ ਨੌਨ-ਸਟਾਪ ਪਲੇ ਹੁੰਦਾ ਰਹੇ।
+   </div>
+  </div>
+ </div>
+</div>
+
 <main>
 <section class="hero">
  <div><div class="eyebrow">One place. Every Indian vibe.</div><h1>Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span></h1>
@@ -71,7 +136,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="section-head"><h2 id="sectionTitle">Latest Indian music</h2><small id="updated">Add a YouTube API key in Settings to load songs</small></div>
 <div id="songGrid" class="grid"><div class="empty">Your music feed will appear here.<br><br>Open ⚙ Settings and add a YouTube Data API key to get started.</div></div>
 
-<!-- New Release Submission + WhatsApp QR Inquiry -->
 <section id="newReleaseSection" class="release-qr-grid">
  <div class="release-card">
   <div class="eyebrow">Artist & Label Desk</div>
@@ -151,10 +215,44 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </dialog>
 <script>
 const WHATSAPP_NUMBER="";
+const NONSTOP_SONGS_URL="https://brave.com/";
+const PAY_DONE_KEY="asmeMusicNonstopDone_v2";
 
 let apiKey=localStorage.getItem('asmeMusicApiKey')||'', tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, autoPlay=true, player=null, ready=false, isScrubbing=false, seekTimer=null, searchDebounce=null;
 const CACHE_TTL=6*60*60*1000;
 const $=id=>document.getElementById(id);
+
+function syncNonstopFlowUI(){
+ const isDone=localStorage.getItem(PAY_DONE_KEY)==='1';
+ $('doneUnlockArea').classList.toggle('show',isDone);
+ $('sideStatusBadge').textContent=isDone?'DONE ✓':'₹10 QR';
+ $('unlockedNonstopAnchor').href=NONSTOP_SONGS_URL;
+}
+
+function openNonstopModal(){
+ syncNonstopFlowUI();
+ $('nonstopModal').classList.add('open');
+}
+
+function closeNonstopModal(){
+ $('nonstopModal').classList.remove('open');
+}
+
+$('nonstopModal').addEventListener('click',e=>{
+ if(e.target===$('nonstopModal'))closeNonstopModal();
+});
+
+$('markDoneBtn').addEventListener('click',()=>{
+ localStorage.setItem(PAY_DONE_KEY,'1');
+ syncNonstopFlowUI();
+});
+
+$('lockAgainBtn').addEventListener('click',()=>{
+ localStorage.removeItem(PAY_DONE_KEY);
+ syncNonstopFlowUI();
+});
+
+syncNonstopFlowUI();
 
 const LANG_CONFIG={
  all:{q:'new Indian song official music video -shorts -teaser -trailer -status -ringtone',audio:'hi',must:[],block:[]},
