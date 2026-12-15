@@ -7,23 +7,24 @@
 <title>ASME Music 🎵 — Indian Music Hub</title>
 <style>
 :root{
- --bg:#07131a;
- --panel:#0e202b;
- --panel2:#152c3b;
- --text:#f2fbfd;
- --muted:#97b7c4;
- --accent:#00d4b6;
- --accent2:#38bdf8;
- --gold:#fbbf24;
+ --bg:#080711;
+ --panel:#131124;
+ --panel2:#1b1833;
+ --text:#f7f5ff;
+ --muted:#a69ec7;
+ --accent:#ff4d8d;
+ --accent2:#7c5cff;
+ --gold:#ffb703;
  --ok:#22c55e;
- --border:rgba(148,226,240,0.16)
+ --border:rgba(167,139,250,0.20)
 }
 *{box-sizing:border-box}
 body{
  margin:0;
  background:
-  radial-gradient(circle at 85% -8%,rgba(0,212,182,0.22) 0,transparent 38%),
-  radial-gradient(circle at 10% 12%,rgba(56,189,248,0.14) 0,transparent 34%),
+  radial-gradient(circle at 86% -6%,rgba(255,77,141,0.22) 0,transparent 38%),
+  radial-gradient(circle at 14% 10%,rgba(124,92,255,0.22) 0,transparent 40%),
+  radial-gradient(circle at 50% 75%,rgba(255,183,3,0.06) 0,transparent 45%),
   var(--bg);
  color:var(--text);
  font-family:Inter,system-ui,-apple-system,Arial,sans-serif
@@ -32,9 +33,10 @@ header{
  position:sticky;
  top:0;
  z-index:10;
- background:rgba(7,19,26,0.92);
- backdrop-filter:blur(16px);
- border-bottom:1px solid var(--border)
+ background:rgba(10,8,21,0.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+ box-shadow:0 8px 28px rgba(0,0,0,0.45)
 }
 .nav{
  max-width:1200px;
@@ -52,7 +54,12 @@ header{
  white-space:nowrap;
  flex-shrink:0
 }
-.logo span{color:var(--accent)}
+.logo span{
+ background:linear-gradient(120deg,var(--accent),var(--gold));
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent
+}
 .top-strip{
  display:flex;
  align-items:center;
@@ -80,39 +87,45 @@ button,.btn{
  border:0;
  border-radius:12px;
  padding:11px 16px;
- background:linear-gradient(115deg,var(--accent),var(--accent2));
- color:#04151b;
+ background:linear-gradient(120deg,var(--accent),var(--accent2));
+ color:#ffffff;
  font-weight:800;
  cursor:pointer;
- transition:.15s
+ transition:.18s;
+ box-shadow:0 6px 18px rgba(124,92,255,0.28)
 }
+button:hover{filter:brightness(1.07)}
 button:active{transform:scale(.98)}
 button.secondary{
  background:var(--panel2);
  border:1px solid var(--border);
  color:var(--text);
- font-weight:700
+ font-weight:700;
+ box-shadow:none
 }
+button.secondary:hover{border-color:rgba(255,77,141,0.45)}
 button.success-btn{
  background:linear-gradient(110deg,#16a34a,#22c55e);
- color:#05200e
+ color:#05200e;
+ box-shadow:0 6px 18px rgba(34,197,94,0.25)
 }
 main{max-width:1200px;margin:auto;padding:18px 16px 175px}
 .hero{
- border-radius:22px;
- padding:24px;
- background:linear-gradient(120deg,#0f2a38,#112236 58%,#162c3f);
- border:1px solid var(--border);
+ border-radius:24px;
+ padding:26px;
+ background:linear-gradient(125deg,#1d1438,#161836 55%,#271332);
+ border:1px solid rgba(255,77,141,0.28);
  display:grid;
  grid-template-columns:1.2fr .8fr;
  gap:18px;
  align-items:center;
- overflow:hidden
+ overflow:hidden;
+ box-shadow:0 18px 42px rgba(0,0,0,0.5)
 }
 .hero h1{font-size:clamp(28px,4.6vw,52px);line-height:1.05;margin:8px 0}
-.hero p{color:#cbe4ec;max-width:560px;font-size:14px}
-.hero-art{font-size:84px;text-align:center;filter:drop-shadow(0 10px 26px rgba(0,212,182,0.22))}
-.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.hero p{color:#d8d2f0;max-width:560px;font-size:14px}
+.hero-art{font-size:84px;text-align:center;filter:drop-shadow(0 12px 28px rgba(255,77,141,0.32))}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
 .controls{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0;align-items:center}
 .controls input,.controls select,.field{
  background:var(--panel);
@@ -121,59 +134,63 @@ main{max-width:1200px;margin:auto;padding:18px 16px 175px}
  border-radius:11px;
  padding:11px 12px
 }
+.controls input:focus,.controls select:focus,.field:focus{
+ outline:none;
+ border-color:var(--accent)
+}
 .search-wrap{position:relative;flex:1;min-width:190px;display:flex;align-items:center}
 .search-wrap input{width:100%;padding-right:36px}
-.clear-x{position:absolute;right:8px;background:transparent;border:0;color:var(--muted);padding:4px 8px;font-size:15px}
+.clear-x{position:absolute;right:8px;background:transparent;border:0;color:var(--muted);padding:4px 8px;font-size:15px;box-shadow:none}
 .clear-x:hover{color:var(--text)}
 .tabs{display:flex;gap:8px;overflow:auto;margin:18px 0 14px;padding-bottom:2px}
-.tab{white-space:nowrap;background:var(--panel);border:1px solid var(--border);color:var(--muted)}
-.tab.active{background:rgba(0,212,182,0.16);color:#fff;border-color:var(--accent)}
-.recent-panel{margin-top:22px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px}
+.tab{white-space:nowrap;background:var(--panel);border:1px solid var(--border);color:var(--muted);box-shadow:none}
+.tab.active{background:linear-gradient(120deg,rgba(255,77,141,0.22),rgba(124,92,255,0.24));color:#fff;border-color:var(--accent)}
+.recent-panel{margin-top:22px;background:linear-gradient(160deg,var(--panel),#100e20);border:1px solid var(--border);border-radius:20px;padding:18px}
 .recent-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .recent-head h2{margin:0;font-size:19px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 12px;flex-wrap:wrap}
 .section-head h2{margin:0;font-size:21px}
 .section-head small{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
-.song{background:var(--panel);border:1px solid var(--border);border-radius:15px;overflow:hidden;cursor:pointer;transition:.2s}
-.song:hover{transform:translateY(-3px);border-color:var(--accent)}
-.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#132633;display:block}
+.song{background:linear-gradient(170deg,var(--panel),#0f0d1d);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s}
+.song:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 26px rgba(255,77,141,0.16)}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#19162e;display:block}
 .song-info{padding:11px}
 .song-title{font-weight:750;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{font-size:12px;color:var(--muted);margin-top:6px}
 .rank{color:var(--gold);font-weight:900;margin-right:6px}
-.empty{background:var(--panel);border:1px dashed var(--border);border-radius:15px;padding:22px;color:var(--muted);text-align:center}
+.empty{background:var(--panel);border:1px dashed var(--border);border-radius:16px;padding:22px;color:var(--muted);text-align:center}
 
 /* Side Floating Non-Stop Song Box */
-.side-nonstop-box{position:fixed;right:12px;top:44%;transform:translateY(-50%);z-index:12;width:86px;background:linear-gradient(160deg,#123040,#0c1e2a);border:1px solid var(--accent);border-radius:15px;padding:9px 6px;box-shadow:0 10px 26px rgba(0,0,0,0.55);display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;cursor:pointer;transition:.2s}
+.side-nonstop-box{position:fixed;right:12px;top:44%;transform:translateY(-50%);z-index:12;width:86px;background:linear-gradient(165deg,#24153d,#121024);border:1px solid var(--accent);border-radius:16px;padding:9px 6px;box-shadow:0 12px 28px rgba(0,0,0,0.65);display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;cursor:pointer;transition:.2s}
 .side-nonstop-box:hover{transform:translateY(-50%) scale(1.04);border-color:var(--gold)}
-.side-nonstop-icon{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04151b;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
+.side-nonstop-icon{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--gold));color:#130712;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
 .side-nonstop-label{font-size:10.5px;font-weight:800;line-height:1.2;color:#fff}
-.side-nonstop-badge{font-size:10px;font-weight:800;color:#86efac;background:#092418;border:1px solid rgba(34,197,94,0.4);padding:2px 6px;border-radius:999px}
+.side-nonstop-badge{font-size:10px;font-weight:800;color:#fde68a;background:rgba(255,183,3,0.14);border:1px solid rgba(255,183,3,0.42);padding:2px 6px;border-radius:999px}
 
 /* Modal for ₹10 QR + Done + Link + Note */
-.nonstop-modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:40;overflow:auto;padding:16px}
+.nonstop-modal-backdrop{display:none;position:fixed;inset:0;background:rgba(4,3,10,0.82);z-index:40;overflow:auto;padding:16px}
 .nonstop-modal-backdrop.open{display:flex;align-items:center;justify-content:center}
-.nonstop-modal{background:#0e202b;border:1px solid var(--border);border-radius:20px;max-width:520px;width:100%;padding:20px;box-shadow:0 18px 45px rgba(0,0,0,0.75)}
+.nonstop-modal{background:#131124;border:1px solid var(--border);border-radius:22px;max-width:520px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.8)}
 .nonstop-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.nonstop-qr-wrap{margin-top:14px;background:#08151d;border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.nonstop-qr-wrap{margin-top:14px;background:#0b0917;border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .nonstop-qr-wrap img{width:190px;height:190px;object-fit:contain;background:#fff;padding:8px;border-radius:12px}
 .done-banner{display:none;margin-top:14px;background:#0a2519;border:1px solid rgba(34,197,94,0.55);border-radius:14px;padding:14px}
 .done-banner.show{display:block}
 .done-tag{display:inline-block;background:#22c55e;color:#05200e;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px;letter-spacing:.5px}
 .unlocked-link-btn{display:inline-block;margin-top:10px;padding:11px 16px;border-radius:12px;background:#22c55e;color:#05200e;font-weight:800;text-decoration:none;font-size:14px}
-.guide-note{margin-top:12px;background:#112736;border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;color:#e6f6fa}
+.guide-note{margin-top:12px;background:#19162e;border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;color:#f3effd}
 .guide-note b{color:var(--gold)}
 
 .release-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:16px}
-.release-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px}
+.release-card{background:linear-gradient(165deg,var(--panel),#0f0d1d);border:1px solid var(--border);border-radius:18px;padding:18px}
 .release-form{display:grid;gap:10px;margin-top:12px}
-.qr-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.qr-card{background:linear-gradient(165deg,var(--panel),#0f0d1d);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .qr-card img{width:190px;height:190px;object-fit:contain;background:#fff;padding:8px;border-radius:12px}
-.player{position:fixed;bottom:0;left:0;right:0;z-index:8;background:rgba(7,19,26,0.95);border-top:1px solid var(--border);backdrop-filter:blur(15px);padding:10px 14px}
+.player{position:fixed;bottom:0;left:0;right:0;z-index:8;background:rgba(10,8,21,0.94);border-top:1px solid var(--border);backdrop-filter:blur(18px);padding:10px 14px;box-shadow:0 -10px 30px rgba(0,0,0,0.55)}
 .player-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
 .now{display:flex;align-items:center;gap:10px;min-width:0}
-.now img{width:58px;height:36px;object-fit:cover;border-radius:7px;background:#152c3b}
+.now img{width:58px;height:36px;object-fit:cover;border-radius:7px;background:#1b1833}
 .now-text{min-width:0}
 .now-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 .now-text small{color:var(--muted);font-size:11px}
@@ -184,8 +201,8 @@ main{max-width:1200px;margin:auto;padding:18px 16px 175px}
 .time-txt{font-size:11px;color:var(--muted);min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
 input[type="range"]#seekLine{flex:1;height:6px;accent-color:var(--accent);background:rgba(255,255,255,0.18);border-radius:999px;cursor:pointer;padding:0;border:0}
 iframe{width:100%;max-width:0;height:0;border:0;position:absolute}
-dialog{background:#0e202b;color:var(--text);border:1px solid var(--border);border-radius:18px;max-width:520px;width:calc(100% - 28px);padding:22px}
-dialog::backdrop{background:rgba(0,0,0,0.75)}
+dialog{background:#131124;color:var(--text);border:1px solid var(--border);border-radius:20px;max-width:520px;width:calc(100% - 28px);padding:22px}
+dialog::backdrop{background:rgba(4,3,10,0.78)}
 .dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:650px){
@@ -211,10 +228,64 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  .side-nonstop-icon{width:28px;height:28px;font-size:14px}
  .side-nonstop-label{font-size:9.5px}
 }
+
+.user-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,77,141,0.16);border:1px solid var(--accent);color:#fff;padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.auth-backdrop{display:none;position:fixed;inset:0;background:rgba(4,3,10,0.82);z-index:45;overflow:auto;padding:16px}
+.auth-backdrop.open{display:flex;align-items:center;justify-content:center}
+.auth-card{background:#131124;border:1px solid var(--border);border-radius:22px;max-width:460px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.8)}
+.auth-tabs{display:flex;gap:8px;margin:14px 0}
+.auth-tab{flex:1;padding:9px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--border);color:var(--muted);font-weight:700;font-size:12px;box-shadow:none}
+.auth-tab.active{background:rgba(255,77,141,0.2);color:#fff;border-color:var(--accent)}
+.auth-form{display:grid;gap:10px}
+.auth-note{font-size:12px;color:var(--muted);line-height:1.45;background:#0b0917;border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+
+.lang-picker-wrap{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:3px 7px;flex-shrink:0}
+.lang-picker-icon{font-size:14px;line-height:1;display:inline-flex;align-items:center;user-select:none}
+.lang-picker-wrap select.field{background:transparent;border:0;padding:4px 3px;font-size:12px;border-radius:7px;cursor:pointer}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">ASME <span>Music 🎵</span></div><div class="top-strip"><select id="uiLangSelect" class="field" aria-label="Interface Language"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">हिन्दी</option><option value="en">English</option></select><button class="secondary" id="hdrNonstopBtn" onclick="openNonstopModal()">ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)</button><button class="secondary" id="hdrNewRelBtn" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button><button class="secondary" id="hdrEarnBtn" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button><button class="secondary" id="settingsBtn">⚙ Settings</button></div></div></header>
+<header><div class="nav"><div class="logo">ASME <span>Music 🎵</span></div><div class="top-strip"><div class="lang-picker-wrap" title="Change Language / ਭਾਸ਼ਾ ਬਦਲੋ"><span class="lang-picker-icon" aria-hidden="true">🌐</span><select id="uiLangSelect" class="field" aria-label="Change Language — ਪੰਜਾਬੀ / हिन्दी / English"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">हिन्दी</option><option value="en">English</option></select></div><button class="secondary" id="hdrNonstopBtn" onclick="openNonstopModal()">ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)</button><button class="secondary" id="hdrNewRelBtn" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button><button class="secondary" id="hdrEarnBtn" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button><button class="secondary" id="authBtn" onclick="openAuthModal()">🔐 Login / Sign Up</button><button class="secondary" id="settingsBtn" style="display:none">⚙ Settings</button></div></div></header>
+
+<div id="authModal" class="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+ <div class="auth-card">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+   <div>
+    <div class="eyebrow">ASME Music Account</div>
+    <h2 id="authModalTitle" style="margin:4px 0">ਈਮੇਲ / ਮੋਬਾਈਲ ਲੌਗਇਨ</h2>
+   </div>
+   <button type="button" class="secondary" onclick="closeAuthModal()">✕</button>
+  </div>
+  <div id="authLoggedInBox" style="display:none;margin-top:12px;background:#092418;border:1px solid rgba(34,197,94,0.45);border-radius:14px;padding:14px">
+   <div style="font-weight:800;color:#86efac">✓ ਲੌਗਇਨ ਹੋਇਆ ਹੋਇਆ ਹੈ</div>
+   <div id="authCurrentUserText" class="meta" style="margin-top:4px;color:#e6f6fa"></div>
+   <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+    <button type="button" class="secondary" onclick="logoutUser()">Logout</button>
+    <button type="button" onclick="closeAuthModal()">Continue</button>
+   </div>
+  </div>
+  <div id="authFormsWrap">
+   <div class="auth-tabs">
+    <button type="button" class="auth-tab active" data-authmode="login" onclick="switchAuthMode('login')">Login</button>
+    <button type="button" class="auth-tab" data-authmode="signup" onclick="switchAuthMode('signup')">ਨਵਾਂ ਪਾਸਵਰਡ ਬਣਾਓ</button>
+    <button type="button" class="auth-tab" data-authmode="phone" onclick="switchAuthMode('phone')">ਮੋਬਾਈਲ ਨੰਬਰ</button>
+   </div>
+   <form id="emailAuthForm" class="auth-form">
+    <input class="field" id="authEmail" type="email" placeholder="ਈਮੇਲ ਆਈਡੀ (example@gmail.com) *" required>
+    <input class="field" id="authPassword" type="password" placeholder="ਪਾਸਵਰਡ *" required>
+    <input class="field" id="authPasswordConfirm" type="password" placeholder="ਨਵਾਂ ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਭਰੋ *" style="display:none">
+    <button type="submit" id="emailAuthSubmitBtn">ਲੌਗਇਨ ਕਰੋ</button>
+   </form>
+   <form id="phoneAuthForm" class="auth-form" style="display:none">
+    <input class="field" id="authPhone" type="tel" placeholder="ਮੋਬਾਈਲ ਨੰਬਰ (+919876543210) *" required>
+    <input class="field" id="authPhoneOtp" type="text" placeholder="OTP ਕੋਡ (4-6 ਅੰਕ, ਜਿਵੇਂ 1234)" required>
+    <button type="submit">ਮੋਬਾਈਲ ਨਾਲ ਲੌਗਇਨ ਕਰੋ</button>
+   </form>
+   <p id="authStatusMsg" class="meta" style="margin-top:10px"></p>
+   <div class="auth-note"><b>ਨੋਟ:</b> ਈਮੇਲ ਆਈਡੀ ਅਤੇ ਨਵੇਂ ਪਾਸਵਰਡ ਨਾਲ ਅਕਾਊਂਟ ਬਣਾ ਕੇ ਲੌਗਇਨ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਮੋਬਾਈਲ ਨੰਬਰ ਨਾਲ ਲੌਗਇਨ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਲਈ local demo OTP ਰਾਹੀਂ ਕੰਮ ਕਰਦਾ ਹੈ — ਅਸਲ SMS/OTP ਜਾਂ ਕਈ ਡਿਵਾਈਸਾਂ 'ਤੇ ਪੱਕਾ ਲੌਗਇਨ ਰੱਖਣ ਲਈ Firebase/Backend Auth ਜੋੜਨੀ ਪੈਂਦੀ ਹੈ। API Settings ਸਿਰਫ਼ ਤੁਹਾਡੀ Admin Email ਲਈ ਹੀ ਖੁੱਲ੍ਹੇਗੀ।</div>
+  </div>
+ </div>
+</div>
 
 <!-- Side Floating Small Box with Icon & Label -->
 <div id="sideNonstopBox" class="side-nonstop-box" role="button" tabindex="0" aria-label="ਨੌਨ ਸਟਾਪ ਸੌਂਗ" onclick="openNonstopModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openNonstopModal();}">
@@ -501,7 +572,7 @@ function applyUiLanguage(lang){
  $('hdrNonstopBtn').textContent=t.hdrNonstop;
  $('hdrNewRelBtn').textContent=t.hdrNewRel;
  $('hdrEarnBtn').textContent=t.hdrEarn;
- $('settingsBtn').textContent=t.hdrSettings;
+ $('settingsBtn').textContent=t.hdrSettings; syncAdminSettingsVisibility();
  $('startBtn').textContent=t.startBtn;
  $('searchBox').placeholder=t.searchPh;
  $('searchBtn').textContent=t.searchBtn;
@@ -529,7 +600,25 @@ function applyUiLanguage(lang){
  render();
 }
 
-let apiKey=localStorage.getItem('asmeMusicApiKey')||'', tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, autoPlay=true, player=null, ready=false, isScrubbing=false, seekTimer=null, searchDebounce=null;
+let apiKey=localStorage.getItem('asmeMusicApiKey')||'', tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, autoPlay=false, player=null, ready=false, isScrubbing=false, seekTimer=null, searchDebounce=null;
+
+
+
+function syncAutoPlayWithPayment(){
+ if(!isPaymentDone()){
+  autoPlay=false;
+  if($('autoBtn')){
+   $('autoBtn').textContent='Auto: Locked (₹10)';
+   $('autoBtn').title='₹10 QR ਪੇਮੈਂਟ Done ਹੋਣ ਤੋਂ ਬਾਅਦ ਹੀ Auto Play ਚੱਲੇਗਾ';
+  }
+ }else{
+  autoPlay=true;
+  if($('autoBtn')){
+   $('autoBtn').textContent='Auto: ON';
+   $('autoBtn').title='₹10 ਪੇਮੈਂਟ Done — ਸਾਰੇ ਸੌਂਗ ਆਪਣੇ ਆਪ ਪਲੇ ਹੋਣਗੇ';
+  }
+ }
+}
 const CACHE_TTL=6*60*60*1000;
 const $=id=>document.getElementById(id);
 
@@ -573,7 +662,9 @@ function renderRecent(){
 
 function syncNonstopFlowUI(){
  const isDone=localStorage.getItem(PAY_DONE_KEY)==='1';
+ syncAutoPlayWithPayment();
  const isPaidConfirmed=localStorage.getItem(PAY_CONFIRMED_KEY)==='1';
+ if($('qrScanStep'))$('qrScanStep').style.display=isDone?'none':'flex';
  $('paidConfirmBtn').style.display=(!isDone && !isPaidConfirmed)?'block':'none';
  $('markDoneBtn').style.display=(!isDone && isPaidConfirmed)?'block':'none';
  $('doneUnlockArea').classList.toggle('show',isDone);
@@ -600,13 +691,20 @@ $('paidConfirmBtn').addEventListener('click',()=>{
 });
 
 $('markDoneBtn').addEventListener('click',()=>{
- localStorage.setItem(PAY_DONE_KEY,'1');
+ markPaymentDone();
  syncNonstopFlowUI();
+ if(player && ready && typeof player.getPlayerState==='function'){
+  const st=player.getPlayerState();
+  if(st===YT.PlayerState.ENDED || st===YT.PlayerState.CUED){
+   next();
+  }else if(st===YT.PlayerState.PAUSED){
+   player.playVideo();
+  }
+ }
 });
 
 $('lockAgainBtn').addEventListener('click',()=>{
- localStorage.removeItem(PAY_DONE_KEY);
- localStorage.removeItem(PAY_CONFIRMED_KEY);
+ resetPaymentDone();
  syncNonstopFlowUI();
 });
 
@@ -925,7 +1023,7 @@ function loadCurrent(start){
        startSeekTracker();
       }
       else if(e.data===YT.PlayerState.PAUSED){$('playBtn').textContent='▶';}
-      else if(e.data===YT.PlayerState.ENDED){$('playBtn').textContent='▶';if(autoPlay)next();}
+      else if(e.data===YT.PlayerState.ENDED){$('playBtn').textContent='▶';if(autoPlay && isPaymentDone())next();}
      }
     }
    });
@@ -948,7 +1046,7 @@ function seekBy(sec){
 function next(){if(!queue.length)return;current=(current+1)%queue.length;loadCurrent(true);}
 function prev(){if(!queue.length)return;current=(current-1+queue.length)%queue.length;loadCurrent(true);}
 
-$('settingsBtn').onclick=()=>{$('apiKey').value=apiKey;$('settings').showModal()};
+$('settingsBtn').onclick=()=>{if(!isAdminUser()){alert('ਸਿਰਫ਼ ਐਡਮਿਨ ਈਮੇਲ ('+ADMIN_EMAIL+') ਹੀ API Settings ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ।');return;}$('apiKey').value=apiKey;$('settings').showModal()};
 $('closeSettings').onclick=()=>$('settings').close();
 $('saveSettings').onclick=()=>{apiKey=$('apiKey').value.trim();localStorage.setItem('asmeMusicApiKey',apiKey);$('settings').close();fetchFeed(true)};
 $('refreshBtn').onclick=()=>fetchFeed(true);
@@ -993,7 +1091,17 @@ $('nextBtn').onclick=next;$('prevBtn').onclick=prev;
 $('back10Btn').onclick=()=>seekBy(-10);
 $('fwd10Btn').onclick=()=>seekBy(10);
 $('playBtn').onclick=()=>{if(!player){$('startBtn').click();return;}if(player.getPlayerState()===1){player.pauseVideo();$('playBtn').textContent='▶'}else{player.playVideo();$('playBtn').textContent='Ⅱ'}};
-$('autoBtn').onclick=()=>{autoPlay=!autoPlay;$('autoBtn').textContent='Auto: '+(autoPlay?'ON':'OFF')};
+$('autoBtn').onclick=()=>{
+ if(!isPaymentDone()){
+  autoPlay=false;
+  syncAutoPlayWithPayment();
+  openNonstopModal();
+  return;
+ }
+ autoPlay=!autoPlay;
+ $('autoBtn').textContent='Auto: '+(autoPlay?'ON':'OFF');
+};
+syncAutoPlayWithPayment();
 
 $('seekLine').addEventListener('input',()=>{
  isScrubbing=true;
@@ -1045,7 +1153,205 @@ if(apiKey)fetchFeed(false);
 function openLead(type){$('leadHeading').textContent=type;$('leadStatus').textContent='';$('leadModal').style.display='block';}
 function closeLead(){$('leadModal').style.display='none';}
 $('leadForm').addEventListener('submit',e=>{e.preventDefault();const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');leads.push({type:$('leadHeading').textContent,name:$('leadName').value,phone:$('leadPhone').value,email:$('leadEmail').value,details:$('leadDetails').value,created:new Date().toISOString()});localStorage.setItem('asmeMusicLeads',JSON.stringify(leads));$('leadStatus').textContent='Saved in this browser demo. No email has been sent.';$('leadForm').reset();});
-function openAdmin(){const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');$('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.');$('adminModal').style.display='block';}
+const ADMIN_EMAIL="admin@asmemusic.com"; // ਆਪਣੀ ਐਡਮਿਨ ਈਮੇਲ ਆਈਡੀ ਇੱਥੇ ਲਿਖੋ
+const CURRENT_USER_KEY="asmeMusicCurrentUser_v1";
+const USERS_DB_KEY="asmeMusicUsersDb_v1";
+const GLOBAL_PAY_DONE_KEY="asmeMusicGlobalPayDone_v1";
+
+function getCurrentUser(){
+ try{
+  const u=JSON.parse(localStorage.getItem(CURRENT_USER_KEY)||'null');
+  return u && u.id ? u : null;
+ }catch(e){return null;}
+}
+
+function setCurrentUser(userObj){
+ if(userObj){
+  localStorage.setItem(CURRENT_USER_KEY,JSON.stringify(userObj));
+ }else{
+  localStorage.removeItem(CURRENT_USER_KEY);
+ }
+ syncAuthUI();
+ syncAdminSettingsVisibility();
+ syncNonstopFlowUI();
+}
+
+function isAdminUser(){
+ const u=getCurrentUser();
+ return !!(u && u.type==='email' && String(u.email||'').trim().toLowerCase()===ADMIN_EMAIL.trim().toLowerCase());
+}
+
+function syncAdminSettingsVisibility(){
+ if(!$('settingsBtn'))return;
+ $('settingsBtn').style.display=isAdminUser()?'inline-block':'none';
+}
+
+function getUserPayKey(){
+ const u=getCurrentUser();
+ return u ? ('asmeMusicPayDone_'+encodeURIComponent(u.id)) : 'asmeMusicPayDone_guest';
+}
+
+function isPaymentDone(){
+ return localStorage.getItem(GLOBAL_PAY_DONE_KEY)==='1' || localStorage.getItem(getUserPayKey())==='1';
+}
+
+function markPaymentDone(){
+ localStorage.setItem(GLOBAL_PAY_DONE_KEY,'1');
+ localStorage.setItem(getUserPayKey(),'1');
+}
+
+function resetPaymentDone(){
+ localStorage.removeItem(GLOBAL_PAY_DONE_KEY);
+ localStorage.removeItem(getUserPayKey());
+ localStorage.removeItem(PAY_CONFIRMED_KEY);
+}
+
+function syncAuthUI(){
+ const u=getCurrentUser();
+ const btn=$('authBtn');
+ if(btn){
+  if(u){
+   const label=u.type==='email'?u.email:u.phone;
+   btn.textContent='👤 '+label+(isAdminUser()?' (Admin)':'');
+   btn.className='user-chip';
+  }else{
+   btn.textContent='🔐 Login / Sign Up';
+   btn.className='secondary';
+  }
+ }
+ if($('authLoggedInBox') && $('authFormsWrap') && $('authCurrentUserText')){
+  if(u){
+   $('authLoggedInBox').style.display='block';
+   $('authFormsWrap').style.display='none';
+   $('authCurrentUserText').textContent=(u.type==='email'?'ਈਮੇਲ: '+u.email:'ਮੋਬਾਈਲ: '+u.phone)+(isAdminUser()?' — Admin Access Enabled':'');
+  }else{
+   $('authLoggedInBox').style.display='none';
+   $('authFormsWrap').style.display='block';
+  }
+ }
+}
+
+function openAuthModal(defaultMode='login'){
+ switchAuthMode(defaultMode);
+ $('authStatusMsg').textContent='';
+ syncAuthUI();
+ $('authModal').classList.add('open');
+}
+
+function closeAuthModal(){
+ $('authModal').classList.remove('open');
+}
+
+function logoutUser(){
+ setCurrentUser(null);
+ $('authStatusMsg').textContent='ਤੁਸੀਂ ਲੌਗਆਊਟ ਹੋ ਗਏ ਹੋ।';
+}
+
+function switchAuthMode(mode){
+ document.querySelectorAll('.auth-tab').forEach(b=>b.classList.toggle('active',b.dataset.authmode===mode));
+ const isPhone=mode==='phone';
+ $('emailAuthForm').style.display=isPhone?'none':'grid';
+ $('phoneAuthForm').style.display=isPhone?'grid':'none';
+ if(!isPhone){
+  const isSignup=mode==='signup';
+  $('authPasswordConfirm').style.display=isSignup?'block':'none';
+  $('authPasswordConfirm').required=isSignup;
+  $('authPassword').placeholder=isSignup?'ਨਵਾਂ ਪਾਸਵਰਡ ਰੱਖੋ *':'ਪਾਸਵਰਡ *';
+  $('emailAuthSubmitBtn').textContent=isSignup?'ਨਵਾਂ ਪਾਸਵਰਡ ਸੇਵ ਕਰਕੇ ਲੌਗਇਨ ਕਰੋ':'ਲੌਗਇਨ ਕਰੋ';
+ }
+}
+
+$('authModal').addEventListener('click',e=>{
+ if(e.target===$('authModal'))closeAuthModal();
+});
+
+$('emailAuthForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const email=$('authEmail').value.trim().toLowerCase();
+ const pass=$('authPassword').value;
+ const confirmPass=$('authPasswordConfirm').value;
+ const isSignup=$('authPasswordConfirm').style.display!=='none';
+ if(!email || !pass)return;
+ let users={};
+ try{users=JSON.parse(localStorage.getItem(USERS_DB_KEY)||'{}');}catch(err){users={};}
+
+ if(isSignup){
+  if(pass.length<4){
+   $('authStatusMsg').textContent='ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 4 ਅੱਖਰਾਂ ਦਾ ਨਵਾਂ ਪਾਸਵਰਡ ਰੱਖੋ।';
+   return;
+  }
+  if(pass!==confirmPass){
+   $('authStatusMsg').textContent='ਦੋਵੇਂ ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।';
+   return;
+  }
+  users[email]={email,pass,createdAt:Date.now()};
+  localStorage.setItem(USERS_DB_KEY,JSON.stringify(users));
+  setCurrentUser({id:'email:'+email,type:'email',email});
+  $('authStatusMsg').textContent='ਨਵਾਂ ਪਾਸਵਰਡ ਸੇਵ ਹੋ ਗਿਆ ਅਤੇ ਲੌਗਇਨ ਸਫ਼ਲ ਰਿਹਾ!';
+  setTimeout(closeAuthModal,500);
+ }else{
+  const existing=users[email];
+  if(existing){
+   if(existing.pass!==pass){
+    $('authStatusMsg').textContent='ਗ਼ਲਤ ਪਾਸਵਰਡ! ਜੇ ਨਵਾਂ ਪਾਸਵਰਡ ਰੱਖਣਾ ਹੈ ਤਾਂ "ਨਵਾਂ ਪਾਸਵਰਡ ਬਣਾਓ" ਟੈਬ ਚੁਣੋ।';
+    return;
+   }
+  }else{
+   users[email]={email,pass,createdAt:Date.now()};
+   localStorage.setItem(USERS_DB_KEY,JSON.stringify(users));
+  }
+  setCurrentUser({id:'email:'+email,type:'email',email});
+  $('authStatusMsg').textContent='ਲੌਗਇਨ ਸਫ਼ਲ ਰਿਹਾ!';
+  setTimeout(closeAuthModal,500);
+ }
+});
+
+$('phoneAuthForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const phone=$('authPhone').value.trim();
+ const otp=$('authPhoneOtp').value.trim();
+ if(!phone || otp.length<4){
+  $('authStatusMsg').textContent='ਕਿਰਪਾ ਕਰਕੇ ਮੋਬਾਈਲ ਨੰਬਰ ਅਤੇ ਘੱਟੋ-ਘੱਟ 4 ਅੰਕਾਂ ਦਾ OTP ਭਰੋ।';
+  return;
+ }
+ setCurrentUser({id:'phone:'+phone,type:'phone',phone});
+ $('authStatusMsg').textContent='ਮੋਬਾਈਲ ਨੰਬਰ ਨਾਲ ਲੌਗਇਨ ਸਫ਼ਲ ਰਿਹਾ!';
+ setTimeout(closeAuthModal,500);
+});
+
+function openAdmin(){
+ if(!isAdminUser()){
+  alert('API Settings ਸਿਰਫ਼ ਐਡਮਿਨ ਈਮੇਲ ('+ADMIN_EMAIL+') ਨਾਲ ਲੌਗਇਨ ਕਰਨ \'ਤੇ ਹੀ ਦਿਖੇਗੀ।');
+  openAuthModal('login');
+  return;
+ }
+ const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');
+ $('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><b>Admin Email:</b> '+esc(ADMIN_EMAIL)+'<br><b>API Status:</b> '+(apiKey?'API Key Saved (Hidden from public)':'No API Key Saved')+'<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.')+'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" onclick="document.getElementById(\x27adminModal\x27).style.display=\x27none\x27;document.getElementById(\x27apiKey\x27).value=apiKey;document.getElementById(\x27settings\x27).showModal();">⚙ Open API Settings</button></div>';
+ $('adminModal').style.display='block';
+}
+
+syncAuthUI();
+syncAdminSettingsVisibility();
+  alert('ਐਡਮਿਨ ਮੋਡ ਚਾਲੂ ਹੋ ਗਿਆ ਹੈ! ਹੁਣ ⚙ Settings ਸਿਰਫ਼ ਤੁਹਾਨੂੰ ਦਿਖੇਗੀ।');
+  return true;
+ }
+ alert('ਗ਼ਲਤ PIN! ਸਿਰਫ਼ ਐਡਮਿਨ ਹੀ API ਸੈਟਿੰਗ ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ।');
+ return false;
+}
+
+function lockAdminMode(){
+ localStorage.removeItem(ADMIN_PASS_KEY);
+ syncAdminSettingsVisibility();
+ if($('settings') && $('settings').open)$('settings').close();
+}
+
+function openAdmin(){
+ if(!isAdminUnlocked() && !unlockAdminMode())return;
+ const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');
+ $('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><b>API Status:</b> '+(apiKey?'API Key Saved (Hidden from public)':'No API Key Saved')+'<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.')+'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" onclick="document.getElementById('adminModal').style.display='none';document.getElementById('apiKey').value=apiKey;document.getElementById('settings').showModal();">⚙ Open API Settings</button><button type="button" class="secondary" onclick="lockAdminMode()">🔒 Lock Admin</button></div>';
+ $('adminModal').style.display='block';
+}
+syncAdminSettingsVisibility();
 function exportLeads(){const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');const rows=[['Type','Name','Phone','Email','Details','Created'],...leads.map(x=>[x.type,x.name,x.phone,x.email,x.details,x.created])];const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='asme-music-enquiries.csv';a.click();URL.revokeObjectURL(a.href);}
 </script>
 </body></html>
