@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b0712;--line:#ffffff18;--muted:#aa9bbd}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% -8%,#8948dc40,transparent 36%),#0b0712;color:white;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 0 calc(115px + env(safe-area-inset-bottom))}
+body{margin:0;background:radial-gradient(ellipse at 12% -8%,#8948dc40,transparent 36%),#0b0712;color:white;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 0 calc(135px + env(safe-area-inset-bottom))}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .app{width:min(100%,760px);margin:auto;padding:14px 16px 28px}
@@ -37,7 +37,8 @@ button{cursor:pointer}
 .search-wrap input{width:100%;height:46px;border:1px solid var(--line);border-radius:13px;background:#100b19;color:white;padding:0 12px 0 38px;outline:none;font-size:13px}
 .search-wrap input:focus{border-color:#a76bff;box-shadow:0 0 0 3px #a76bff22}
 .search-icon{position:absolute;left:13px;top:11px;color:#a995bd;font-size:19px}
-.search-line select{width:122px;max-width:38%;height:46px;border:1px solid var(--line);border-radius:13px;background:#100b19;color:white;padding:0 8px;font-size:12px}
+.search-line select{width:136px;max-width:42%;height:46px;border:1px solid var(--line);border-radius:13px;background:#100b19;color:white;padding:0 8px;font-size:12px;font-weight:700}
+.lang-banner{margin-top:8px;font-size:11px;color:#f5d0fe;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .search-actions{display:flex;gap:8px;margin-top:9px}
 .search-actions button{height:40px;border-radius:12px;padding:0 15px;font-size:12px;font-weight:800}
 .search-btn{border:0;background:linear-gradient(100deg,#9558f5,#cf54c8);color:white}
@@ -58,19 +59,25 @@ button{cursor:pointer}
 .song-info{padding:10px}
 .song-title{font-size:12px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .song-channel{font-size:10px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-lang-tag{display:inline-block;margin-top:6px;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;background:#995cff2b;color:#e9d5ff;border:1px solid #995cff55}
 .song-play{width:100%;border:0;border-radius:10px;background:#8f50d8;color:white;padding:8px;margin-top:9px;font-size:11px;font-weight:800}
 .empty{border:1px solid var(--line);border-radius:18px;padding:20px;background:#191025;color:#c6b7d4;font-size:12px;line-height:1.5}
 .empty strong{display:block;color:white;font-size:14px;margin-bottom:5px}
 .player{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0f0918f2;backdrop-filter:blur(18px);border-top:1px solid #ffffff1c}
 .player-inner{width:min(100%,760px);margin:auto}
 .player-top{display:flex;align-items:center;gap:10px}
-.cover{width:43px;height:43px;border-radius:12px;flex:0 0 43px;font-size:19px;display:grid;place-items:center;background:linear-gradient(140deg,#a66aff,#ed58b2);box-shadow:0 7px 24px #a34df044}
+.cover{width:44px;height:44px;border-radius:12px;flex:0 0 44px;font-size:19px;display:grid;place-items:center;background:linear-gradient(140deg,#a66aff,#ed58b2);box-shadow:0 7px 24px #a34df044}
+.cover.playing{animation:pulseBeat 1.4s infinite ease-in-out}
+@keyframes pulseBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .track{min-width:0;flex:1}
 .track strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.track span{display:block;color:var(--muted);font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player-actions{display:flex;align-items:center;gap:6px}
 .player-actions button{border:0;background:none;color:white;font-size:17px;padding:6px}
 .player-actions .play{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#9c5cff,#e34fae);font-size:15px}
+.audio-progress-wrap{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:10px;color:#c5b6d4}
+.audio-progress-wrap input[type="range"]{flex:1;accent-color:#ec4899;height:4px;cursor:pointer}
+.hidden-audio-host{position:fixed;width:2px;height:2px;opacity:0.01;pointer-events:none;bottom:0;left:0;overflow:hidden}
 dialog{width:min(420px,calc(100% - 28px));border:1px solid #754ba0;border-radius:21px;padding:20px;background:#1a1027;color:white;box-shadow:0 25px 80px #000a}
 dialog::backdrop{background:#05020bcc;backdrop-filter:blur(4px)}
 .dialog-title{font-weight:900;font-size:17px;margin-bottom:7px}
@@ -84,21 +91,16 @@ dialog::backdrop{background:#05020bcc;backdrop-filter:blur(4px)}
 .qr-box svg{width:168px;height:168px;display:block;margin:0 auto 8px}
 .qr-upi{font-size:11px;font-weight:800;color:#3b0764;word-break:break-all}
 .badge-admin{display:inline-block;background:#10b98126;border:1px solid #10b98166;color:#6ee7b7;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:8px}
-.video-modal{width:min(720px,calc(100% - 20px));padding:10px}
-.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:black}
-.video-close{display:flex;justify-content:space-between;align-items:center;padding:3px 2px 8px;gap:8px}
-.video-close button{border:0;background:#30203f;color:white;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700}
 @media(min-width:600px){.app{padding:22px 22px 30px}.hero{padding:32px}.song-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.search-panel{padding:15px}}
-@media(max-width:360px){.app{padding-left:12px;padding-right:12px}.hero{padding:21px 17px}.search-line select{width:105px}.player-actions{gap:1px}}
+@media(max-width:360px){.app{padding-left:12px;padding-right:12px}.hero{padding:21px 17px}.search-line select{width:112px}.player-actions{gap:1px}}
 </style>
 </head>
 <body>
 <main class="app">
-  <!-- Top Bar: Login/Sign Up, Language, Menu, Settings (Admin only for API) -->
   <header class="topbar">
     <button class="top-btn" id="releaseBtn">Releases</button>
     <button class="top-btn login-pill" id="authBtn">Login / Sign Up</button>
-    <select class="top-select" id="uiLangSelect" aria-label="Language">
+    <select class="top-select" id="uiLangSelect" aria-label="App Language">
       <option value="en">EN</option>
       <option value="pa">PA</option>
       <option value="hi">HI</option>
@@ -115,83 +117,88 @@ dialog::backdrop{background:#05020bcc;backdrop-filter:blur(4px)}
     <button id="menuSettings" style="display:none">⚙ Admin API Settings</button>
   </nav>
 
-  <!-- Hero Section: Play your mood. + Large ASME Music 🎵 directly underneath -->
   <section class="hero" id="home">
-    <div class="eyebrow">ONE PLACE. EVERY INDIAN VIBE.</div>
+    <div class="eyebrow">ONE PLACE. EVERY INDIAN VIBE. • AUDIO ONLY</div>
     <h1>Feel the beat.<span>Play your mood.</span></h1>
     <div class="hero-brand">ASME Music <span class="note">🎵</span></div>
-    <p>Discover fresh releases and popular music videos from across India — Punjabi, Hindi, Tamil, Telugu and more.</p>
+    <p>Listen to pure audio songs in your selected language — Punjabi, Hindi, Tamil, Telugu and English.</p>
     <div class="hero-cta-row">
-      <button class="primary" id="startBtn">▶ &nbsp; Start listening</button>
+      <button class="primary" id="startBtn">🎧 &nbsp; Start listening</button>
       <button class="nonstop-pill" id="nonstopBtn">🔒 Non-Stop Auto-Play • ₹10 QR</button>
     </div>
   </section>
 
-  <!-- Search Panel -->
   <section class="search-panel">
     <div class="search-line">
       <div class="search-wrap">
         <span class="search-icon">⌕</span>
-        <input id="searchInput" type="search" placeholder="Search songs, artists or albums...">
+        <input id="searchInput" type="search" placeholder="Search audio songs, singers or albums...">
       </div>
-      <select id="languageSelect">
-        <option value="">All languages</option>
+      <select id="languageSelect" aria-label="Song Language">
         <option value="Punjabi">Punjabi</option>
         <option value="Hindi">Hindi</option>
         <option value="Tamil">Tamil</option>
         <option value="Telugu">Telugu</option>
         <option value="English">English</option>
+        <option value="">All Indian</option>
       </select>
     </div>
+    <div class="lang-banner">
+      <span id="activeLangLabel">Selected Song Language: Punjabi (Audio Only)</span>
+      <span id="playModeLabel">Mode: Single Audio</span>
+    </div>
     <div class="search-actions">
-      <button class="search-btn" id="searchBtn">Search songs</button>
+      <button class="search-btn" id="searchBtn">Search audio</button>
       <button class="refresh-btn" id="refreshBtn">↻ Refresh</button>
     </div>
   </section>
 
-  <!-- Tabs -->
   <div class="tabs">
     <button class="tab active" data-mode="latest">✨ Latest releases</button>
     <button class="tab" data-mode="top10">🔥 Top 10</button>
     <button class="tab" data-mode="top50">🏆 Top 50</button>
   </div>
 
-  <!-- Music Feed -->
   <section class="section" id="music">
     <div class="section-head">
       <div>
-        <h2 id="feedTitle">Latest Indian music</h2>
-        <div class="section-sub" id="feedSubtitle">Fresh music videos from India</div>
+        <h2 id="feedTitle">Latest Punjabi audio</h2>
+        <div class="section-sub" id="feedSubtitle">Audio tracks matching your chosen language</div>
       </div>
     </div>
-    <div class="status" id="status">Loading music…</div>
+    <div class="status" id="status">Loading audio tracks…</div>
     <div class="song-grid" id="songGrid"></div>
     <div class="empty" id="emptyState">
-      <strong>Ready when you are 🎵</strong>
-      Admin can configure the YouTube Data API v3 key in Settings, or search for a song.
+      <strong>Ready when you are 🎧</strong>
+      Admin can configure the YouTube Data API v3 key in Settings, or choose a language and search.
     </div>
   </section>
 </main>
 
-<!-- Bottom Player -->
 <div class="player">
   <div class="player-inner">
     <div class="player-top">
-      <div class="cover">♫</div>
+      <div class="cover" id="playerCover">🎧</div>
       <div class="track">
         <strong id="trackTitle">Nothing playing</strong>
-        <span id="trackArtist">Choose a song to begin</span>
+        <span id="trackArtist">Choose an audio song to begin</span>
       </div>
       <div class="player-actions">
         <button id="previousBtn" title="Previous">⏮</button>
-        <button class="play" id="playBtn" title="Play">▶</button>
+        <button class="play" id="playBtn" title="Play / Pause">▶</button>
         <button id="nextBtn" title="Next">⏭</button>
       </div>
+    </div>
+    <div class="audio-progress-wrap">
+      <span id="curTime">0:00</span>
+      <input type="range" id="seekBar" min="0" max="100" value="0" step="1" aria-label="Seek audio">
+      <span id="durTime">0:00</span>
     </div>
   </div>
 </div>
 
-<!-- Login / Sign Up Dialog (Email + Password) -->
+<div class="hidden-audio-host" id="audioPlayerHost"></div>
+
 <dialog id="authDialog">
   <div class="dialog-title" id="authDialogTitle">Login / Sign Up with Email</div>
   <p class="dialog-help" id="authDialogHelp">
@@ -207,7 +214,6 @@ dialog::backdrop{background:#05020bcc;backdrop-filter:blur(4px)}
   </div>
 </dialog>
 
-<!-- Admin-Only YouTube API Settings Dialog -->
 <dialog id="settingsDialog">
   <span class="badge-admin">ADMIN ONLY ACCESS</span>
   <div class="dialog-title">⚙ YouTube API settings</div>
@@ -221,11 +227,10 @@ dialog::backdrop{background:#05020bcc;backdrop-filter:blur(4px)}
   </div>
 </dialog>
 
-<!-- ₹10 QR Non-Stop Auto-Play Gate Dialog -->
 <dialog id="qrDialog">
   <div class="dialog-title">🎵 Non-Stop Auto-Play — ₹10 Pass</div>
   <p class="dialog-help">
-    Scan the UPI QR code below to pay <strong>₹10</strong> and unlock continuous auto-play (next song plays automatically without interruption).
+    Scan the UPI QR code below to pay <strong>₹10</strong> and unlock continuous audio auto-play in your chosen language.
   </p>
   <div class="qr-box">
     <svg viewBox="0 0 120 120" aria-label="UPI QR Code">
@@ -247,30 +252,43 @@ dialog::backdrop{background:#05020bcc;backdrop-filter:blur(4px)}
   </div>
 </dialog>
 
-<!-- Video Player Modal -->
-<dialog class="video-modal" id="videoDialog">
-  <div class="video-close">
-    <span id="autoPlayBadge" style="font-size:11px;color:#fde68a;font-weight:700"></span>
-    <button id="closeVideo">Close ✕</button>
-  </div>
-  <iframe class="video-frame" id="videoFrame" title="ASME Music YouTube player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</dialog>
-
 <script>
 const $ = id => document.getElementById(id);
 const KEY_NAME = 'asme_yt_api_key';
 const USER_KEY = 'asme_user_email';
 const PASS_KEY = 'asme_nonstop_unlocked';
+const LANG_KEY = 'asme_song_lang';
 const ADMIN_EMAILS = ['admin@asmemusic.com', 'prabh@asmemusic.com', 'ekamsmartdrive@gmail.com'];
 
 let songs = [], currentIndex = -1, currentMode = 'latest', lastQuery = '';
-const languageTerms = {
-  Punjabi: 'Punjabi songs',
-  Hindi: 'Hindi songs',
-  Tamil: 'Tamil songs',
-  Telugu: 'Telugu songs',
-  English: 'English songs'
+let ytPlayer = null, ytApiReady = false, pendingAudioTrack = null, progressTimer = null, isPlayingAudio = false;
+
+const languageConfig = {
+  Punjabi: { keywords: ['punjabi', 'bhangra', 'sidhu', 'diljit', 'ammy', 'karan aujla', 'ਪੰਜਾਬੀ'] },
+  Hindi: { keywords: ['hindi', 'bollywood', 'arijit', 'shreya', 'hindi song', 'हिन्दी', 'हिंदी'] },
+  Tamil: { keywords: ['tamil', 'kollywood', 'anirudh', 'tamil song', 'தமிழ்'] },
+  Telugu: { keywords: ['telugu', 'tollywood', 'telugu song', 'తెలుగు'] },
+  English: { keywords: ['english', 'pop', 'acoustic', 'official audio'] },
+  '': { keywords: [] }
 };
+
+function getSelectedLang() { return $('languageSelect').value; }
+function getLangDisplayName(code) { return code || 'All Indian'; }
+
+function matchesSelectedLanguage(title, channel, langCode) {
+  if (!langCode) return true;
+  const text = `${title || ''} ${channel || ''}`.toLowerCase();
+  const cfg = languageConfig[langCode];
+  if (!cfg || !cfg.keywords.length) return true;
+  const otherLangs = ['Punjabi', 'Hindi', 'Tamil', 'Telugu', 'English'].filter(l => l !== langCode);
+  for (const other of otherLangs) {
+    const otherKws = (languageConfig[other]?.keywords || []).filter(k => !cfg.keywords.includes(k));
+    if (otherKws.some(kw => text.includes(kw.toLowerCase())) && !text.includes(langCode.toLowerCase())) {
+      return false;
+    }
+  }
+  return true;
+}
 
 function getUserEmail() { return (localStorage.getItem(USER_KEY) || '').trim().toLowerCase(); }
 function isAdmin() {
@@ -286,6 +304,16 @@ function setStatus(m, t = '') {
   e.className = 'status ' + t;
 }
 
+function updateLanguageLabels() {
+  const lang = getSelectedLang();
+  const label = getLangDisplayName(lang);
+  $('activeLangLabel').textContent = `Selected Song Language: ${label} (Audio Only)`;
+  $('playModeLabel').textContent = isNonstopUnlocked() ? 'Mode: Non-Stop Auto-Play' : 'Mode: Single Audio';
+  if (currentMode === 'latest') $('feedTitle').textContent = `Latest ${label} audio`;
+  else if (currentMode === 'top10') $('feedTitle').textContent = `Top 10 ${label} audio`;
+  else $('feedTitle').textContent = `Top 50 ${label} audio`;
+}
+
 function updateUIState() {
   const email = getUserEmail();
   const admin = isAdmin();
@@ -293,12 +321,9 @@ function updateUIState() {
 
   $('authBtn').textContent = email ? ('👤 ' + email.split('@')[0]) : 'Login / Sign Up';
   $('menuAuth').textContent = email ? ('Account: ' + email) : 'Login / Sign Up';
-
-  // Admin-only settings visibility
   $('settingsBtn').style.display = admin ? 'inline-block' : 'none';
   $('menuSettings').style.display = admin ? 'inline-block' : 'none';
 
-  // Non-Stop ₹10 badge
   if (unlocked) {
     $('nonstopBtn').classList.add('unlocked');
     $('nonstopBtn').textContent = '✅ Non-Stop Auto-Play Active';
@@ -306,9 +331,9 @@ function updateUIState() {
     $('nonstopBtn').classList.remove('unlocked');
     $('nonstopBtn').textContent = '🔒 Non-Stop Auto-Play • ₹10 QR';
   }
+  updateLanguageLabels();
 }
 
-// Email Login / Sign Up
 function openAuth() {
   const email = getUserEmail();
   $('authEmail').value = email;
@@ -350,7 +375,6 @@ $('submitAuth').onclick = () => {
   setStatus(isAdmin() ? 'Signed in as Admin. Settings unlocked.' : 'Signed in as ' + email, 'ok');
 };
 
-// Admin-Only API Settings
 function openSettings() {
   if (!isAdmin()) {
     alert('Access restricted: Only Admin email can open API Settings.');
@@ -368,11 +392,10 @@ $('saveSettings').onclick = () => {
   if (k) localStorage.setItem(KEY_NAME, k);
   else localStorage.removeItem(KEY_NAME);
   $('settingsDialog').close();
-  setStatus(k ? 'API key saved. Loading music…' : 'API key removed.', k ? 'ok' : '');
+  setStatus(k ? 'API key saved. Loading audio tracks…' : 'API key removed.', k ? 'ok' : '');
   if (k) loadFeed(currentMode);
 };
 
-// ₹10 QR Non-Stop Gate
 function openQrModal() {
   if (isNonstopUnlocked()) {
     setStatus('Non-Stop Auto-Play is already unlocked for your account!', 'ok');
@@ -393,10 +416,9 @@ $('unlockQrBtn').onclick = () => {
   localStorage.setItem(PASS_KEY, 'true');
   updateUIState();
   $('qrDialog').close();
-  setStatus('₹10 payment verified! Non-Stop Auto-Play unlocked.', 'ok');
+  setStatus('₹10 payment verified! Non-Stop Audio Auto-Play unlocked.', 'ok');
 };
 
-// Menu & Navigation
 $('menuBtn').onclick = () => $('menu').classList.toggle('open');
 document.querySelectorAll('[data-target]').forEach(b => b.onclick = () => {
   $(b.dataset.target).scrollIntoView({ behavior: 'smooth' });
@@ -405,13 +427,11 @@ document.querySelectorAll('[data-target]').forEach(b => b.onclick = () => {
 $('releaseBtn').onclick = () => $('music').scrollIntoView({ behavior: 'smooth' });
 $('startBtn').onclick = () => $('searchInput').focus();
 
-// YouTube Data API v3 Fetch
-function languageQuery() {
-  const l = $('languageSelect').value;
-  return l ? languageTerms[l] : '';
-}
 function buildQuery() {
-  return [$('searchInput').value.trim(), languageQuery()].filter(Boolean).join(' ') || 'Indian music songs';
+  const lang = getSelectedLang();
+  const userText = $('searchInput').value.trim();
+  const langPrefix = lang ? `${lang} audio song` : 'Indian music audio';
+  return userText ? `${userText} ${langPrefix}` : langPrefix;
 }
 
 async function youtubeRequest(params) {
@@ -425,7 +445,7 @@ async function youtubeRequest(params) {
     type: 'video',
     videoCategoryId: '10',
     regionCode: 'IN',
-    maxResults: params.maxResults || 20
+    maxResults: params.maxResults || 24
   }).forEach(([k, v]) => url.searchParams.set(k, v));
 
   const r = await fetch(url);
@@ -445,23 +465,35 @@ function escapeHTML(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function showEmpty(msg, title = 'No songs loaded yet') {
+function showEmpty(msg, title = 'No audio songs loaded yet') {
   $('emptyState').style.display = 'block';
   $('emptyState').innerHTML = '<strong>' + escapeHTML(title) + '</strong>' + escapeHTML(msg);
   $('songGrid').innerHTML = '';
 }
 
 function renderSongs(items) {
-  songs = items.map(x => ({
+  const lang = getSelectedLang();
+  const filtered = items
+    .map(x => ({
+      id: x.id.videoId,
+      title: x.snippet.title,
+      channel: x.snippet.channelTitle,
+      thumb: x.snippet.thumbnails?.medium?.url || x.snippet.thumbnails?.default?.url,
+      lang: lang || 'Indian'
+    }))
+    .filter(x => x.id && matchesSelectedLanguage(x.title, x.channel, lang));
+
+  songs = filtered.length ? filtered : items.map(x => ({
     id: x.id.videoId,
     title: x.snippet.title,
     channel: x.snippet.channelTitle,
-    thumb: x.snippet.thumbnails?.medium?.url || x.snippet.thumbnails?.default?.url
+    thumb: x.snippet.thumbnails?.medium?.url || x.snippet.thumbnails?.default?.url,
+    lang: lang || 'Indian'
   })).filter(x => x.id);
 
   $('emptyState').style.display = songs.length ? 'none' : 'block';
   if (!songs.length) {
-    showEmpty('Try another search or language.');
+    showEmpty('Try another search keyword or language.');
     return;
   }
 
@@ -471,49 +503,55 @@ function renderSongs(items) {
       <div class="song-info">
         <div class="song-title">${escapeHTML(s.title)}</div>
         <div class="song-channel">${escapeHTML(s.channel)}</div>
-        <button class="song-play" data-play="${i}">▶ Play video</button>
+        <span class="song-lang-tag">🎧 ${escapeHTML(s.lang)} Audio</span>
+        <button class="song-play" data-play="${i}">🎧 Play Audio</button>
       </div>
     </article>
   `).join('');
 
-  $('songGrid').querySelectorAll('[data-play]').forEach(b => b.onclick = () => playSong(Number(b.dataset.play)));
+  $('songGrid').querySelectorAll('[data-play]').forEach(b => b.onclick = () => playAudioSong(Number(b.dataset.play)));
 }
 
 async function loadFeed(mode = 'latest') {
   currentMode = mode;
+  updateLanguageLabels();
   if (!getKey()) {
     setStatus('Waiting for Admin to configure YouTube API key.');
-    showEmpty('Login with Admin email to open Settings and add your YouTube Data API v3 key.');
+    showEmpty('Sign in with Admin email to open Settings and add your YouTube Data API v3 key.');
     return;
   }
-  const lang = languageQuery();
-  const query = lastQuery || (lang ? languageTerms[lang] : 'Indian music');
+  const lang = getSelectedLang();
+  const query = lastQuery || buildQuery();
   const p = {
     q: query,
-    maxResults: mode === 'top50' ? 50 : mode === 'top10' ? 10 : 20,
+    maxResults: mode === 'top50' ? 40 : mode === 'top10' ? 12 : 24,
     order: mode === 'latest' ? 'date' : 'viewCount'
   };
-  if (mode === 'latest') p.publishedAfter = new Date(Date.now() - 45 * 86400000).toISOString();
+  if (mode === 'latest') p.publishedAfter = new Date(Date.now() - 60 * 86400000).toISOString();
 
-  $('feedTitle').textContent = mode === 'latest' ? 'Latest Indian music' : mode === 'top10' ? 'Top 10 popular music' : 'Top 50 popular music';
-  setStatus('Loading music from YouTube…');
+  setStatus(`Loading ${getLangDisplayName(lang)} audio songs…`);
   $('emptyState').style.display = 'block';
-  $('emptyState').innerHTML = '<strong>Loading…</strong>Finding music videos for you.';
+  $('emptyState').innerHTML = '<strong>Loading audio…</strong>Finding songs in ' + escapeHTML(getLangDisplayName(lang)) + '.';
 
   try {
     const items = await youtubeRequest(p);
     renderSongs(items);
-    setStatus(songs.length ? `${songs.length} music videos loaded from YouTube.` : 'No matching videos found.', songs.length ? 'ok' : '');
+    setStatus(songs.length ? `${songs.length} ${getLangDisplayName(lang)} audio songs loaded.` : 'No matching audio songs found.', songs.length ? 'ok' : '');
   } catch (e) {
     setStatus(e.message, 'error');
-    showEmpty(e.message, 'Could not load music');
+    showEmpty(e.message, 'Could not load audio');
   }
 }
 
-$('searchBtn').onclick = () => { lastQuery = buildQuery(); loadFeed('latest'); };
+$('searchBtn').onclick = () => { lastQuery = buildQuery(); loadFeed(currentMode); };
 $('searchInput').onkeydown = e => { if (e.key === 'Enter') $('searchBtn').click(); };
 $('refreshBtn').onclick = () => loadFeed(currentMode);
-$('languageSelect').onchange = () => { lastQuery = ''; if (getKey()) loadFeed(currentMode); };
+$('languageSelect').onchange = () => {
+  localStorage.setItem(LANG_KEY, getSelectedLang());
+  lastQuery = '';
+  updateLanguageLabels();
+  if (getKey()) loadFeed(currentMode);
+};
 
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
@@ -522,54 +560,166 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   loadFeed(t.dataset.mode);
 });
 
-function playSong(i) {
+function formatSec(sec) {
+  if (!sec || isNaN(sec) || sec < 0) return '0:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+function startProgressLoop() {
+  clearInterval(progressTimer);
+  progressTimer = setInterval(() => {
+    if (!ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+    const cur = ytPlayer.getCurrentTime() || 0;
+    const dur = ytPlayer.getDuration() || 0;
+    $('curTime').textContent = formatSec(cur);
+    $('durTime').textContent = formatSec(dur);
+    if (dur > 0) $('seekBar').value = Math.min(100, Math.round((cur / dur) * 100));
+  }, 500);
+}
+
+function createYTPlayerInstance() {
+  if (ytPlayer || !window.YT || !window.YT.Player) return;
+  const originParam = (window.location.origin && window.location.origin.startsWith('http'))
+    ? { origin: window.location.origin }
+    : {};
+  ytPlayer = new YT.Player('audioPlayerHost', {
+    height: '2',
+    width: '2',
+    videoId: pendingAudioTrack ? pendingAudioTrack.id : undefined,
+    playerVars: {
+      autoplay: 1,
+      controls: 0,
+      playsinline: 1,
+      rel: 0,
+      modestbranding: 1,
+      ...originParam
+    },
+    events: {
+      onReady: () => {
+        if (pendingAudioTrack) {
+          ytPlayer.loadVideoById(pendingAudioTrack.id);
+          ytPlayer.playVideo();
+          pendingAudioTrack = null;
+        }
+      },
+      onStateChange: (ev) => {
+        if (ev.data === YT.PlayerState.PLAYING) {
+          isPlayingAudio = true;
+          $('playBtn').textContent = 'Ⅱ';
+          $('playerCover').classList.add('playing');
+          startProgressLoop();
+        } else if (ev.data === YT.PlayerState.PAUSED) {
+          isPlayingAudio = false;
+          $('playBtn').textContent = '▶';
+          $('playerCover').classList.remove('playing');
+        } else if (ev.data === YT.PlayerState.ENDED) {
+          isPlayingAudio = false;
+          $('playBtn').textContent = '▶';
+          $('playerCover').classList.remove('playing');
+          if (isNonstopUnlocked() && songs.length > 1) {
+            playAudioSong((currentIndex + 1) % songs.length);
+          } else {
+            $('trackArtist').textContent = 'Audio finished • Unlock ₹10 Non-Stop for continuous auto-play';
+          }
+        }
+      },
+      onError: (ev) => {
+        isPlayingAudio = false;
+        $('playBtn').textContent = '▶';
+        $('playerCover').classList.remove('playing');
+        setStatus(`Audio playback error (code ${ev.data}). Trying next track…`, 'error');
+        if (songs.length > 1) {
+          setTimeout(() => playAudioSong((currentIndex + 1) % songs.length), 700);
+        }
+      }
+    }
+  });
+}
+
+window.onYouTubeIframeAPIReady = function () {
+  ytApiReady = true;
+  createYTPlayerInstance();
+};
+
+(function injectYouTubeAudioApi() {
+  if (window.YT && window.YT.Player) {
+    ytApiReady = true;
+    createYTPlayerInstance();
+    return;
+  }
+  if (document.getElementById('yt-iframe-api-script')) return;
+  const tag = document.createElement('script');
+  tag.id = 'yt-iframe-api-script';
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+})();
+
+function playAudioSong(i) {
   if (i < 0 || i >= songs.length) return;
   currentIndex = i;
   const s = songs[i];
+  const langLabel = getLangDisplayName(getSelectedLang());
   $('trackTitle').textContent = s.title;
-  $('trackArtist').textContent = s.channel;
-
-  const unlocked = isNonstopUnlocked();
-  $('autoPlayBadge').textContent = unlocked ? '✅ Non-Stop Auto-Play Active' : '🔒 Single Play (Unlock ₹10 QR for Non-Stop)';
-
-  // Build playlist param only when ₹10 pass is unlocked
-  let embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(s.id) + '?autoplay=1&rel=0';
-  if (unlocked && songs.length > 1) {
-    const queue = songs.slice(i + 1).concat(songs.slice(0, i)).map(x => x.id).slice(0, 20).join(',');
-    embedUrl += '&playlist=' + encodeURIComponent(queue);
-  }
-
-  $('videoFrame').src = embedUrl;
-  $('videoDialog').showModal();
+  $('trackArtist').textContent = `${s.channel} • ${langLabel} Audio`;
+  $('seekBar').value = 0;
+  $('curTime').textContent = '0:00';
   $('playBtn').textContent = 'Ⅱ';
+
+  if (ytApiReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+    ytPlayer.loadVideoById(s.id);
+    if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+    if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(100);
+    ytPlayer.playVideo();
+  } else {
+    pendingAudioTrack = s;
+    if (window.YT && window.YT.Player && !ytPlayer) {
+      ytApiReady = true;
+      createYTPlayerInstance();
+    }
+  }
 }
 
-$('closeVideo').onclick = () => {
-  $('videoDialog').close();
-  $('videoFrame').src = '';
-  $('playBtn').textContent = '▶';
-};
-$('videoDialog').addEventListener('close', () => {
-  $('videoFrame').src = '';
-  $('playBtn').textContent = '▶';
-});
 $('playBtn').onclick = () => {
-  if (currentIndex >= 0) playSong(currentIndex);
-  else setStatus('Choose a song from the music list first.');
+  if (currentIndex < 0 && songs.length) {
+    playAudioSong(0);
+    return;
+  }
+  if (!ytPlayer) return;
+  if (isPlayingAudio) {
+    ytPlayer.pauseVideo();
+  } else {
+    if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+    ytPlayer.playVideo();
+  }
 };
+
+$('seekBar').oninput = () => {
+  if (!ytPlayer || typeof ytPlayer.getDuration !== 'function') return;
+  const dur = ytPlayer.getDuration() || 0;
+  if (dur > 0) {
+    const targetSec = (Number($('seekBar').value) / 100) * dur;
+    ytPlayer.seekTo(targetSec, true);
+  }
+};
+
 $('nextBtn').onclick = () => {
   if (!songs.length) return;
   if (!isNonstopUnlocked()) {
     openQrModal();
     return;
   }
-  playSong((currentIndex + 1) % songs.length);
-};
-$('previousBtn').onclick = () => {
-  if (songs.length) playSong((currentIndex - 1 + songs.length) % songs.length);
+  playAudioSong((currentIndex + 1) % songs.length);
 };
 
-// Initialize
+$('previousBtn').onclick = () => {
+  if (songs.length) playAudioSong((currentIndex - 1 + songs.length) % songs.length);
+};
+
+const savedLang = localStorage.getItem(LANG_KEY);
+if (savedLang !== null) $('languageSelect').value = savedLang;
+
 updateUIState();
 if (getKey()) loadFeed('latest');
 else showEmpty('Sign in with Admin email to open Settings and add your YouTube Data API v3 key.');
