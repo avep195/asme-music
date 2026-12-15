@@ -1332,26 +1332,6 @@ function openAdmin(){
 
 syncAuthUI();
 syncAdminSettingsVisibility();
-  alert('ਐਡਮਿਨ ਮੋਡ ਚਾਲੂ ਹੋ ਗਿਆ ਹੈ! ਹੁਣ ⚙ Settings ਸਿਰਫ਼ ਤੁਹਾਨੂੰ ਦਿਖੇਗੀ।');
-  return true;
- }
- alert('ਗ਼ਲਤ PIN! ਸਿਰਫ਼ ਐਡਮਿਨ ਹੀ API ਸੈਟਿੰਗ ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ।');
- return false;
-}
-
-function lockAdminMode(){
- localStorage.removeItem(ADMIN_PASS_KEY);
- syncAdminSettingsVisibility();
- if($('settings') && $('settings').open)$('settings').close();
-}
-
-function openAdmin(){
- if(!isAdminUnlocked() && !unlockAdminMode())return;
- const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');
- $('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><b>API Status:</b> '+(apiKey?'API Key Saved (Hidden from public)':'No API Key Saved')+'<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.')+'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" onclick="document.getElementById('adminModal').style.display='none';document.getElementById('apiKey').value=apiKey;document.getElementById('settings').showModal();">⚙ Open API Settings</button><button type="button" class="secondary" onclick="lockAdminMode()">🔒 Lock Admin</button></div>';
- $('adminModal').style.display='block';
-}
-syncAdminSettingsVisibility();
 function exportLeads(){const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');const rows=[['Type','Name','Phone','Email','Details','Created'],...leads.map(x=>[x.type,x.name,x.phone,x.email,x.details,x.created])];const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='asme-music-enquiries.csv';a.click();URL.revokeObjectURL(a.href);}
 </script>
 </body></html>
