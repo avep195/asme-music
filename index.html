@@ -1,775 +1,443 @@
-<!DOCTYPE html>
-<html lang="pa">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASME Music</title>
-  <style>
-    :root {
-      --bg: #0b0e14;
-      --card: #141923;
-      --card-2: #1c2331;
-      --text: #f3f6fb;
-      --muted: #9aa6bd;
-      --accent: #22c55e;
-      --accent-2: #3b82f6;
-      --border: rgba(255, 255, 255, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 120px;
-      line-height: 1.5;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(11, 14, 20, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
-
-    .brand span {
-      color: var(--accent);
-    }
-
-    .search-box {
-      display: flex;
-      gap: 8px;
-      flex: 1 1 280px;
-      max-width: 520px;
-      align-items: center;
-    }
-
-    .search-input-wrap {
-      position: relative;
-      flex: 1;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-input-wrap input {
-      width: 100%;
-      padding-right: 36px;
-    }
-
-    .clear-btn {
-      position: absolute;
-      right: 6px;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 4px 8px;
-      font-size: 0.95rem;
-      line-height: 1;
-    }
-
-    .clear-btn:hover {
-      color: var(--text);
-    }
-
-    input, select, textarea, button {
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      padding: 10px 12px;
-      font-size: 0.95rem;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: 1px solid var(--accent);
-    }
-
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #06210f;
-      border: none;
-    }
-
-    .btn-secondary {
-      background: var(--card-2);
-      color: var(--text);
-    }
-
-    .container {
-      max-width: 1050px;
-      margin: 18px auto;
-      padding: 0 16px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .panel-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .tracks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .track-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .track-card img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      background: #090c11;
-    }
-
-    .track-info {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .track-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-    }
-
-    .form-grid {
-      display: grid;
-      gap: 10px;
-    }
-
-    .qr-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .qr-box img {
-      width: 190px;
-      height: 190px;
-      object-fit: contain;
-      border-radius: 12px;
-      background: #ffffff;
-      padding: 8px;
-    }
-
-    /* Bottom Player & Seek Bar */
-    .player-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 30;
-      background: #0f141e;
-      border-top: 1px solid var(--border);
-      padding: 10px 16px 12px;
-    }
-
-    .player-inner {
-      max-width: 1050px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .player-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .now-playing {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .now-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .player-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .seek-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .time-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      min-width: 42px;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-
-    input[type="range"]#seekBar {
-      flex: 1;
-      padding: 0;
-      height: 6px;
-      accent-color: var(--accent);
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    #ytHiddenHolder {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0.01;
-      pointer-events: none;
-      bottom: 0;
-      right: 0;
-    }
-
-    .status-msg {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10101a">
+<title>ASME Music 🎵 — Indian Music Hub</title>
+<style>
+:root{--bg:#0b0b12;--panel:#151521;--panel2:#1c1c2b;--text:#f7f7fb;--muted:#a5a5b8;--accent:#ff4d78;--accent2:#8d6bff;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#34204b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0b12eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+.nav{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-weight:900;letter-spacing:1px;font-size:21px}.logo span{color:var(--accent)}
+button,.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,var(--accent),#ff895d);color:white;font-weight:750;cursor:pointer;transition:.15s}
+button:active{transform:scale(.98)}
+button.secondary{background:var(--panel2);border:1px solid #ffffff18;color:var(--text)}
+main{max-width:1200px;margin:auto;padding:24px 22px 175px}
+.hero{border-radius:24px;padding:30px;background:linear-gradient(115deg,#35204c,#19223c 60%,#20203a);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.02;margin:10px 0}.hero p{color:#ded9ed;max-width:560px}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 10px 30px #0008)}
+.eyebrow{color:#ffb2c4;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;align-items:center}
+.controls input,.controls select,.field{background:var(--panel);color:var(--text);border:1px solid #ffffff20;border-radius:11px;padding:12px}
+.search-wrap{position:relative;flex:1;min-width:200px;display:flex;align-items:center}
+.search-wrap input{width:100%;padding-right:36px}
+.clear-x{position:absolute;right:8px;background:transparent;border:0;color:var(--muted);padding:4px 8px;font-size:15px}
+.clear-x:hover{color:var(--text)}
+.tabs{display:flex;gap:8px;overflow:auto;margin:24px 0 16px}.tab{white-space:nowrap;background:var(--panel);border:1px solid #ffffff12;color:var(--muted)}.tab.active{background:#4a2341;color:white;border-color:#ff4d7880}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 14px;flex-wrap:wrap}.section-head h2{margin:0;font-size:23px}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:15px}
+.song{background:var(--panel);border:1px solid #ffffff0d;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s}.song:hover{transform:translateY(-3px);border-color:#ff4d7866}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#252538;display:block}.song-info{padding:11px}.song-title{font-weight:750;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta{font-size:12px;color:var(--muted);margin-top:6px}
+.rank{color:#ff8ba6;font-weight:900;margin-right:6px}
+.empty{background:var(--panel);border:1px dashed #ffffff30;border-radius:16px;padding:25px;color:var(--muted);text-align:center}
+.release-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.release-card{background:var(--panel);border:1px solid #ffffff14;border-radius:18px;padding:20px}
+.release-form{display:grid;gap:10px;margin-top:12px}
+.qr-card{background:var(--panel);border:1px solid #ffffff14;border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.qr-card img{width:190px;height:190px;object-fit:contain;background:#fff;padding:8px;border-radius:12px}
+.player{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#11111df5;border-top:1px solid #ffffff20;backdrop-filter:blur(15px);padding:10px 18px}
+.player-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
+.now{display:flex;align-items:center;gap:12px;min-width:0}.now img{width:64px;height:40px;object-fit:cover;border-radius:7px;background:#252538}.now-text{min-width:0}.now-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now-text small{color:var(--muted)}
+.player-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.player-actions button{padding:9px 11px;font-size:13px}.player-actions .play{border-radius:50%;width:44px;height:44px;padding:0;font-size:17px}
+.seek-bar-row{grid-column:1 / -1;display:flex;align-items:center;gap:10px}
+.time-txt{font-size:12px;color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+input[type="range"]#seekLine{flex:1;height:6px;accent-color:var(--accent);background:#ffffff24;border-radius:999px;cursor:pointer;padding:0;border:0}
+iframe{width:100%;max-width:0;height:0;border:0;position:absolute}
+dialog{background:#171725;color:var(--text);border:1px solid #ffffff25;border-radius:18px;max-width:520px;width:calc(100% - 30px);padding:24px}dialog::backdrop{background:#000b}.dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:650px){.hero{grid-template-columns:1fr;padding:23px}.hero-art{display:none}.nav{padding:13px 16px}main{padding:18px 15px 180px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.song-info{padding:9px}.player-inner{grid-template-columns:1fr}.player-actions{justify-content:space-between}.player-actions button{padding:8px 10px}.player-actions .label{display:none}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">ASME <span>MUSIC</span></div>
-    <div class="search-box">
-      <div class="search-input-wrap">
-        <input id="searchInput" type="search" placeholder="ਕੋਈ ਵੀ ਗਾਣਾ ਜਾਂ ਆਰਟਿਸਟ ਲਿਖ ਕੇ ਸਰਚ ਕਰੋ..." aria-label="ਗਾਣਾ ਸਰਚ ਬਾਰ" />
-        <button id="clearSearchBtn" type="button" class="clear-btn" title="ਸਾਫ਼ ਕਰੋ" aria-label="ਸਰਚ ਸਾਫ਼ ਕਰੋ">✕</button>
-      </div>
-      <button id="searchBtn" type="button" class="btn-primary">ਸਰਚ</button>
-    </div>
-    <button id="toggleSettingsBtn" type="button" class="btn-secondary">⚙ API Key</button>
-  </header>
+<header><div class="nav"><div class="logo">ASME <span>Music 🎵</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button><button class="secondary" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button><button class="secondary" id="settingsBtn">⚙ Settings</button></div></div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">One place. Every Indian vibe.</div><h1>Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span></h1>
+ <p>Discover fresh releases and popular music videos from across India — Punjabi, Hindi, Tamil, Telugu, and more.</p>
+ <button id="startBtn">▶ Start listening</button></div>
+ <div class="hero-art">🎧</div>
+</section>
+<div class="controls">
+ <div class="search-wrap">
+  <input id="searchBox" placeholder="Search any song, singer or album…">
+  <button type="button" class="clear-x" id="clearSearchBtn" title="Clear search" aria-label="Clear search">✕</button>
+ </div>
+ <select id="language"><option value="all">All Indian languages</option><option value="Punjabi">Punjabi</option><option value="Hindi">Hindi</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Malayalam">Malayalam</option><option value="Kannada">Kannada</option><option value="Bengali">Bengali</option><option value="Marathi">Marathi</option><option value="Haryanvi">Haryanvi</option></select>
+ <button id="searchBtn">Search</button>
+ <button class="secondary" id="refreshBtn" title="Refresh feed">↻ Refresh</button>
+</div>
+<div class="tabs"><button class="tab active" data-tab="latest">✨ Latest releases</button><button class="tab" data-tab="top10">🔥 Top 10</button><button class="tab" data-tab="top50">🏆 Top 50</button></div>
+<div class="section-head"><h2 id="sectionTitle">Latest Indian music</h2><small id="updated">Add a YouTube API key in Settings to load songs</small></div>
+<div id="songGrid" class="grid"><div class="empty">Your music feed will appear here.<br><br>Open ⚙ Settings and add a YouTube Data API key to get started.</div></div>
 
-  <div class="container">
-    <!-- Optional YouTube API Key Settings -->
-    <section id="settingsPanel" class="panel" style="display: none;">
-      <div class="panel-header">
-        <div class="panel-title">YouTube Data API v3 ਸੈਟਿੰਗਜ਼</div>
-      </div>
-      <p class="muted">ਜੇ ਤੁਸੀਂ ਪੂਰੇ YouTube ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਗਾਣਾ ਲਿਖ ਕੇ ਸਰਚ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਇੱਥੇ ਆਪਣੀ YouTube Data API v3 Key ਸੇਵ ਕਰੋ। ਬਿਨਾਂ API Key ਦੇ ਵੀ ਸੂਚੀ ਵਿੱਚੋਂ ਗਾਣੇ ਲੱਭੇ ਅਤੇ ਚਲਾਏ ਜਾ ਸਕਦੇ ਹਨ।</p>
-      <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
-        <input id="apiKeyInput" type="password" placeholder="YouTube API Key ਪਾਓ..." style="flex: 1; min-width: 220px;" />
-        <button id="saveApiKeyBtn" type="button" class="btn-primary">ਸੇਵ ਕਰੋ</button>
-      </div>
-      <div id="apiStatus" class="status-msg"></div>
-    </section>
+<!-- New Release Submission + WhatsApp QR Inquiry -->
+<section id="newReleaseSection" class="release-qr-grid">
+ <div class="release-card">
+  <div class="eyebrow">Artist & Label Desk</div>
+  <h2 style="margin:6px 0">🎶 New Release / Submit Song</h2>
+  <p class="meta">Want to feature or release a song on ASME Music? Fill in the details below to prepare your WhatsApp request message.</p>
+  <form id="newReleaseForm" class="release-form">
+   <input class="field" id="nrTitle" placeholder="Song Title *" required>
+   <input class="field" id="nrArtist" placeholder="Artist / Singer Name *" required>
+   <select class="field" id="nrLang">
+    <option value="Punjabi">Punjabi</option>
+    <option value="Hindi">Hindi</option>
+    <option value="Tamil">Tamil</option>
+    <option value="Telugu">Telugu</option>
+    <option value="Haryanvi">Haryanvi</option>
+    <option value="Other Indian">Other Indian</option>
+   </select>
+   <input class="field" id="nrLink" type="url" placeholder="YouTube / Audio Link (https://...)">
+   <textarea class="field" id="nrNotes" rows="2" placeholder="Release date, promotion note or contact info..."></textarea>
+   <button type="submit">Send New Release Request</button>
+  </form>
+  <p id="nrStatus" class="meta" style="margin-top:10px"></p>
+ </div>
 
-    <!-- Tracks List -->
-    <section class="panel">
-      <div class="panel-header">
-        <div id="sectionHeading" class="panel-title">ਟ੍ਰੈਂਡਿੰਗ ਅਤੇ ਚੁਣੇ ਹੋਏ ਗਾਣੇ</div>
-        <div id="searchStatus" class="muted"></div>
-      </div>
-      <div id="tracksGrid" class="tracks-grid"></div>
-    </section>
+ <div class="qr-card">
+  <div class="eyebrow">Direct WhatsApp Inquiry</div>
+  <h2 style="margin:4px 0">Scan QR for WhatsApp</h2>
+  <p class="meta">Scan the QR code with your phone camera or WhatsApp scanner for song submissions, promotions, and inquiries.</p>
+  <img src="whatsapp-qr.png" alt="ASME Music WhatsApp QR Code" onerror="this.alt='Upload whatsapp-qr.png to GitHub repository';this.style.height='auto';">
+  <a id="waDirectBtn" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none"><button type="button" class="secondary">Open WhatsApp Chat</button></a>
+ </div>
+</section>
 
-    <!-- New Release Submission + WhatsApp QR Section -->
-    <section class="two-col">
-      <!-- 1. New Release / Submit Song -->
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title">ਨਵਾਂ ਗਾਣਾ ਰਿਲੀਜ਼ / ਐਡ ਕਰਵਾਓ (New Release)</div>
-        </div>
-        <p class="muted" style="margin-bottom: 12px;">
-          ਜੇ ਤੁਸੀਂ ਆਪਣਾ ਨਵਾਂ ਗਾਣਾ ASME Music 'ਤੇ ਲਗਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਹੇਠਾਂ ਵੇਰਵਾ ਭਰੋ। ਸੁਨੇਹਾ ਤਿਆਰ ਹੋ ਜਾਵੇਗਾ ਅਤੇ ਤੁਸੀਂ WhatsApp ਰਾਹੀਂ ਭੇਜ ਸਕੋਗੇ।
-        </p>
-        <form id="releaseForm" class="form-grid">
-          <input id="songTitle" type="text" placeholder="ਗਾਣੇ ਦਾ ਨਾਮ *" required />
-          <input id="artistName" type="text" placeholder="ਗਾਇਕ / ਆਰਟਿਸਟ ਦਾ ਨਾਮ *" required />
-          <select id="songCategory">
-            <option value="Punjabi Music">Punjabi Music</option>
-            <option value="Punjabi Rap">Punjabi Rap</option>
-            <option value="Folk / Traditional">Folk / Traditional</option>
-            <option value="Devotional">Devotional</option>
-            <option value="Other">Other</option>
-          </select>
-          <input id="ytLink" type="url" placeholder="YouTube Video Link (https://youtu.be/...)" />
-          <textarea id="releaseNote" rows="2" placeholder="ਕੋਈ ਹੋਰ ਜਾਣਕਾਰੀ ਜਾਂ ਪ੍ਰਮੋਸ਼ਨ ਨੋਟ..."></textarea>
-          <button type="submit" class="btn-primary">New Release Request ਭੇਜੋ</button>
-        </form>
-        <div id="releaseFeedback" class="status-msg"></div>
-      </div>
+<section id="earn" style="margin-top:34px">
+ <div class="section-head"><h2>💸 Earn with ASME Music</h2><small>Music, creators & brand partnerships</small></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">🎤</div><h3>Promote your song</h3><p class="meta">Get your new release featured in our promotion area. Submit your details for a paid promotion quote.</p><button onclick="openLead('Artist song promotion')">Submit a song</button></article>
+  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">📢</div><h3>Advertise with us</h3><p class="meta">Promote your brand, event, studio, DJ service or music business to our visitors.</p><button onclick="openLead('Brand advertising')">Request advertising</button></article>
+  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">🛍️</div><h3>Music accessories</h3><p class="meta">A future affiliate shelf for headphones, speakers, microphones and creator gear.</p><button class="secondary" onclick="document.getElementById('affiliateInfo').scrollIntoView({behavior:'smooth'})">View store info</button></article>
+  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">📰</div><h3>Music news & features</h3><p class="meta">Discover artist interviews, release stories and original music coverage.</p><button class="secondary" onclick="openLead('Music news / artist feature')">Pitch a story</button></article>
+ </div>
+ <div class="section-head" style="margin-top:24px"><h2>Sponsored spotlight</h2><small>Advertising space</small></div>
+ <div class="empty" style="margin-bottom:14px"><b>ASME Music Ad Promise</b><br>Our website advertisements stay in banner spaces. We will not insert our own audio/video ads during a song or pause playback for an ad. Any optional 10–15 second ad before or after a song is not enabled in this version. YouTube may independently show ads inside its embedded player; this website cannot control or guarantee their timing.</div>
+ <div style="border:1px dashed #ff91ae88;background:linear-gradient(100deg,#281b35,#19192a);padding:22px;border-radius:16px;text-align:center"><div class="eyebrow">Your brand can appear here</div><h3 style="margin:9px 0">Reach music lovers on ASME Music</h3><p class="meta">Sponsored banner placement is available after an advertising agreement. Ads on this website are static banners and will never pause a song.</p><button onclick="openLead('Sponsored banner enquiry')">Book a sponsored spot</button></div>
+ <div id="affiliateInfo" class="section-head" style="margin-top:24px"><h2>🎧 Creator & audio gear</h2><small>Affiliate shop area</small></div>
+ <div class="empty">Affiliate product cards will be activated after approved affiliate links are added. Purchases may earn ASME Music a commission at no extra cost to the buyer. Affiliate links will be clearly disclosed.</div>
+ <div class="section-head" style="margin-top:24px"><h2>For artists & businesses</h2><small>Registration / enquiry</small></div>
+ <div class="empty">Use the enquiry form to contact ASME Music about song promotion, sponsored placements, artist features or partnerships.</div>
+</section>
+<div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="secondary" onclick="openAdmin()">Admin tools (demo)</button></div>
+<div id="leadModal" style="display:none;position:fixed;inset:0;background:#000b;z-index:30;overflow:auto;padding:20px"><div style="max-width:520px;margin:5vh auto;background:#171725;border:1px solid #ffffff30;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="leadHeading" style="margin:0">Enquiry</h2><button class="secondary" onclick="closeLead()">✕</button></div><p class="meta">Fill in your details. This demo saves the enquiry in this browser only; connect a form backend or business email before publishing.</p><form id="leadForm"><label>Name / Business</label><input class="field" id="leadName" required style="width:100%;margin:6px 0 12px"><label>Phone / WhatsApp</label><input class="field" id="leadPhone" required style="width:100%;margin:6px 0 12px"><label>Email</label><input class="field" id="leadEmail" type="email" style="width:100%;margin:6px 0 12px"><label>Song / Website / Details</label><textarea class="field" id="leadDetails" rows="4" style="width:100%;margin:6px 0 12px;resize:vertical"></textarea><button type="submit">Save enquiry</button></form><p id="leadStatus" class="meta"></p></div></div>
+<div id="adminModal" style="display:none;position:fixed;inset:0;background:#000d;z-index:31;overflow:auto;padding:20px"><div style="max-width:560px;margin:5vh auto;background:#171725;border:1px solid #ffffff30;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Admin tools — demo</h2><button class="secondary" onclick="document.getElementById('adminModal').style.display='none'">✕</button></div><p class="meta">Local browser demo only. This is not a secure multi-user admin system and does not publish ads or process payments.</p><div id="adminSummary" class="empty"></div><button class="secondary" style="margin-top:12px" onclick="exportLeads()">Export enquiries CSV</button><p class="meta">For live use, connect a protected server-side admin login, database, payment provider and email notifications.</p></div></div>
+<footer>ASME Music 🎵 · Music videos are played from YouTube. Song availability, rankings and playback are subject to YouTube and regional availability. Our own ad placements are page banners only and do not interrupt playback.</footer>
+</main>
+<div class="player"><div class="player-inner">
+ <div class="now"><img id="nowThumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='40'%3E%3Crect width='100%25' height='100%25' fill='%23252538'/%3E%3C/svg%3E" alt=""><div class="now-text"><b id="nowTitle">Nothing playing</b><small id="nowArtist">Choose a song to begin</small></div></div>
+ <div class="player-actions">
+  <button class="secondary" id="prevBtn" title="Previous song">⏮</button>
+  <button class="secondary" id="back10Btn" title="Back 10 seconds">-10s</button>
+  <button class="play" id="playBtn" title="Play / Pause">▶</button>
+  <button class="secondary" id="fwd10Btn" title="Forward 10 seconds">+10s</button>
+  <button class="secondary" id="nextBtn" title="Next song">⏭</button>
+  <button class="secondary label" id="autoBtn">Auto: ON</button>
+ </div>
+ <div class="seek-bar-row">
+  <span id="curTimeLbl" class="time-txt">00:00</span>
+  <input id="seekLine" type="range" min="0" max="100" value="0" step="1" aria-label="Seek audio position">
+  <span id="durTimeLbl" class="time-txt">00:00</span>
+ </div>
+</div></div>
+<div id="ytHost"></div>
+<dialog id="settings">
+ <h2 style="margin-top:0">YouTube setup</h2>
+ <p style="color:var(--muted);font-size:14px">This site uses the official YouTube Data API to discover music videos. Create an API key in Google Cloud Console, enable <b>YouTube Data API v3</b>, then paste the key below.</p>
+ <label>YouTube Data API key</label><input class="field" id="apiKey" style="width:100%;margin-top:7px" placeholder="Paste API key">
+ <p style="color:var(--muted);font-size:12px">The key is saved only in this browser. Restrict it to your website domain and YouTube Data API v3 in Google Cloud. API quota limits apply.</p>
+ <div class="dialog-actions"><button class="secondary" id="closeSettings">Cancel</button><button id="saveSettings">Save & load music</button></div>
+</dialog>
+<script>
+// Optional: add country code + number without + or spaces (e.g. "919876543210") to open WhatsApp chat directly.
+// Leave empty ("") to rely on whatsapp-qr.png scan + automatic clipboard copy.
+const WHATSAPP_NUMBER="";
 
-      <!-- 2. WhatsApp QR Code Inquiry -->
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title">WhatsApp ਰਾਹੀਂ ਸੰਪਰਕ ਅਤੇ ਕੁਐਰੀ</div>
-        </div>
-        <p class="muted" style="margin-bottom: 12px;">
-          ਕੁਐਰੀ, ਸਪਾਂਸਰਸ਼ਿਪ, ਜਾਂ ਨਿਊ ਰਿਲੀਜ਼ ਲਈ ਹੇਠਾਂ ਦਿੱਤਾ QR ਕੋਡ ਸਕੈਨ ਕਰਕੇ ਸਿੱਧੀ ਗੱਲਬਾਤ ਕਰੋ।
-        </p>
-        <div class="qr-box">
-          <img src="whatsapp-qr.png" alt="WhatsApp QR Code" onerror="this.alt='whatsapp-qr.png ਫ਼ਾਈਲ GitHub ਵਿੱਚ ਅਪਲੋਡ ਕਰੋ'; this.style.height='auto';" />
-          <div class="muted">ਫ਼ੋਨ ਦੇ ਕੈਮਰੇ ਜਾਂ WhatsApp Scanner ਨਾਲ QR ਸਕੈਨ ਕਰੋ</div>
-          <a id="directWaLink" href="#" target="_blank" rel="noopener" style="display: none; text-decoration: none;">
-            <button type="button" class="btn-secondary">WhatsApp ਚੈਟ ਖੋਲ੍ਹੋ</button>
-          </a>
-        </div>
-      </div>
-    </section>
-  </div>
+let apiKey=localStorage.getItem('asmeMusicApiKey')||'', tab='latest', songs=[], queue=[], current=-1, autoPlay=true, player=null, ready=false, isScrubbing=false, seekTimer=null;
+const CACHE_TTL=6*60*60*1000;
+const $=id=>document.getElementById(id);
 
-  <!-- Bottom Player with Functional Seek Bar -->
-  <div class="player-bar">
-    <div class="player-inner">
-      <div class="player-top">
-        <div class="now-playing">
-          <div id="nowTitle" class="now-title">ਕੋਈ ਗਾਣਾ ਚੁਣਿਆ ਨਹੀਂ ਗਿਆ</div>
-          <div id="nowArtist" class="muted">ਪਲੇ ਕਰਨ ਲਈ ਕਿਸੇ ਗਾਣੇ 'ਤੇ ਕਲਿੱਕ ਕਰੋ</div>
-        </div>
-        <div class="player-controls">
-          <button id="playPauseBtn" type="button" class="btn-primary">▶ Play</button>
-        </div>
-      </div>
+const LANG_CONFIG={
+ all:{q:'new Indian song official music video -shorts -teaser -trailer -status -ringtone',audio:'hi',must:[],block:[]},
+ Punjabi:{q:'new Punjabi song official music video -shorts -teaser -trailer -status',audio:'pa',must:['punjabi','sidhu','karan aujla','diljit','ap dhillon','shubh','ammy virk','gippy','parmish','babbu maan','gurdas','nimrat','sunanda','jassie','harrdy','b praak','jaani','navaan','prem dhillon','arjan','jordan sandhu','kulwinder','mankirt','ranjit bawa','tarsem jassar','sartaj','ਸੌਂਗ','ਗੀਤ','ਪੰਜਾਬੀ'],block:['bhojpuri','tamil song','telugu song','malayalam song','kannada song','marathi song','haryanvi song']},
+ Hindi:{q:'new Hindi song Bollywood official music video -shorts -teaser -trailer -status',audio:'hi',must:['hindi','bollywood','arijit','jubin','shreya','neha kakkar','atif','vishal','pritam','tanishk','badshah','yo yo','t-series','zee music','sony music india','tips official','saregama','गाना','गीत','हिंदी'],block:['punjabi song','bhojpuri','tamil song','telugu song','malayalam song','kannada song','haryanvi song']},
+ Tamil:{q:'new Tamil song official music video -shorts -teaser -trailer -status',audio:'ta',must:['tamil','anirudh','ar rahman','yuvan','gv prakash','sid sriram','vijay','dhanush','kollywood','பாடல்','தமிழ்'],block:['telugu song','malayalam song','kannada song','hindi song','punjabi song']},
+ Telugu:{q:'new Telugu song official music video -shorts -teaser -trailer -status',audio:'te',must:['telugu','tollywood','thaman','devi sri prasad','dsp','sid sriram','mahesh babu','allu arjun','prabhas','పాట','తెలుగు'],block:['tamil song','malayalam song','kannada song','hindi song','punjabi song']},
+ Malayalam:{q:'new Malayalam song official music video -shorts -teaser -trailer -status',audio:'ml',must:['malayalam','mollywood','vineeth','sushin','hesham','mohanlal','mammootty','dulquer','ഗാനം','മലയാളം'],block:['tamil song','telugu song','kannada song','hindi song','punjabi song']},
+ Kannada:{q:'new Kannada song official music video -shorts -teaser -trailer -status',audio:'kn',must:['kannada','sandalwood','arjun janya','vijay prakash','yash','sudeep','darshan','ಹಾಡು','ಕನ್ನಡ'],block:['tamil song','telugu song','malayalam song','hindi song','punjabi song']},
+ Bengali:{q:'new Bengali song Bangla official music video -shorts -teaser -trailer -status',audio:'bn',must:['bengali','bangla','svf','windows','anupam roy','arijit','গান','বাংলা'],block:['hindi song','punjabi song','bhojpuri','tamil song']},
+ Marathi:{q:'new Marathi song official music video -shorts -teaser -trailer -status',audio:'mr',must:['marathi','ajay atul','zingaat','sairat','गाणे','मराठी'],block:['hindi song','punjabi song','bhojpuri','tamil song']},
+ Haryanvi:{q:'new Haryanvi song official music video -shorts -teaser -trailer -status',audio:'hi',must:['haryanvi','sapna choudhary','masoom sharma','renuka panwar','khasa aala chahar','gulzaar chhaniwala','dhanda nyoliwala','हरियाणवी'],block:['punjabi song','bhojpuri','tamil song','telugu song']}
+};
 
-      <div class="seek-row">
-        <span id="currentTimeLabel" class="time-label">00:00</span>
-        <input id="seekBar" type="range" min="0" max="100" value="0" step="1" aria-label="Audio Seek Bar" />
-        <span id="durationLabel" class="time-label">00:00</span>
-      </div>
-    </div>
-  </div>
+const NON_SONG_WORDS=['#shorts','shorts','status','whatsapp status','ringtone','teaser','trailer','dialogue','interview','podcast','vlog','reaction','behind the scenes','making of','tutorial','lesson','karaoke','instrumental only','8d audio','slowed','reverb','lofi flip'];
 
-  <div id="ytHiddenHolder"></div>
+function parseDurationSec(iso){
+ const m=String(iso||'').match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+ if(!m)return 0;
+ return (Number(m[1]||0)*3600)+(Number(m[2]||0)*60)+Number(m[3]||0);
+}
 
-  <script>
-    // ਜੇ ਤੁਸੀਂ ਕੋਡ ਵਿੱਚ ਸਿੱਧਾ ਨੰਬਰ ਪਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ ਹੇਠਾਂ 91 ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਨੰਬਰ ਲਿਖੋ (ਜਿਵੇਂ "919876543210")।
-    // ਖਾਲੀ ("") ਛੱਡਣ 'ਤੇ ਸਿਰਫ਼ QR ਕੋਡ ਵਰਤਿਆ ਜਾਵੇਗਾ।
-    const WHATSAPP_NUMBER = "";
+function fmtSec(sec){
+ if(!Number.isFinite(sec)||sec<0)return '00:00';
+ const t=Math.floor(sec);
+ const m=Math.floor(t/60);
+ const s=t%60;
+ return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
 
-    const SAMPLE_TRACKS = [
-      {
-        id: "sample-1",
-        title: "Punjabi Beat Anthem",
-        artist: "ASME Featured",
-        category: "Punjabi Music",
-        videoId: "dQw4w9WgXcQ",
-        thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg"
+function isValidSong(v,lang){
+ const title=(v.snippet?.title||'').toLowerCase();
+ const desc=(v.snippet?.description||'').toLowerCase();
+ const channel=(v.snippet?.channelTitle||'').toLowerCase();
+ const tags=(v.snippet?.tags||[]).join(' ').toLowerCase();
+ const combined=title+' '+channel+' '+tags+' '+desc.slice(0,300);
+ const dur=parseDurationSec(v.contentDetails?.duration);
+
+ if(dur<75 || dur>720)return false;
+ if(NON_SONG_WORDS.some(w=>title.includes(w)||tags.includes(w)))return false;
+
+ if(lang!=='all'){
+  const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
+  const audioLang=(v.snippet?.defaultAudioLanguage||v.snippet?.defaultLanguage||'').toLowerCase();
+  if(cfg.block.some(b=>title.includes(b)||tags.includes(b)))return false;
+  const audioMatch=audioLang && audioLang.startsWith(cfg.audio);
+  const keywordMatch=cfg.must.some(k=>combined.includes(k));
+  if(!audioMatch && !keywordMatch)return false;
+ }
+ return true;
+}
+
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function formatViews(n){n=Number(n)||0;return n>=1e7?(n/1e7).toFixed(1)+'Cr views':n>=1e5?(n/1e5).toFixed(1)+'L views':n.toLocaleString()+' views';}
+function cacheKey(lang){return 'asmeMusicCacheV2_'+lang;}
+function readCache(lang){
+ try{
+  const raw=localStorage.getItem(cacheKey(lang));
+  if(!raw)return null;
+  const data=JSON.parse(raw);
+  if(!data||!data.ts||!Array.isArray(data.all))return null;
+  return data;
+ }catch(e){return null;}
+}
+function writeCache(lang,payload){
+ try{localStorage.setItem(cacheKey(lang),JSON.stringify({...payload,ts:Date.now()}));}catch(e){}
+}
+function applyFeedData(data,fromCache){
+ songs=data.all||[];
+ window.latestSongs=data.latestSongs||[];
+ window.topSongs=data.topSongs||[];
+ render();
+ const timeStr=new Date(data.ts||Date.now()).toLocaleTimeString();
+ $('updated').textContent=(fromCache?'Loaded from cache (':'Updated ')+timeStr+(fromCache?') · auto-refresh every 6h':' · cached for 6h');
+}
+async function yt(path,params){const u=new URL('https://www.googleapis.com/youtube/v3/'+path);Object.entries({...params,key:apiKey}).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u);const d=await r.json();if(!r.ok)throw new Error(d.error?.message||'YouTube API error');return d;}
+
+async function fetchFeed(forceRefresh=false){
+ if(!apiKey){$('settings').showModal();return;}
+ const lang=$('language').value;
+ const cached=readCache(lang);
+ if(!forceRefresh && cached && (Date.now()-cached.ts)<CACHE_TTL && cached.all.length){
+  applyFeedData(cached,true);
+  return;
+ }
+ $('updated').textContent='Loading '+($('language').options[$('language').selectedIndex].text)+' songs…';
+ try{
+  const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
+  const afterDate=new Date(Date.now()-120*24*60*60*1000).toISOString();
+  const baseParams={
+   part:'snippet',
+   type:'video',
+   videoCategoryId:'10',
+   regionCode:'IN',
+   relevanceLanguage:cfg.audio,
+   publishedAfter:afterDate,
+   maxResults:'35',
+   q:cfg.q
+  };
+  const [latestRes, topLatestRes]=await Promise.all([
+   yt('search',{...baseParams,order:'date'}),
+   yt('search',{...baseParams,order:'viewCount'})
+  ]);
+  const ids=[...new Set([...(latestRes.items||[]),...(topLatestRes.items||[])].map(x=>x.id&&x.id.videoId).filter(Boolean))];
+  if(!ids.length)throw new Error('No songs found for this language. Try Refresh.');
+
+  const items=[];
+  for(let i=0;i<ids.length;i+=50){
+   const chunk=ids.slice(i,i+50);
+   const details=await yt('videos',{part:'snippet,statistics,contentDetails',id:chunk.join(',')});
+   items.push(...(details.items||[]));
+  }
+
+  const valid=items.filter(v=>isValidSong(v,lang)).map(v=>({
+   id:v.id,
+   title:v.snippet.title,
+   channel:v.snippet.channelTitle,
+   date:v.snippet.publishedAt,
+   views:Number((v.statistics&&v.statistics.viewCount)||0),
+   thumb:v.snippet.thumbnails.medium?.url||v.snippet.thumbnails.default?.url||''
+  }));
+
+  if(!valid.length)throw new Error('No full songs matched after filtering Shorts. Click Refresh.');
+
+  const latestIds=new Set((latestRes.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean));
+  const latestSongs=[...valid].filter(x=>latestIds.has(x.id)).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const finalLatest=latestSongs.length>=8?latestSongs:[...valid].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const topSongs=[...valid].sort((a,b)=>b.views-a.views);
+
+  const payload={all:valid,latestSongs:finalLatest,topSongs,ts:Date.now()};
+  writeCache(lang,payload);
+  applyFeedData(payload,false);
+ }catch(e){
+  if(cached && cached.all.length){
+   applyFeedData(cached,true);
+   $('updated').textContent='API limit reached · showing saved songs';
+  }else{
+   $('updated').textContent='Could not load feed';
+   $('songGrid').innerHTML='<div class="empty">'+esc(e.message)+'<br><br>Check your API key, quota and internet connection.</div>';
+  }
+ }
+}
+
+function currentList(){return tab==='latest'?window.latestSongs||[]:window.topSongs||[];}
+function render(){
+ const list=currentList();const term=$('searchBox').value.trim().toLowerCase();
+ const filtered=term?list.filter(s=>(s.title+' '+s.channel).toLowerCase().includes(term)):list;
+ const langLabel=$('language').value==='all'?'Indian':$('language').value;
+ $('sectionTitle').textContent=tab==='latest'?'Latest '+langLabel+' songs':tab==='top10'?'Top 10 new '+langLabel+' songs':'Top 50 new '+langLabel+' songs';
+ const shown=tab==='top10'?filtered.slice(0,10):tab==='top50'?filtered.slice(0,50):filtered;
+ $('songGrid').innerHTML=shown.length?shown.map((s,i)=>`<article class="song" data-id="${s.id}"><img class="thumb" src="${esc(s.thumb)}" loading="lazy"><div class="song-info"><div class="song-title">${tab!=='latest'?'<span class="rank">#'+(i+1)+'</span>':''}${esc(s.title)}</div><div class="meta">${esc(s.channel)} · ${formatViews(s.views)}</div></div></article>`).join(''):'<div class="empty">No matching songs found.</div>';
+ document.querySelectorAll('.song[data-id]').forEach(el=>el.addEventListener('click',()=>playSong(el.dataset.id)));
+}
+function setQueue(){queue=currentList().slice(0,tab==='top10'?10:50);}
+function playSong(id){setQueue();let idx=queue.findIndex(s=>s.id===id);if(idx<0){queue=[...songs];idx=queue.findIndex(s=>s.id===id)}current=idx;loadCurrent(true);}
+
+function startSeekTracker(){
+ clearInterval(seekTimer);
+ seekTimer=setInterval(()=>{
+  if(!player||!ready||isScrubbing||typeof player.getCurrentTime!=='function')return;
+  const cur=Number(player.getCurrentTime()||0);
+  const dur=Number(player.getDuration()||0);
+  if(dur>0){
+   $('seekLine').max=Math.floor(dur);
+   $('durTimeLbl').textContent=fmtSec(dur);
+  }
+  $('seekLine').value=Math.floor(cur);
+  $('curTimeLbl').textContent=fmtSec(cur);
+ },500);
+}
+
+function loadCurrent(start){
+ const s=queue[current];if(!s)return;
+ $('nowThumb').src=s.thumb;$('nowTitle').textContent=s.title;$('nowArtist').textContent=s.channel;
+ $('seekLine').value=0;$('curTimeLbl').textContent='00:00';$('durTimeLbl').textContent='00:00';
+ if(!ready){
+  const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady=()=>{
+   player=new YT.Player('ytHost',{
+    height:'0',width:'0',videoId:s.id,
+    playerVars:{autoplay:start?1:0,playsinline:1,rel:0},
+    events:{
+     onReady:e=>{ready=true;if(start)e.target.playVideo();startSeekTracker();},
+     onStateChange:e=>{
+      if(e.data===YT.PlayerState.PLAYING){
+       $('playBtn').textContent='Ⅱ';
+       const dur=Number(player.getDuration()||0);
+       if(dur>0){$('seekLine').max=Math.floor(dur);$('durTimeLbl').textContent=fmtSec(dur);}
+       startSeekTracker();
       }
-    ];
-
-    let tracks = [...SAMPLE_TRACKS];
-    let ytPlayer = null;
-    let ytReady = false;
-    let isSeeking = false;
-    let seekTimer = null;
-    let debounceTimer = null;
-
-    const tracksGrid = document.getElementById("tracksGrid");
-    const sectionHeading = document.getElementById("sectionHeading");
-    const searchStatus = document.getElementById("searchStatus");
-    const searchInput = document.getElementById("searchInput");
-    const clearSearchBtn = document.getElementById("clearSearchBtn");
-    const nowTitle = document.getElementById("nowTitle");
-    const nowArtist = document.getElementById("nowArtist");
-    const playPauseBtn = document.getElementById("playPauseBtn");
-    const seekBar = document.getElementById("seekBar");
-    const currentTimeLabel = document.getElementById("currentTimeLabel");
-    const durationLabel = document.getElementById("durationLabel");
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      else if(e.data===YT.PlayerState.PAUSED){$('playBtn').textContent='▶';}
+      else if(e.data===YT.PlayerState.ENDED){$('playBtn').textContent='▶';if(autoPlay)next();}
+     }
     }
+   });
+  };
+ }else{
+  player.loadVideoById(s.id);
+  if(!start)player.pauseVideo();
+  startSeekTracker();
+ }
+}
+function seekBy(sec){
+ if(!player || !ready || typeof player.getCurrentTime!=='function')return;
+ const cur=Number(player.getCurrentTime()||0);
+ const dur=Number(player.getDuration()||0);
+ const target=Math.max(0, dur?Math.min(dur-1,cur+sec):cur+sec);
+ player.seekTo(target,true);
+ $('seekLine').value=Math.floor(target);
+ $('curTimeLbl').textContent=fmtSec(target);
+}
+function next(){if(!queue.length)return;current=(current+1)%queue.length;loadCurrent(true);}
+function prev(){if(!queue.length)return;current=(current-1+queue.length)%queue.length;loadCurrent(true);}
 
-    function formatTime(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return "00:00";
-      const total = Math.floor(sec);
-      const m = Math.floor(total / 60);
-      const s = total % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
+$('settingsBtn').onclick=()=>{$('apiKey').value=apiKey;$('settings').showModal()};
+$('closeSettings').onclick=()=>$('settings').close();
+$('saveSettings').onclick=()=>{apiKey=$('apiKey').value.trim();localStorage.setItem('asmeMusicApiKey',apiKey);$('settings').close();fetchFeed(true)};
+$('refreshBtn').onclick=()=>fetchFeed(true);
+$('startBtn').onclick=()=>{if(!apiKey){$('settings').showModal();return;}if(queue.length)loadCurrent(true);else fetchFeed().then(()=>{setQueue();if(queue.length){current=0;loadCurrent(true)}})};
+$('searchBtn').onclick=render;
+$('searchBox').addEventListener('input',render);
+$('clearSearchBtn').onclick=()=>{$('searchBox').value='';render();$('searchBox').focus();};
+$('language').onchange=()=>{queue=[];current=-1;fetchFeed(false);};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');tab=b.dataset.tab;render()});
+$('nextBtn').onclick=next;$('prevBtn').onclick=prev;
+$('back10Btn').onclick=()=>seekBy(-10);
+$('fwd10Btn').onclick=()=>seekBy(10);
+$('playBtn').onclick=()=>{if(!player){$('startBtn').click();return;}if(player.getPlayerState()===1){player.pauseVideo();$('playBtn').textContent='▶'}else{player.playVideo();$('playBtn').textContent='Ⅱ'}};
+$('autoBtn').onclick=()=>{autoPlay=!autoPlay;$('autoBtn').textContent='Auto: '+(autoPlay?'ON':'OFF')};
 
-    function renderTracks(list, queryText = "") {
-      tracksGrid.innerHTML = "";
-      if (!list.length) {
-        tracksGrid.innerHTML = `<p class="muted">“${escapeHtml(queryText)}” ਲਈ ਕੋਈ ਗਾਣਾ ਨਹੀਂ ਮਿਲਿਆ। ਹੋਰ ਨਾਮ ਲਿਖ ਕੇ ਸਰਚ ਕਰੋ।</p>`;
-        return;
-      }
-      list.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "track-card";
-        card.innerHTML = `
-          <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-          <div class="track-info">
-            <div class="track-title">${escapeHtml(item.title)}</div>
-            <div class="muted">${escapeHtml(item.artist)} • ${escapeHtml(item.category || "Music")}</div>
-            <button type="button" class="btn-primary" style="margin-top: 6px;" onclick="playTrackAt(${idx})">▶ ਚਲਾਓ</button>
-          </div>
-        `;
-        tracksGrid.appendChild(card);
-      });
-    }
+$('seekLine').addEventListener('input',()=>{
+ isScrubbing=true;
+ $('curTimeLbl').textContent=fmtSec(Number($('seekLine').value));
+});
+$('seekLine').addEventListener('change',()=>{
+ const target=Number($('seekLine').value);
+ if(player && ready && typeof player.seekTo==='function'){
+  player.seekTo(target,true);
+ }
+ $('curTimeLbl').textContent=fmtSec(target);
+ isScrubbing=false;
+});
 
-    function playTrackAt(idx) {
-      const item = tracks[idx];
-      if (!item) return;
-      nowTitle.textContent = item.title;
-      nowArtist.textContent = item.artist;
-      seekBar.value = 0;
-      currentTimeLabel.textContent = "00:00";
-      durationLabel.textContent = "00:00";
+if(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length>=10){
+ $('waDirectBtn').href='https://wa.me/'+WHATSAPP_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent('Hello ASME Music, I want to enquire / submit a new release.');
+ $('waDirectBtn').style.display='inline-block';
+}
 
-      if (!ytReady) {
-        loadYouTubeAPI(() => {
-          createOrLoadVideo(item.videoId);
-        });
-      } else {
-        createOrLoadVideo(item.videoId);
-      }
-    }
+$('newReleaseForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const title=$('nrTitle').value.trim();
+ const artist=$('nrArtist').value.trim();
+ const lang=$('nrLang').value;
+ const link=$('nrLink').value.trim();
+ const notes=$('nrNotes').value.trim();
+ const msg=[
+  'New Release Request — ASME Music:',
+  '• Song: '+title,
+  '• Artist: '+artist,
+  '• Language: '+lang,
+  link?'• Link: '+link:'',
+  notes?'• Notes: '+notes:''
+ ].filter(Boolean).join('\n');
 
-    function loadYouTubeAPI(onReady) {
-      if (window.YT && window.YT.Player) {
-        ytReady = true;
-        if (onReady) onReady();
-        return;
-      }
-      const prevCallback = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = function () {
-        ytReady = true;
-        if (typeof prevCallback === "function") prevCallback();
-        if (onReady) onReady();
-      };
-      if (!document.getElementById("yt-iframe-api-script")) {
-        const tag = document.createElement("script");
-        tag.id = "yt-iframe-api-script";
-        tag.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(tag);
-      }
-    }
+ if(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length>=10){
+  window.open('https://wa.me/'+WHATSAPP_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  $('nrStatus').textContent='WhatsApp opened with your New Release request.';
+ }else{
+  if(navigator.clipboard && navigator.clipboard.writeText){
+   navigator.clipboard.writeText(msg).catch(()=>{});
+  }
+  $('nrStatus').textContent='Request ready & copied! Scan the WhatsApp QR code on the right to send it.';
+ }
+});
 
-    function createOrLoadVideo(videoId) {
-      if (!ytPlayer) {
-        ytPlayer = new YT.Player("ytHiddenHolder", {
-          height: "1",
-          width: "1",
-          videoId: videoId,
-          playerVars: {
-            autoplay: 1,
-            controls: 0,
-            playsinline: 1
-          },
-          events: {
-            onReady: (e) => {
-              e.target.playVideo();
-              startSeekLoop();
-            },
-            onStateChange: (e) => {
-              if (e.data === YT.PlayerState.PLAYING) {
-                playPauseBtn.textContent = "⏸ Pause";
-                const dur = ytPlayer.getDuration() || 0;
-                seekBar.max = Math.max(1, Math.floor(dur));
-                durationLabel.textContent = formatTime(dur);
-                startSeekLoop();
-              } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
-                playPauseBtn.textContent = "▶ Play";
-              }
-            }
-          }
-        });
-      } else {
-        ytPlayer.loadVideoById(videoId);
-        startSeekLoop();
-      }
-    }
+if(apiKey)fetchFeed(false);
 
-    function startSeekLoop() {
-      clearInterval(seekTimer);
-      seekTimer = setInterval(() => {
-        if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function" || isSeeking) return;
-        const curr = ytPlayer.getCurrentTime() || 0;
-        const dur = ytPlayer.getDuration() || 0;
-        if (dur > 0) {
-          seekBar.max = Math.floor(dur);
-          durationLabel.textContent = formatTime(dur);
-        }
-        seekBar.value = Math.floor(curr);
-        currentTimeLabel.textContent = formatTime(curr);
-      }, 500);
-    }
-
-    playPauseBtn.addEventListener("click", () => {
-      if (!ytPlayer) {
-        if (tracks.length > 0) playTrackAt(0);
-        return;
-      }
-      const state = ytPlayer.getPlayerState();
-      if (state === YT.PlayerState.PLAYING) {
-        ytPlayer.pauseVideo();
-      } else {
-        ytPlayer.playVideo();
-      }
-    });
-
-    // Seek Bar drag & tap handling
-    seekBar.addEventListener("input", () => {
-      isSeeking = true;
-      currentTimeLabel.textContent = formatTime(Number(seekBar.value));
-    });
-
-    seekBar.addEventListener("change", () => {
-      const targetSec = Number(seekBar.value);
-      if (ytPlayer && typeof ytPlayer.seekTo === "function") {
-        ytPlayer.seekTo(targetSec, true);
-      }
-      currentTimeLabel.textContent = formatTime(targetSec);
-      isSeeking = false;
-    });
-
-    // YouTube Search + Local Fallback
-    const apiKeyInput = document.getElementById("apiKeyInput");
-    const apiStatus = document.getElementById("apiStatus");
-    const savedKey = localStorage.getItem("asme_yt_api_key") || "";
-    if (savedKey) {
-      apiKeyInput.value = savedKey;
-      apiStatus.textContent = "API Key ਸੇਵ ਕੀਤੀ ਹੋਈ ਹੈ — ਹੁਣ ਤੁਸੀਂ ਕੋਈ ਵੀ ਗਾਣਾ ਸਰਚ ਕਰ ਸਕਦੇ ਹੋ।";
-    }
-
-    document.getElementById("toggleSettingsBtn").addEventListener("click", () => {
-      const panel = document.getElementById("settingsPanel");
-      panel.style.display = panel.style.display === "none" ? "block" : "none";
-    });
-
-    document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
-      const val = apiKeyInput.value.trim();
-      localStorage.setItem("asme_yt_api_key", val);
-      apiStatus.textContent = val ? "API Key ਸੇਵ ਹੋ ਗਈ ਹੈ।" : "API Key ਹਟਾ ਦਿੱਤੀ ਗਈ ਹੈ।";
-      if (searchInput.value.trim()) {
-        runSearch(searchInput.value.trim());
-      }
-    });
-
-    function filterLocalTracks(q) {
-      const lower = q.toLowerCase();
-      return SAMPLE_TRACKS.filter(
-        (t) =>
-          t.title.toLowerCase().includes(lower) ||
-          t.artist.toLowerCase().includes(lower) ||
-          (t.category && t.category.toLowerCase().includes(lower))
-      );
-    }
-
-    async function runSearch(rawQuery) {
-      const q = (rawQuery || "").trim();
-      const key = (localStorage.getItem("asme_yt_api_key") || "").trim();
-
-      if (!q) {
-        sectionHeading.textContent = "ਟ੍ਰੈਂਡਿੰਗ ਅਤੇ ਚੁਣੇ ਹੋਏ ਗਾਣੇ";
-        searchStatus.textContent = "";
-        tracks = [...SAMPLE_TRACKS];
-        renderTracks(tracks);
-        return;
-      }
-
-      sectionHeading.textContent = `ਸਰਚ ਨਤੀਜੇ: "${q}"`;
-
-      if (!key) {
-        const localMatches = filterLocalTracks(q);
-        tracks = localMatches;
-        searchStatus.textContent = "ਲੋਕਲ ਸੂਚੀ ਵਿੱਚੋਂ (ਪੂਰੇ YouTube ਸਰਚ ਲਈ ⚙ API Key ਵਿੱਚ Key ਪਾਓ)";
-        renderTracks(tracks, q);
-        return;
-      }
-
-      searchStatus.textContent = "YouTube 'ਤੇ ਖੋਜਿਆ ਜਾ ਰਿਹਾ ਹੈ...";
-      try {
-        const searchQuery = q.toLowerCase().includes("song") || q.toLowerCase().includes("music") ? q : `${q} song`;
-        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&q=${encodeURIComponent(searchQuery)}&key=${encodeURIComponent(key)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (!res.ok || data.error) {
-          const localMatches = filterLocalTracks(q);
-          tracks = localMatches;
-          searchStatus.textContent = "API Key ਜਾਂ quota ਵਿੱਚ ਸਮੱਸਿਆ ਹੈ — ਲੋਕਲ ਸੂਚੀ ਦਿਖਾਈ ਜਾ ਰਹੀ ਹੈ।";
-          renderTracks(tracks, q);
-          return;
-        }
-
-        const items = (data.items || []).filter((item) => item.id && item.id.videoId);
-        tracks = items.map((item) => ({
-          id: item.id.videoId,
-          title: item.snippet.title,
-          artist: item.snippet.channelTitle,
-          category: "YouTube",
-          videoId: item.id.videoId,
-          thumbnail: item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.default?.url || ""
-        }));
-        searchStatus.textContent = `${tracks.length} ਗਾਣੇ ਮਿਲੇ`;
-        renderTracks(tracks, q);
-      } catch (err) {
-        console.error(err);
-        tracks = filterLocalTracks(q);
-        searchStatus.textContent = "ਨੈੱਟਵਰਕ ਜਾਂ API ਸਮੱਸਿਆ — ਲੋਕਲ ਸੂਚੀ ਦਿਖਾਈ ਜਾ ਰਹੀ ਹੈ।";
-        renderTracks(tracks, q);
-      }
-    }
-
-    document.getElementById("searchBtn").addEventListener("click", () => {
-      clearTimeout(debounceTimer);
-      runSearch(searchInput.value);
-    });
-
-    searchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        clearTimeout(debounceTimer);
-        runSearch(searchInput.value);
-      }
-    });
-
-    searchInput.addEventListener("input", () => {
-      const val = searchInput.value;
-      clearTimeout(debounceTimer);
-      if (!val.trim()) {
-        runSearch("");
-        return;
-      }
-      // ਜਦੋਂ API Key ਨਾ ਹੋਵੇ ਤਾਂ ਟਾਈਪ ਕਰਦੇ ਹੀ ਲੋਕਲ ਸੂਚੀ ਫ਼ਿਲਟਰ ਹੋਵੇ; API Key ਹੋਣ 'ਤੇ ਰੁਕ ਕੇ ਸਰਚ ਹੋਵੇ
-      const hasKey = Boolean((localStorage.getItem("asme_yt_api_key") || "").trim());
-      debounceTimer = setTimeout(() => {
-        runSearch(val);
-      }, hasKey ? 550 : 150);
-    });
-
-    clearSearchBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      clearTimeout(debounceTimer);
-      runSearch("");
-      searchInput.focus();
-    });
-
-    // New Release Request Form
-    const directWaLink = document.getElementById("directWaLink");
-    if (WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length >= 10) {
-      directWaLink.href = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent("Hello ASME Music, I want to enquire / submit a new release.")}`;
-      directWaLink.style.display = "inline-block";
-    }
-
-    document.getElementById("releaseForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("songTitle").value.trim();
-      const artist = document.getElementById("artistName").value.trim();
-      const category = document.getElementById("songCategory").value;
-      const ytLink = document.getElementById("ytLink").value.trim();
-      const note = document.getElementById("releaseNote").value.trim();
-
-      const message =
-        `ਨਵਾਂ ਗਾਣਾ ਰਿਲੀਜ਼ ਰਿਕਵੈਸਟ (ASME Music):
-` +
-        `• ਗਾਣੇ ਦਾ ਨਾਮ: ${title}
-` +
-        `• ਆਰਟਿਸਟ: ${artist}
-` +
-        `• Category: ${category}
-` +
-        (ytLink ? `• YouTube Link: ${ytLink}
-` : "") +
-        (note ? `• ਨੋਟ: ${note}` : "");
-
-      const feedback = document.getElementById("releaseFeedback");
-      if (WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length >= 10) {
-        const waUrl = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
-        window.open(waUrl, "_blank", "noopener");
-        feedback.textContent = "WhatsApp ਚੈਟ ਖੋਲ੍ਹ ਦਿੱਤੀ ਗਈ ਹੈ—ਸੁਨੇਹਾ ਭੇਜ ਕੇ ਅੱਗੇ ਦੀ ਗੱਲਬਾਤ ਕਰੋ।";
-      } else {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(message).catch(() => {});
-        }
-        feedback.textContent = "ਵੇਰਵਾ ਤਿਆਰ ਹੈ! ਸੱਜੇ ਪਾਸੇ ਦਿੱਤਾ WhatsApp QR ਕੋਡ ਸਕੈਨ ਕਰੋ (ਸੁਨੇਹਾ ਕਾਪੀ ਵੀ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ)।";
-      }
-    });
-
-    renderTracks(tracks);
-  </script>
-</body>
-</html>
+function openLead(type){$('leadHeading').textContent=type;$('leadStatus').textContent='';$('leadModal').style.display='block';}
+function closeLead(){$('leadModal').style.display='none';}
+$('leadForm').addEventListener('submit',e=>{e.preventDefault();const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');leads.push({type:$('leadHeading').textContent,name:$('leadName').value,phone:$('leadPhone').value,email:$('leadEmail').value,details:$('leadDetails').value,created:new Date().toISOString()});localStorage.setItem('asmeMusicLeads',JSON.stringify(leads));$('leadStatus').textContent='Saved in this browser demo. No email has been sent.';$('leadForm').reset();});
+function openAdmin(){const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');$('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.');$('adminModal').style.display='block';}
+function exportLeads(){const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');const rows=[['Type','Name','Phone','Email','Details','Created'],...leads.map(x=>[x.type,x.name,x.phone,x.email,x.details,x.created])];const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='asme-music-enquiries.csv';a.click();URL.revokeObjectURL(a.href);}
+</script>
+</body></html>
