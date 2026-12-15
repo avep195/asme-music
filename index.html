@@ -60,7 +60,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </section>
 <div class="controls">
  <div class="search-wrap">
-  <input id="searchBox" placeholder="Search any song, singer or album…">
+  <input id="searchBox" placeholder="Search any song name, word or singer (e.g. Sukoon / ਸਕੂਨ)…">
   <button type="button" class="clear-x" id="clearSearchBtn" title="Clear search" aria-label="Clear search">✕</button>
  </div>
  <select id="language"><option value="all">All Indian languages</option><option value="Punjabi">Punjabi</option><option value="Hindi">Hindi</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Malayalam">Malayalam</option><option value="Kannada">Kannada</option><option value="Bengali">Bengali</option><option value="Marathi">Marathi</option><option value="Haryanvi">Haryanvi</option></select>
@@ -150,11 +150,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="dialog-actions"><button class="secondary" id="closeSettings">Cancel</button><button id="saveSettings">Save & load music</button></div>
 </dialog>
 <script>
-// Optional: add country code + number without + or spaces (e.g. "919876543210") to open WhatsApp chat directly.
-// Leave empty ("") to rely on whatsapp-qr.png scan + automatic clipboard copy.
 const WHATSAPP_NUMBER="";
 
-let apiKey=localStorage.getItem('asmeMusicApiKey')||'', tab='latest', songs=[], queue=[], current=-1, autoPlay=true, player=null, ready=false, isScrubbing=false, seekTimer=null;
+let apiKey=localStorage.getItem('asmeMusicApiKey')||'', tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, autoPlay=true, player=null, ready=false, isScrubbing=false, seekTimer=null, searchDebounce=null;
 const CACHE_TTL=6*60*60*1000;
 const $=id=>document.getElementById(id);
 
@@ -187,7 +185,7 @@ function fmtSec(sec){
  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
 
-function isValidSong(v,lang){
+function isValidSong(v,lang,strictLang=true){
  const title=(v.snippet?.title||'').toLowerCase();
  const desc=(v.snippet?.description||'').toLowerCase();
  const channel=(v.snippet?.channelTitle||'').toLowerCase();
@@ -195,10 +193,10 @@ function isValidSong(v,lang){
  const combined=title+' '+channel+' '+tags+' '+desc.slice(0,300);
  const dur=parseDurationSec(v.contentDetails?.duration);
 
- if(dur<75 || dur>720)return false;
+ if(dur && (dur<60 || dur>900))return false;
  if(NON_SONG_WORDS.some(w=>title.includes(w)||tags.includes(w)))return false;
 
- if(lang!=='all'){
+ if(strictLang && lang!=='all'){
   const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
   const audioLang=(v.snippet?.defaultAudioLanguage||v.snippet?.defaultLanguage||'').toLowerCase();
   if(cfg.block.some(b=>title.includes(b)||tags.includes(b)))return false;
@@ -270,7 +268,7 @@ async function fetchFeed(forceRefresh=false){
    items.push(...(details.items||[]));
   }
 
-  const valid=items.filter(v=>isValidSong(v,lang)).map(v=>({
+  const valid=items.filter(v=>isValidSong(v,lang,true)).map(v=>({
    id:v.id,
    title:v.snippet.title,
    channel:v.snippet.channelTitle,
@@ -300,18 +298,125 @@ async function fetchFeed(forceRefresh=false){
  }
 }
 
-function currentList(){return tab==='latest'?window.latestSongs||[]:window.topSongs||[];}
+function getLocalMatches(q){
+ const lower=(q||'').trim().toLowerCase();
+ const pool=[...(window.latestSongs||[]),...(window.topSongs||[]),...songs];
+ const seen=new Set();
+ const unique=pool.filter(s=>{
+  if(!s||!s.id||seen.has(s.id))return false;
+  seen.add(s.id);
+  return true;
+ });
+ if(!lower)return unique;
+ return unique.filter(s=>(s.title+' '+s.channel).toLowerCase().includes(lower));
+}
+
+async function performSearch(rawQuery){
+ const q=(rawQuery||'').trim();
+ activeQuery=q;
+ if(!q){
+  searchResults=[];
+  render();
+  return;
+ }
+
+ const localMatches=getLocalMatches(q);
+ if(!apiKey){
+  searchResults=localMatches;
+  render();
+  $('updated').textContent='Showing matching songs from loaded list ('+searchResults.length+' found). Add YouTube API key in Settings to search all songs.';
+  return;
+ }
+
+ const lang=$('language').value;
+ const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
+ $('updated').textContent='Searching all songs for "'+q+'"…';
+
+ try{
+  const langPrefix=lang!=='all'?lang+' ':'';
+  const queryText=langPrefix+q+' song -shorts -status -teaser -trailer';
+  const res=await yt('search',{
+   part:'snippet',
+   type:'video',
+   videoCategoryId:'10',
+   regionCode:'IN',
+   relevanceLanguage:cfg.audio,
+   maxResults:'40',
+   q:queryText
+  });
+
+  const ids=[...new Set((res.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean))];
+  let fetched=[];
+  if(ids.length){
+   const details=[];
+   for(let i=0;i<ids.length;i+=50){
+    const chunk=ids.slice(i,i+50);
+    const det=await yt('videos',{part:'snippet,statistics,contentDetails',id:chunk.join(',')});
+    details.push(...(det.items||[]));
+   }
+   fetched=details.filter(v=>isValidSong(v,lang,false)).map(v=>({
+    id:v.id,
+    title:v.snippet.title,
+    channel:v.snippet.channelTitle,
+    date:v.snippet.publishedAt,
+    views:Number((v.statistics&&v.statistics.viewCount)||0),
+    thumb:v.snippet.thumbnails.medium?.url||v.snippet.thumbnails.default?.url||''
+   }));
+  }
+
+  const combinedMap=new Map();
+  [...fetched,...localMatches].forEach(item=>{
+   if(item && item.id && !combinedMap.has(item.id)){
+    combinedMap.set(item.id,item);
+   }
+  });
+  searchResults=Array.from(combinedMap.values());
+  render();
+  $('updated').textContent='Found '+searchResults.length+' songs for "'+q+'"';
+ }catch(e){
+  searchResults=localMatches;
+  render();
+  $('updated').textContent='Search API notice: showing '+searchResults.length+' matching songs ('+e.message+')';
+ }
+}
+
+function currentList(){
+ if(activeQuery)return searchResults||[];
+ return tab==='latest'?window.latestSongs||[]:window.topSongs||[];
+}
+
 function render(){
- const list=currentList();const term=$('searchBox').value.trim().toLowerCase();
- const filtered=term?list.filter(s=>(s.title+' '+s.channel).toLowerCase().includes(term)):list;
+ const list=currentList();
  const langLabel=$('language').value==='all'?'Indian':$('language').value;
- $('sectionTitle').textContent=tab==='latest'?'Latest '+langLabel+' songs':tab==='top10'?'Top 10 new '+langLabel+' songs':'Top 50 new '+langLabel+' songs';
- const shown=tab==='top10'?filtered.slice(0,10):tab==='top50'?filtered.slice(0,50):filtered;
- $('songGrid').innerHTML=shown.length?shown.map((s,i)=>`<article class="song" data-id="${s.id}"><img class="thumb" src="${esc(s.thumb)}" loading="lazy"><div class="song-info"><div class="song-title">${tab!=='latest'?'<span class="rank">#'+(i+1)+'</span>':''}${esc(s.title)}</div><div class="meta">${esc(s.channel)} · ${formatViews(s.views)}</div></div></article>`).join(''):'<div class="empty">No matching songs found.</div>';
+ if(activeQuery){
+  $('sectionTitle').textContent='Songs matching "'+activeQuery+'" ('+list.length+')';
+ }else{
+  $('sectionTitle').textContent=tab==='latest'?'Latest '+langLabel+' songs':tab==='top10'?'Top 10 new '+langLabel+' songs':'Top 50 new '+langLabel+' songs';
+ }
+ const shown=activeQuery?list:(tab==='top10'?list.slice(0,10):tab==='top50'?list.slice(0,50):list);
+ $('songGrid').innerHTML=shown.length?shown.map((s,i)=>`<article class="song" data-id="${s.id}"><img class="thumb" src="${esc(s.thumb)}" loading="lazy"><div class="song-info"><div class="song-title">${(!activeQuery && tab!=='latest')?'<span class="rank">#'+(i+1)+'</span>':''}${esc(s.title)}</div><div class="meta">${esc(s.channel)} · ${formatViews(s.views)}</div></div></article>`).join(''):'<div class="empty">No matching songs found.</div>';
  document.querySelectorAll('.song[data-id]').forEach(el=>el.addEventListener('click',()=>playSong(el.dataset.id)));
 }
-function setQueue(){queue=currentList().slice(0,tab==='top10'?10:50);}
-function playSong(id){setQueue();let idx=queue.findIndex(s=>s.id===id);if(idx<0){queue=[...songs];idx=queue.findIndex(s=>s.id===id)}current=idx;loadCurrent(true);}
+
+function setQueue(){
+ if(activeQuery){
+  queue=[...(searchResults||[])];
+  return;
+ }
+ queue=currentList().slice(0,tab==='top10'?10:50);
+}
+
+function playSong(id){
+ setQueue();
+ let idx=queue.findIndex(s=>s.id===id);
+ if(idx<0){
+  const pool=[...(searchResults||[]),...songs];
+  queue=pool;
+  idx=queue.findIndex(s=>s.id===id);
+ }
+ current=idx;
+ loadCurrent(true);
+}
 
 function startSeekTracker(){
  clearInterval(seekTimer);
@@ -376,11 +481,42 @@ $('closeSettings').onclick=()=>$('settings').close();
 $('saveSettings').onclick=()=>{apiKey=$('apiKey').value.trim();localStorage.setItem('asmeMusicApiKey',apiKey);$('settings').close();fetchFeed(true)};
 $('refreshBtn').onclick=()=>fetchFeed(true);
 $('startBtn').onclick=()=>{if(!apiKey){$('settings').showModal();return;}if(queue.length)loadCurrent(true);else fetchFeed().then(()=>{setQueue();if(queue.length){current=0;loadCurrent(true)}})};
-$('searchBtn').onclick=render;
-$('searchBox').addEventListener('input',render);
-$('clearSearchBtn').onclick=()=>{$('searchBox').value='';render();$('searchBox').focus();};
-$('language').onchange=()=>{queue=[];current=-1;fetchFeed(false);};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');tab=b.dataset.tab;render()});
+
+$('searchBtn').onclick=()=>{clearTimeout(searchDebounce);performSearch($('searchBox').value);};
+$('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchDebounce);performSearch($('searchBox').value);}});
+$('searchBox').addEventListener('input',()=>{
+ clearTimeout(searchDebounce);
+ const val=$('searchBox').value.trim();
+ if(!val){
+  activeQuery='';
+  searchResults=[];
+  render();
+  return;
+ }
+ searchDebounce=setTimeout(()=>performSearch(val),450);
+});
+$('clearSearchBtn').onclick=()=>{
+ clearTimeout(searchDebounce);
+ $('searchBox').value='';
+ activeQuery='';
+ searchResults=[];
+ render();
+ $('searchBox').focus();
+};
+
+$('language').onchange=()=>{
+ queue=[];current=-1;
+ if(activeQuery){performSearch(activeQuery);}else{fetchFeed(false);}
+};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');
+ tab=b.dataset.tab;
+ activeQuery='';
+ searchResults=[];
+ $('searchBox').value='';
+ render();
+});
 $('nextBtn').onclick=next;$('prevBtn').onclick=prev;
 $('back10Btn').onclick=()=>seekBy(-10);
 $('fwd10Btn').onclick=()=>seekBy(10);
