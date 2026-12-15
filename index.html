@@ -1,1357 +1,423 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10101a">
-<title>ASME Music 🎵 — Indian Music Hub</title>
-<style>
-:root{
- --bg:#080711;
- --panel:#131124;
- --panel2:#1b1833;
- --text:#f7f5ff;
- --muted:#a69ec7;
- --accent:#ff4d8d;
- --accent2:#7c5cff;
- --gold:#ffb703;
- --ok:#22c55e;
- --border:rgba(167,139,250,0.20)
-}
-*{box-sizing:border-box}
-body{
- margin:0;
- background:
-  radial-gradient(circle at 86% -6%,rgba(255,77,141,0.22) 0,transparent 38%),
-  radial-gradient(circle at 14% 10%,rgba(124,92,255,0.22) 0,transparent 40%),
-  radial-gradient(circle at 50% 75%,rgba(255,183,3,0.06) 0,transparent 45%),
-  var(--bg);
- color:var(--text);
- font-family:Inter,system-ui,-apple-system,Arial,sans-serif
-}
-header{
- position:sticky;
- top:0;
- z-index:10;
- background:rgba(10,8,21,0.88);
- backdrop-filter:blur(18px);
- border-bottom:1px solid var(--border);
- box-shadow:0 8px 28px rgba(0,0,0,0.45)
-}
-.nav{
- max-width:1200px;
- margin:auto;
- padding:10px 16px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px
-}
-.logo{
- font-weight:900;
- letter-spacing:.5px;
- font-size:19px;
- white-space:nowrap;
- flex-shrink:0
-}
-.logo span{
- background:linear-gradient(120deg,var(--accent),var(--gold));
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent
-}
-.top-strip{
- display:flex;
- align-items:center;
- gap:6px;
- overflow-x:auto;
- scrollbar-width:none;
- -webkit-overflow-scrolling:touch;
- padding:2px 0
-}
-.top-strip::-webkit-scrollbar{display:none}
-.top-strip select.field{
- padding:7px 9px;
- font-size:12px;
- border-radius:10px;
- flex-shrink:0
-}
-.top-strip button.secondary{
- padding:7px 10px;
- font-size:12px;
- border-radius:10px;
- white-space:nowrap;
- flex-shrink:0
-}
-button,.btn{
- border:0;
- border-radius:12px;
- padding:11px 16px;
- background:linear-gradient(120deg,var(--accent),var(--accent2));
- color:#ffffff;
- font-weight:800;
- cursor:pointer;
- transition:.18s;
- box-shadow:0 6px 18px rgba(124,92,255,0.28)
-}
-button:hover{filter:brightness(1.07)}
-button:active{transform:scale(.98)}
-button.secondary{
- background:var(--panel2);
- border:1px solid var(--border);
- color:var(--text);
- font-weight:700;
- box-shadow:none
-}
-button.secondary:hover{border-color:rgba(255,77,141,0.45)}
-button.success-btn{
- background:linear-gradient(110deg,#16a34a,#22c55e);
- color:#05200e;
- box-shadow:0 6px 18px rgba(34,197,94,0.25)
-}
-main{max-width:1200px;margin:auto;padding:18px 16px 175px}
-.hero{
- border-radius:24px;
- padding:26px;
- background:linear-gradient(125deg,#1d1438,#161836 55%,#271332);
- border:1px solid rgba(255,77,141,0.28);
- display:grid;
- grid-template-columns:1.2fr .8fr;
- gap:18px;
- align-items:center;
- overflow:hidden;
- box-shadow:0 18px 42px rgba(0,0,0,0.5)
-}
-.hero h1{font-size:clamp(28px,4.6vw,52px);line-height:1.05;margin:8px 0}
-.hero p{color:#d8d2f0;max-width:560px;font-size:14px}
-.hero-art{font-size:84px;text-align:center;filter:drop-shadow(0 12px 28px rgba(255,77,141,0.32))}
-.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
-.controls{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0;align-items:center}
-.controls input,.controls select,.field{
- background:var(--panel);
- color:var(--text);
- border:1px solid var(--border);
- border-radius:11px;
- padding:11px 12px
-}
-.controls input:focus,.controls select:focus,.field:focus{
- outline:none;
- border-color:var(--accent)
-}
-.search-wrap{position:relative;flex:1;min-width:190px;display:flex;align-items:center}
-.search-wrap input{width:100%;padding-right:36px}
-.clear-x{position:absolute;right:8px;background:transparent;border:0;color:var(--muted);padding:4px 8px;font-size:15px;box-shadow:none}
-.clear-x:hover{color:var(--text)}
-.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0 14px;padding-bottom:2px}
-.tab{white-space:nowrap;background:var(--panel);border:1px solid var(--border);color:var(--muted);box-shadow:none}
-.tab.active{background:linear-gradient(120deg,rgba(255,77,141,0.22),rgba(124,92,255,0.24));color:#fff;border-color:var(--accent)}
-.recent-panel{margin-top:22px;background:linear-gradient(160deg,var(--panel),#100e20);border:1px solid var(--border);border-radius:20px;padding:18px}
-.recent-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.recent-head h2{margin:0;font-size:19px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 12px;flex-wrap:wrap}
-.section-head h2{margin:0;font-size:21px}
-.section-head small{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
-.song{background:linear-gradient(170deg,var(--panel),#0f0d1d);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s}
-.song:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 26px rgba(255,77,141,0.16)}
-.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#19162e;display:block}
-.song-info{padding:11px}
-.song-title{font-weight:750;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta{font-size:12px;color:var(--muted);margin-top:6px}
-.rank{color:var(--gold);font-weight:900;margin-right:6px}
-.empty{background:var(--panel);border:1px dashed var(--border);border-radius:16px;padding:22px;color:var(--muted);text-align:center}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASME Music</title>
+  <style>
+    :root {
+      --bg-top: #1b0c2e;
+      --bg-bottom: #0c0516;
+      --card-bg: rgba(34, 17, 56, 0.88);
+      --card-border: rgba(168, 85, 247, 0.24);
+      --pill-bg: rgba(43, 22, 70, 0.92);
+      --pill-border: rgba(255, 255, 255, 0.14);
+      --accent-purple: #8b5cf6;
+      --accent-pink: #ec4899;
+      --text-primary: #ffffff;
+      --text-secondary: #cbbadf;
+      --text-muted: #9e8cb8;
+    }
 
-/* Side Floating Non-Stop Song Box */
-.side-nonstop-box{position:fixed;right:12px;top:44%;transform:translateY(-50%);z-index:12;width:86px;background:linear-gradient(165deg,#24153d,#121024);border:1px solid var(--accent);border-radius:16px;padding:9px 6px;box-shadow:0 12px 28px rgba(0,0,0,0.65);display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;cursor:pointer;transition:.2s}
-.side-nonstop-box:hover{transform:translateY(-50%) scale(1.04);border-color:var(--gold)}
-.side-nonstop-icon{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--gold));color:#130712;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
-.side-nonstop-label{font-size:10.5px;font-weight:800;line-height:1.2;color:#fff}
-.side-nonstop-badge{font-size:10px;font-weight:800;color:#fde68a;background:rgba(255,183,3,0.14);border:1px solid rgba(255,183,3,0.42);padding:2px 6px;border-radius:999px}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-/* Modal for ₹10 QR + Done + Link + Note */
-.nonstop-modal-backdrop{display:none;position:fixed;inset:0;background:rgba(4,3,10,0.82);z-index:40;overflow:auto;padding:16px}
-.nonstop-modal-backdrop.open{display:flex;align-items:center;justify-content:center}
-.nonstop-modal{background:#131124;border:1px solid var(--border);border-radius:22px;max-width:520px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.8)}
-.nonstop-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.nonstop-qr-wrap{margin-top:14px;background:#0b0917;border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.nonstop-qr-wrap img{width:190px;height:190px;object-fit:contain;background:#fff;padding:8px;border-radius:12px}
-.done-banner{display:none;margin-top:14px;background:#0a2519;border:1px solid rgba(34,197,94,0.55);border-radius:14px;padding:14px}
-.done-banner.show{display:block}
-.done-tag{display:inline-block;background:#22c55e;color:#05200e;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px;letter-spacing:.5px}
-.unlocked-link-btn{display:inline-block;margin-top:10px;padding:11px 16px;border-radius:12px;background:#22c55e;color:#05200e;font-weight:800;text-decoration:none;font-size:14px}
-.guide-note{margin-top:12px;background:#19162e;border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;color:#f3effd}
-.guide-note b{color:var(--gold)}
+    body {
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 12px 14px 135px;
+    }
 
-.release-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:16px}
-.release-card{background:linear-gradient(165deg,var(--panel),#0f0d1d);border:1px solid var(--border);border-radius:18px;padding:18px}
-.release-form{display:grid;gap:10px;margin-top:12px}
-.qr-card{background:linear-gradient(165deg,var(--panel),#0f0d1d);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.qr-card img{width:190px;height:190px;object-fit:contain;background:#fff;padding:8px;border-radius:12px}
-.player{position:fixed;bottom:0;left:0;right:0;z-index:8;background:rgba(10,8,21,0.94);border-top:1px solid var(--border);backdrop-filter:blur(18px);padding:10px 14px;box-shadow:0 -10px 30px rgba(0,0,0,0.55)}
-.player-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
-.now{display:flex;align-items:center;gap:10px;min-width:0}
-.now img{width:58px;height:36px;object-fit:cover;border-radius:7px;background:#1b1833}
-.now-text{min-width:0}
-.now-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
-.now-text small{color:var(--muted);font-size:11px}
-.player-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.player-actions button{padding:8px 10px;font-size:12px;border-radius:10px}
-.player-actions .play{border-radius:50%;width:40px;height:40px;padding:0;font-size:15px}
-.seek-bar-row{grid-column:1 / -1;display:flex;align-items:center;gap:8px}
-.time-txt{font-size:11px;color:var(--muted);min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
-input[type="range"]#seekLine{flex:1;height:6px;accent-color:var(--accent);background:rgba(255,255,255,0.18);border-radius:999px;cursor:pointer;padding:0;border:0}
-iframe{width:100%;max-width:0;height:0;border:0;position:absolute}
-dialog{background:#131124;color:var(--text);border:1px solid var(--border);border-radius:20px;max-width:520px;width:calc(100% - 28px);padding:22px}
-dialog::backdrop{background:rgba(4,3,10,0.78)}
-.dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:650px){
- .nav{padding:9px 10px;gap:6px}
- .logo{font-size:15px}
- .top-strip{gap:5px}
- .top-strip select.field{padding:6px 7px;font-size:11px}
- .top-strip button.secondary{padding:6px 8px;font-size:11px}
- .hero{grid-template-columns:1fr;padding:18px;border-radius:18px}
- .hero-art{display:none}
- main{padding:14px 12px 175px}
- .controls{gap:7px;margin:12px 0}
- .controls input,.controls select,.field{padding:9px 10px;font-size:13px}
- .controls > button{padding:9px 12px;font-size:13px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .song-info{padding:9px}
- .player{padding:8px 10px}
- .player-inner{grid-template-columns:1fr;gap:8px}
- .player-actions{justify-content:space-between}
- .player-actions button{padding:7px 9px;font-size:12px}
- .player-actions .label{display:none}
- .side-nonstop-box{right:6px;top:45%;width:72px;padding:7px 5px;border-radius:12px}
- .side-nonstop-icon{width:28px;height:28px;font-size:14px}
- .side-nonstop-label{font-size:9.5px}
-}
+    .app-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
 
-.user-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,77,141,0.16);border:1px solid var(--accent);color:#fff;padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.auth-backdrop{display:none;position:fixed;inset:0;background:rgba(4,3,10,0.82);z-index:45;overflow:auto;padding:16px}
-.auth-backdrop.open{display:flex;align-items:center;justify-content:center}
-.auth-card{background:#131124;border:1px solid var(--border);border-radius:22px;max-width:460px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.8)}
-.auth-tabs{display:flex;gap:8px;margin:14px 0}
-.auth-tab{flex:1;padding:9px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--border);color:var(--muted);font-weight:700;font-size:12px;box-shadow:none}
-.auth-tab.active{background:rgba(255,77,141,0.2);color:#fff;border-color:var(--accent)}
-.auth-form{display:grid;gap:10px}
-.auth-note{font-size:12px;color:var(--muted);line-height:1.45;background:#0b0917;border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+    /* Top header: Release, Earn with us, Login / Sign Up (slightly smaller) */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      padding: 4px 0 12px;
+      flex-wrap: nowrap;
+    }
 
-.lang-picker-wrap{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:3px 7px;flex-shrink:0}
-.lang-picker-icon{font-size:14px;line-height:1;display:inline-flex;align-items:center;user-select:none}
-.lang-picker-wrap select.field{background:transparent;border:0;padding:4px 3px;font-size:12px;border-radius:7px;cursor:pointer}
-</style>
+    .top-pill {
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Hero card: exact lines & order, with large ASME Music 🎵 below Play your mood. */
+    .hero-card {
+      background: linear-gradient(155deg, rgba(56, 25, 92, 0.92) 0%, rgba(26, 12, 44, 0.96) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .eyebrow {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #e9d5ff;
+      margin-bottom: 5px;
+    }
+
+    .hero-beat {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.12;
+      color: #ffffff;
+    }
+
+    .hero-mood {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #f472b6;
+      margin-bottom: 10px;
+    }
+
+    .hero-brand-big {
+      font-size: 2.05rem;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      margin: 2px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-brand-big .brand-text {
+      background: linear-gradient(90deg, #ff9a5a 0%, #f59e0b 55%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-brand-big .music-icon {
+      -webkit-text-fill-color: initial;
+      color: #f59e0b;
+      font-size: 1.9rem;
+    }
+
+    .hero-desc {
+      font-size: 0.84rem;
+      line-height: 1.42;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .start-btn {
+      background: linear-gradient(90deg, #8b5cf6 0%, #a855f7 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Search row */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .search-input-box {
+      flex: 1.35;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-box {
+      flex: 0.85;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Action buttons */
+    .action-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-search {
+      background: linear-gradient(90deg, #8b5cf6 0%, #a855f7 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-refresh {
+      background: var(--pill-bg);
+      color: #ffffff;
+      border: 1px solid var(--pill-border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      background: var(--pill-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--pill-border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: rgba(139, 92, 246, 0.28);
+      border-color: #a855f7;
+      color: #ffffff;
+    }
+
+    /* Latest Indian music section */
+    .feed-section {
+      margin-top: 16px;
+    }
+
+    .feed-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .feed-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .feed-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Bottom player */
+    .player {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #140824;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 14px 12px;
+    }
+
+    .player-inner {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .thumb-box {
+      width: 42px;
+      height: 34px;
+      border-radius: 6px;
+      background: #2b1646;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .track-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .track-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .c-btn {
+      background: #24123b;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .c-play {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #ffffff;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .timeline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 18%;
+      height: 100%;
+      background: #ec4899;
+    }
+  </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">ASME <span>Music 🎵</span></div><div class="top-strip"><div class="lang-picker-wrap" title="Change Language / ਭਾਸ਼ਾ ਬਦਲੋ"><span class="lang-picker-icon" aria-hidden="true">🌐</span><select id="uiLangSelect" class="field" aria-label="Change Language — ਪੰਜਾਬੀ / हिन्दी / English"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">हिन्दी</option><option value="en">English</option></select></div><button class="secondary" id="hdrNonstopBtn" onclick="openNonstopModal()">ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)</button><button class="secondary" id="hdrNewRelBtn" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button><button class="secondary" id="hdrEarnBtn" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button><button class="secondary" id="authBtn" onclick="openAuthModal()">🔐 Login / Sign Up</button><button class="secondary" id="settingsBtn" style="display:none">⚙ Settings</button></div></div></header>
+  <div class="app-wrap">
+    <!-- Top bar (slightly smaller) -->
+    <header class="top-bar">
+      <button class="top-pill" type="button">Release</button>
+      <button class="top-pill" type="button">Earn with us</button>
+      <button class="top-pill" type="button">Login / Sign Up</button>
+    </header>
 
-<div id="authModal" class="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
- <div class="auth-card">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-   <div>
-    <div class="eyebrow">ASME Music Account</div>
-    <h2 id="authModalTitle" style="margin:4px 0">ਈਮੇਲ / ਮੋਬਾਈਲ ਲੌਗਇਨ</h2>
-   </div>
-   <button type="button" class="secondary" onclick="closeAuthModal()">✕</button>
-  </div>
-  <div id="authLoggedInBox" style="display:none;margin-top:12px;background:#092418;border:1px solid rgba(34,197,94,0.45);border-radius:14px;padding:14px">
-   <div style="font-weight:800;color:#86efac">✓ ਲੌਗਇਨ ਹੋਇਆ ਹੋਇਆ ਹੈ</div>
-   <div id="authCurrentUserText" class="meta" style="margin-top:4px;color:#e6f6fa"></div>
-   <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-    <button type="button" class="secondary" onclick="logoutUser()">Logout</button>
-    <button type="button" onclick="closeAuthModal()">Continue</button>
-   </div>
-  </div>
-  <div id="authFormsWrap">
-   <div class="auth-tabs">
-    <button type="button" class="auth-tab active" data-authmode="login" onclick="switchAuthMode('login')">Login</button>
-    <button type="button" class="auth-tab" data-authmode="signup" onclick="switchAuthMode('signup')">ਨਵਾਂ ਪਾਸਵਰਡ ਬਣਾਓ</button>
-    <button type="button" class="auth-tab" data-authmode="phone" onclick="switchAuthMode('phone')">ਮੋਬਾਈਲ ਨੰਬਰ</button>
-   </div>
-   <form id="emailAuthForm" class="auth-form">
-    <input class="field" id="authEmail" type="email" placeholder="ਈਮੇਲ ਆਈਡੀ (example@gmail.com) *" required>
-    <input class="field" id="authPassword" type="password" placeholder="ਪਾਸਵਰਡ *" required>
-    <input class="field" id="authPasswordConfirm" type="password" placeholder="ਨਵਾਂ ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਭਰੋ *" style="display:none">
-    <button type="submit" id="emailAuthSubmitBtn">ਲੌਗਇਨ ਕਰੋ</button>
-   </form>
-   <form id="phoneAuthForm" class="auth-form" style="display:none">
-    <input class="field" id="authPhone" type="tel" placeholder="ਮੋਬਾਈਲ ਨੰਬਰ (+919876543210) *" required>
-    <input class="field" id="authPhoneOtp" type="text" placeholder="OTP ਕੋਡ (4-6 ਅੰਕ, ਜਿਵੇਂ 1234)" required>
-    <button type="submit">ਮੋਬਾਈਲ ਨਾਲ ਲੌਗਇਨ ਕਰੋ</button>
-   </form>
-   <p id="authStatusMsg" class="meta" style="margin-top:10px"></p>
-   <div class="auth-note"><b>ਨੋਟ:</b> ਈਮੇਲ ਆਈਡੀ ਅਤੇ ਨਵੇਂ ਪਾਸਵਰਡ ਨਾਲ ਅਕਾਊਂਟ ਬਣਾ ਕੇ ਲੌਗਇਨ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਮੋਬਾਈਲ ਨੰਬਰ ਨਾਲ ਲੌਗਇਨ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਲਈ local demo OTP ਰਾਹੀਂ ਕੰਮ ਕਰਦਾ ਹੈ — ਅਸਲ SMS/OTP ਜਾਂ ਕਈ ਡਿਵਾਈਸਾਂ 'ਤੇ ਪੱਕਾ ਲੌਗਇਨ ਰੱਖਣ ਲਈ Firebase/Backend Auth ਜੋੜਨੀ ਪੈਂਦੀ ਹੈ। API Settings ਸਿਰਫ਼ ਤੁਹਾਡੀ Admin Email ਲਈ ਹੀ ਖੁੱਲ੍ਹੇਗੀ।</div>
-  </div>
- </div>
-</div>
+    <!-- Main hero box: same lines & order, ASME Music 🎵 moved below Play your mood. -->
+    <section class="hero-card">
+      <div class="eyebrow">ONE PLACE. EVERY INDIAN VIBE.</div>
+      <div class="hero-beat">Feel the beat.</div>
+      <div class="hero-mood">Play your mood.</div>
+      <div class="hero-brand-big">
+        <span class="brand-text">ASME Music</span>
+        <span class="music-icon">🎵</span>
+      </div>
+      <p class="hero-desc">
+        Discover fresh releases and popular music videos from across India — Punjabi, Hindi, Tamil, Telugu, and more.
+      </p>
+      <button class="start-btn" type="button">▶ Start listening</button>
+    </section>
 
-<!-- Side Floating Small Box with Icon & Label -->
-<div id="sideNonstopBox" class="side-nonstop-box" role="button" tabindex="0" aria-label="ਨੌਨ ਸਟਾਪ ਸੌਂਗ" onclick="openNonstopModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openNonstopModal();}">
- <div class="side-nonstop-icon">🎶</div>
- <div class="side-nonstop-label">ਨੌਨ ਸਟਾਪ ਸੌਂਗ</div>
- <div id="sideStatusBadge" class="side-nonstop-badge">₹10 QR</div>
-</div>
+    <!-- Search inputs -->
+    <div class="search-row">
+      <div class="search-input-box">Search any song name, wor...</div>
+      <div class="lang-box">All Indian lang...</div>
+    </div>
 
-<!-- Side Box Click Modal: ₹10 Scan QR -> Done -> Show Link + How-To Note -->
-<div id="nonstopModal" class="nonstop-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nonstopModalTitle">
- <div class="nonstop-modal">
-  <div class="nonstop-modal-head">
-   <div>
-    <div id="nonstopEyebrow" class="eyebrow">Non-Stop Song Pass</div>
-    <h2 id="nonstopModalTitle" style="margin:4px 0">🎶 ਨੌਨ ਸਟਾਪ ਸੌਂਗ — ₹10</h2>
-   </div>
-   <button type="button" class="secondary" onclick="closeNonstopModal()">✕</button>
-  </div>
-  <p id="nonstopDesc" class="meta" style="margin-top:6px">ਇਸ ਲਿੰਕ ਨੂੰ ਓਪਨ ਕਰਕੇ ਤੁਸੀਂ ਨੌਨ-ਸਟਾਪ ਸੌਂਗ ਸੁਣ ਸਕਦੇ ਹੋ, ਪਰ ਇਸ ਦੇ ਲਈ ਤੁਹਾਨੂੰ <b>10 ਰੁਪਏ</b> ਪੇ ਕਰਨਾ ਹੋਵੇਗਾ।</p>
+    <!-- Search & Refresh -->
+    <div class="action-btns">
+      <button class="btn-search" type="button">Search</button>
+      <button class="btn-refresh" type="button">↻ Refresh</button>
+    </div>
 
-  <div id="qrScanStep" class="nonstop-qr-wrap">
-   <div id="qrBoxTitle" style="font-weight:800;font-size:15px">₹10 ਸਕੈਨ ਬਾਰ ਕੋਡ (QR Code)</div>
-   <img id="paymentQrImg" src="payment-qr.png" alt="₹10 Payment Scan QR Code" onerror="this.alt='payment-qr.png ਫ਼ਾਈਲ GitHub ਵਿੱਚ ਅਪਲੋਡ ਕਰੋ';this.style.height='auto';">
-   <div id="qrHelperText" class="meta">ਆਪਣੇ UPI ਐਪ ਨਾਲ ਇਹ ₹10 ਵਾਲਾ QR ਕੋਡ ਸਕੈਨ ਕਰਕੇ ਪੇਮੈਂਟ ਕਰੋ। ਪੇਮੈਂਟ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੇਠਾਂ <b>ਪੇਮੈਂਟ ਕਰ ਦਿੱਤੀ ਹੈ</b> ਦਬਾਓ, ਤਦ ਹੀ <b>Done</b> ਬਟਨ ਸ਼ੋਅ ਹੋਵੇਗਾ।</div>
-   <button type="button" id="paidConfirmBtn" class="secondary" style="width:100%">ਮੈਂ ₹10 ਪੇਮੈਂਟ ਕਰ ਦਿੱਤੀ ਹੈ</button>
-   <button type="button" id="markDoneBtn" class="success-btn" style="width:100%;display:none">Done (₹10 Payment Complete)</button>
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" type="button">✨ Latest releases</button>
+      <button class="tab" type="button">🔥 Top 10</button>
+      <button class="tab" type="button">🏆 Top 50</button>
+    </div>
+
+    <!-- Latest Indian music -->
+    <section class="feed-section">
+      <h2 class="feed-title">Latest Indian music</h2>
+      <p class="feed-sub">Add a YouTube API key in Settings to load songs</p>
+      <div class="feed-card">Your music feed</div>
+    </section>
   </div>
 
-  <div id="doneUnlockArea" class="done-banner">
-   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-    <span class="done-tag">✓ DONE</span>
-    <button type="button" id="lockAgainBtn" class="secondary" style="padding:5px 10px;font-size:11px">Lock Again</button>
-   </div>
-   <div id="doneSuccessText" style="margin-top:10px;font-weight:750;color:#86efac">ਪੇਮੈਂਟ ਡਨ ਹੋ ਗਈ ਹੈ! ਤੁਹਾਡਾ ਨੌਨ-ਸਟਾਪ ਸੌਂਗ ਲਿੰਕ ਹੇਠਾਂ ਸ਼ੋਅ ਹੋ ਰਿਹਾ ਹੈ:</div>
-   <a id="unlockedNonstopAnchor" class="unlocked-link-btn" href="https://brave.com/" target="_blank" rel="noopener noreferrer">▶ Open Non-Stop Song Link (https://brave.com/)</a>
-
-   <div id="guideNoteBox" class="guide-note">
-    <b>ਨੋਟ — ਲਿੰਕ ਓਪਨ ਕਿਵੇਂ ਕਰਨਾ ਹੈ ਅਤੇ ਸੌਂਗ ਨੌਨ-ਸਟਾਪ ਕਿਵੇਂ ਪਲੇ ਹੋਣਗੇ:</b><br>
-    1. ਲਿੰਕ ਨੂੰ ਕਾਪੀ ਕਰੋ ਅਤੇ ਇਸ ਐਪ ਦੇ ਵਿੱਚ ਆ ਕੇ ਪੇਸਟ ਕਰ ਦਿਓ, ਜਾਂ ਉੱਪਰ ਦਿੱਤੇ ਲਿੰਕ <b>(https://brave.com/)</b> &#39;ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਇਸ ਨੂੰ ਨਵੇਂ ਟੈਬ/ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਓਪਨ ਕਰੋ।<br>
-    2. ਲਿੰਕ ਓਪਨ ਹੋਣ ਤੋਂ ਬਾਅਦ ਆਪਣੀ ਪਲੇਲਿਸਟ ਜਾਂ ਗਾਣੇ ਚਲਾਓ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ <b>Autoplay / Background / Continuous Play</b> ਚਾਲੂ ਰੱਖੋ ਤਾਂ ਜੋ ਇੱਕ ਗਾਣਾ ਖ਼ਤਮ ਹੁੰਦਿਆਂ ਹੀ ਅਗਲਾ ਗਾਣਾ ਬਿਨਾਂ ਰੁਕੇ ਨੌਨ-ਸਟਾਪ ਪਲੇ ਹੁੰਦਾ ਰਹੇ।
-   </div>
+  <!-- Player -->
+  <div class="player">
+    <div class="player-inner">
+      <div class="player-top">
+        <div class="thumb-box"></div>
+        <div>
+          <div class="track-title">Nothing playing</div>
+          <div class="track-sub">Choose a song to begin</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="c-btn" type="button">⏮</button>
+        <button class="c-btn" type="button">-10s</button>
+        <button class="c-play" type="button">▶</button>
+        <button class="c-btn" type="button">+10s</button>
+        <button class="c-btn" type="button">⏭</button>
+      </div>
+      <div class="timeline">
+        <span>00:00</span>
+        <div class="bar"><div class="bar-fill"></div></div>
+        <span>00:00</span>
+      </div>
+    </div>
   </div>
- </div>
-</div>
-
-<main>
-<section class="hero">
- <div><div class="eyebrow">One place. Every Indian vibe.</div><h1>Feel the beat.<br><span style="color:var(--accent)">Play your mood.</span></h1>
- <p>Discover fresh releases and popular music videos from across India — Punjabi, Hindi, Tamil, Telugu, and more.</p>
- <button id="startBtn">▶ Start listening</button></div>
- <div class="hero-art">🎧</div>
-</section>
-<div class="controls">
- <div class="search-wrap">
-  <input id="searchBox" placeholder="Search any song name, word or singer (e.g. Sukoon / ਸਕੂਨ)…">
-  <button type="button" class="clear-x" id="clearSearchBtn" title="Clear search" aria-label="Clear search">✕</button>
- </div>
- <select id="language"><option value="all">All Indian languages</option><option value="Punjabi">Punjabi</option><option value="Hindi">Hindi</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Malayalam">Malayalam</option><option value="Kannada">Kannada</option><option value="Bengali">Bengali</option><option value="Marathi">Marathi</option><option value="Haryanvi">Haryanvi</option></select>
- <button id="searchBtn">Search</button>
- <button class="secondary" id="refreshBtn" title="Refresh feed">↻ Refresh</button>
-</div>
-<div class="tabs"><button class="tab active" data-tab="latest">✨ Latest releases</button><button class="tab" data-tab="top10">🔥 Top 10</button><button class="tab" data-tab="top50">🏆 Top 50</button><button class="tab" data-tab="recent">🕒 Recent</button></div>
-<div class="section-head"><h2 id="sectionTitle">Latest Indian music</h2><small id="updated">Add a YouTube API key in Settings to load songs</small></div>
-<div id="songGrid" class="grid"><div class="empty">Your music feed will appear here.<br><br>Open ⚙ Settings and add a YouTube Data API key to get started.</div></div>
-
-<section id="recentPlayedSection" class="recent-panel">
- <div class="recent-head">
-  <div>
-   <div class="eyebrow">Listening History</div>
-   <h2>🕒 ਰੀਸੈਂਟ ਸੌਂਗ (Recent Played)</h2>
-  </div>
-  <div style="display:flex;gap:8px;align-items:center">
-   <small id="recentCountLabel" class="meta" style="margin:0">0 ਸੌਂਗ</small>
-   <button type="button" id="clearRecentBtn" class="secondary" style="padding:7px 11px;font-size:12px">Clear Recent</button>
-  </div>
- </div>
- <div id="recentGrid" class="grid"><div class="empty">ਜਦੋਂ ਵੀ ਤੁਸੀਂ ਕੋਈ ਸੌਂਗ ਸੁਣੋਗੇ, ਉਹ ਇੱਥੇ ਰੀਸੈਂਟ ਵਿੱਚ ਦਿਖੇਗਾ।</div></div>
-</section>
-
-<!-- New Release Submission + WhatsApp QR Inquiry -->
-<section id="newReleaseSection" class="release-qr-grid">
- <div class="release-card">
-  <div class="eyebrow">Artist & Label Desk</div>
-  <h2 style="margin:6px 0">🎶 New Release / Submit Song</h2>
-  <p class="meta">Want to feature or release a song on ASME Music? Fill in the details below to prepare your WhatsApp request message.</p>
-  <form id="newReleaseForm" class="release-form">
-   <input class="field" id="nrTitle" placeholder="Song Title *" required>
-   <input class="field" id="nrArtist" placeholder="Artist / Singer Name *" required>
-   <select class="field" id="nrLang">
-    <option value="Punjabi">Punjabi</option>
-    <option value="Hindi">Hindi</option>
-    <option value="Tamil">Tamil</option>
-    <option value="Telugu">Telugu</option>
-    <option value="Haryanvi">Haryanvi</option>
-    <option value="Other Indian">Other Indian</option>
-   </select>
-   <input class="field" id="nrLink" type="url" placeholder="YouTube / Audio Link (https://...)">
-   <textarea class="field" id="nrNotes" rows="2" placeholder="Release date, promotion note or contact info..."></textarea>
-   <button type="submit">Send New Release Request</button>
-  </form>
-  <p id="nrStatus" class="meta" style="margin-top:10px"></p>
- </div>
-
- <div class="qr-card">
-  <div class="eyebrow">Direct WhatsApp Inquiry</div>
-  <h2 style="margin:4px 0">Scan QR for WhatsApp</h2>
-  <p class="meta">Scan the QR code with your phone camera or WhatsApp scanner for song submissions, promotions, and inquiries.</p>
-  <img src="whatsapp-qr.png" alt="ASME Music WhatsApp QR Code" onerror="this.alt='Upload whatsapp-qr.png to GitHub repository';this.style.height='auto';">
-  <a id="waDirectBtn" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none"><button type="button" class="secondary">Open WhatsApp Chat</button></a>
- </div>
-</section>
-
-<section id="earn" style="margin-top:34px">
- <div class="section-head"><h2>💸 Earn with ASME Music</h2><small>Music, creators & brand partnerships</small></div>
- <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">🎤</div><h3>Promote your song</h3><p class="meta">Get your new release featured in our promotion area. Submit your details for a paid promotion quote.</p><button onclick="openLead('Artist song promotion')">Submit a song</button></article>
-  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">📢</div><h3>Advertise with us</h3><p class="meta">Promote your brand, event, studio, DJ service or music business to our visitors.</p><button onclick="openLead('Brand advertising')">Request advertising</button></article>
-  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">🛍️</div><h3>Music accessories</h3><p class="meta">A future affiliate shelf for headphones, speakers, microphones and creator gear.</p><button class="secondary" onclick="document.getElementById('affiliateInfo').scrollIntoView({behavior:'smooth'})">View store info</button></article>
-  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">📰</div><h3>Music news & features</h3><p class="meta">Discover artist interviews, release stories and original music coverage.</p><button class="secondary" onclick="openLead('Music news / artist feature')">Pitch a story</button></article>
- </div>
- <div class="section-head" style="margin-top:24px"><h2>Sponsored spotlight</h2><small>Advertising space</small></div>
- <div class="empty" style="margin-bottom:14px"><b>ASME Music Ad Promise</b><br>Our website advertisements stay in banner spaces. We will not insert our own audio/video ads during a song or pause playback for an ad. Any optional 10–15 second ad before or after a song is not enabled in this version. YouTube may independently show ads inside its embedded player; this website cannot control or guarantee their timing.</div>
- <div style="border:1px dashed #ff91ae88;background:linear-gradient(100deg,#281b35,#19192a);padding:22px;border-radius:16px;text-align:center"><div class="eyebrow">Your brand can appear here</div><h3 style="margin:9px 0">Reach music lovers on ASME Music</h3><p class="meta">Sponsored banner placement is available after an advertising agreement. Ads on this website are static banners and will never pause a song.</p><button onclick="openLead('Sponsored banner enquiry')">Book a sponsored spot</button></div>
- <div id="affiliateInfo" class="section-head" style="margin-top:24px"><h2>🎧 Creator & audio gear</h2><small>Affiliate shop area</small></div>
- <div class="empty">Affiliate product cards will be activated after approved affiliate links are added. Purchases may earn ASME Music a commission at no extra cost to the buyer. Affiliate links will be clearly disclosed.</div>
- <div class="section-head" style="margin-top:24px"><h2>For artists & businesses</h2><small>Registration / enquiry</small></div>
- <div class="empty">Use the enquiry form to contact ASME Music about song promotion, sponsored placements, artist features or partnerships.</div>
-</section>
-<div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="secondary" onclick="openAdmin()">Admin tools (demo)</button></div>
-<div id="leadModal" style="display:none;position:fixed;inset:0;background:#000b;z-index:30;overflow:auto;padding:20px"><div style="max-width:520px;margin:5vh auto;background:#171725;border:1px solid #ffffff30;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="leadHeading" style="margin:0">Enquiry</h2><button class="secondary" onclick="closeLead()">✕</button></div><p class="meta">Fill in your details. This demo saves the enquiry in this browser only; connect a form backend or business email before publishing.</p><form id="leadForm"><label>Name / Business</label><input class="field" id="leadName" required style="width:100%;margin:6px 0 12px"><label>Phone / WhatsApp</label><input class="field" id="leadPhone" required style="width:100%;margin:6px 0 12px"><label>Email</label><input class="field" id="leadEmail" type="email" style="width:100%;margin:6px 0 12px"><label>Song / Website / Details</label><textarea class="field" id="leadDetails" rows="4" style="width:100%;margin:6px 0 12px;resize:vertical"></textarea><button type="submit">Save enquiry</button></form><p id="leadStatus" class="meta"></p></div></div>
-<div id="adminModal" style="display:none;position:fixed;inset:0;background:#000d;z-index:31;overflow:auto;padding:20px"><div style="max-width:560px;margin:5vh auto;background:#171725;border:1px solid #ffffff30;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Admin tools — demo</h2><button class="secondary" onclick="document.getElementById('adminModal').style.display='none'">✕</button></div><p class="meta">Local browser demo only. This is not a secure multi-user admin system and does not publish ads or process payments.</p><div id="adminSummary" class="empty"></div><button class="secondary" style="margin-top:12px" onclick="exportLeads()">Export enquiries CSV</button><p class="meta">For live use, connect a protected server-side admin login, database, payment provider and email notifications.</p></div></div>
-<footer>ASME Music 🎵 · Music videos are played from YouTube. Song availability, rankings and playback are subject to YouTube and regional availability. Our own ad placements are page banners only and do not interrupt playback.</footer>
-</main>
-<div class="player"><div class="player-inner">
- <div class="now"><img id="nowThumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='40'%3E%3Crect width='100%25' height='100%25' fill='%23252538'/%3E%3C/svg%3E" alt=""><div class="now-text"><b id="nowTitle">Nothing playing</b><small id="nowArtist">Choose a song to begin</small></div></div>
- <div class="player-actions">
-  <button class="secondary" id="prevBtn" title="Previous song">⏮</button>
-  <button class="secondary" id="back10Btn" title="Back 10 seconds">-10s</button>
-  <button class="play" id="playBtn" title="Play / Pause">▶</button>
-  <button class="secondary" id="fwd10Btn" title="Forward 10 seconds">+10s</button>
-  <button class="secondary" id="nextBtn" title="Next song">⏭</button>
-  <button class="secondary label" id="autoBtn">Auto: ON</button>
- </div>
- <div class="seek-bar-row">
-  <span id="curTimeLbl" class="time-txt">00:00</span>
-  <input id="seekLine" type="range" min="0" max="100" value="0" step="1" aria-label="Seek audio position">
-  <span id="durTimeLbl" class="time-txt">00:00</span>
- </div>
-</div></div>
-<div id="ytHost"></div>
-<dialog id="settings">
- <h2 style="margin-top:0">YouTube setup</h2>
- <p style="color:var(--muted);font-size:14px">This site uses the official YouTube Data API to discover music videos. Create an API key in Google Cloud Console, enable <b>YouTube Data API v3</b>, then paste the key below.</p>
- <label>YouTube Data API key</label><input class="field" id="apiKey" style="width:100%;margin-top:7px" placeholder="Paste API key">
- <p style="color:var(--muted);font-size:12px">The key is saved only in this browser. Restrict it to your website domain and YouTube Data API v3 in Google Cloud. API quota limits apply.</p>
- <div class="dialog-actions"><button class="secondary" id="closeSettings">Cancel</button><button id="saveSettings">Save & load music</button></div>
-</dialog>
-<script>
-const WHATSAPP_NUMBER="";
-const NONSTOP_SONGS_URL="https://brave.com/";
-const PAY_DONE_KEY="asmeMusicNonstopDone_v3";
-const PAY_CONFIRMED_KEY="asmeMusicPaidConfirmed_v3";
-const RECENT_SONGS_KEY="asmeMusicRecentSongs_v1";
-const UI_LANG_KEY="asmeMusicUiLang_v1";
-
-const UI_TEXTS={
- pa:{
-  hdrNonstop:'ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)',
-  hdrNewRel:'New Release',
-  hdrEarn:'Earn with us',
-  hdrSettings:'⚙ Settings',
-  heroEyebrow:'One place. Every Indian vibe.',
-  heroTitle:'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
-  heroSub:'Discover fresh releases and popular music videos from across India — Punjabi, Hindi, Tamil, Telugu, and more.',
-  startBtn:'▶ Start listening',
-  searchPh:'Search any song name, word or singer (e.g. Sukoon / ਸਕੂਨ)…',
-  searchBtn:'Search',
-  refreshBtn:'↻ Refresh',
-  tabLatest:'✨ Latest releases',
-  tabTop10:'🔥 Top 10',
-  tabTop50:'🏆 Top 50',
-  tabRecent:'🕒 Recent',
-  sideLabel:'ਨੌਨ ਸਟਾਪ ਸੌਂਗ',
-  nonstopEyebrow:'Non-Stop Song Pass',
-  nonstopTitle:'🎶 ਨੌਨ ਸਟਾਪ ਸੌਂਗ — ₹10',
-  nonstopDesc:'ਇਸ ਲਿੰਕ ਨੂੰ ਓਪਨ ਕਰਕੇ ਤੁਸੀਂ ਨੌਨ-ਸਟਾਪ ਸੌਂਗ ਸੁਣ ਸਕਦੇ ਹੋ, ਪਰ ਇਸ ਦੇ ਲਈ ਤੁਹਾਨੂੰ <b>10 ਰੁਪਏ</b> ਪੇ ਕਰਨਾ ਹੋਵੇਗਾ।',
-  qrBoxTitle:'₹10 ਸਕੈਨ ਬਾਰ ਕੋਡ (QR Code)',
-  qrHelperText:'ਆਪਣੇ UPI ਐਪ ਨਾਲ ਇਹ ₹10 ਵਾਲਾ QR ਕੋਡ ਸਕੈਨ ਕਰਕੇ ਪੇਮੈਂਟ ਕਰੋ। ਪੇਮੈਂਟ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੇਠਾਂ <b>ਪੇਮੈਂਟ ਕਰ ਦਿੱਤੀ ਹੈ</b> ਦਬਾਓ, ਤਦ ਹੀ <b>Done</b> ਬਟਨ ਸ਼ੋਅ ਹੋਵੇਗਾ।',
-  paidConfirmBtn:'ਮੈਂ ₹10 ਪੇਮੈਂਟ ਕਰ ਦਿੱਤੀ ਹੈ',
-  markDoneBtn:'Done (₹10 Payment Complete)',
-  lockAgainBtn:'Lock Again',
-  doneSuccessText:'ਪੇਮੈਂਟ ਡਨ ਹੋ ਗਈ ਹੈ! ਤੁਹਾਡਾ ਨੌਨ-ਸਟਾਪ ਸੌਂਗ ਲਿੰਕ ਹੇਠਾਂ ਸ਼ੋਅ ਹੋ ਰਿਹਾ ਹੈ:',
-  unlockedLinkText:'▶ Open Non-Stop Song Link (https://brave.com/)',
-  guideNoteHtml:'<b>ਨੋਟ — ਲਿੰਕ ਓਪਨ ਕਿਵੇਂ ਕਰਨਾ ਹੈ ਅਤੇ ਸੌਂਗ ਨੌਨ-ਸਟਾਪ ਕਿਵੇਂ ਪਲੇ ਹੋਣਗੇ:</b><br>1. ਲਿੰਕ ਨੂੰ ਕਾਪੀ ਕਰੋ ਅਤੇ ਇਸ ਐਪ ਦੇ ਵਿੱਚ ਆ ਕੇ ਪੇਸਟ ਕਰ ਦਿਓ, ਜਾਂ ਉੱਪਰ ਦਿੱਤੇ ਲਿੰਕ <b>(https://brave.com/)</b> &#39;ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਇਸ ਨੂੰ ਨਵੇਂ ਟੈਬ/ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਓਪਨ ਕਰੋ।<br>2. ਲਿੰਕ ਓਪਨ ਹੋਣ ਤੋਂ ਬਾਅਦ ਆਪਣੀ ਪਲੇਲਿਸਟ ਜਾਂ ਗਾਣੇ ਚਲਾਓ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ <b>Autoplay / Background / Continuous Play</b> ਚਾਲੂ ਰੱਖੋ ਤਾਂ ਜੋ ਇੱਕ ਗਾਣਾ ਖ਼ਤਮ ਹੁੰਦਿਆਂ ਹੀ ਅਗਲਾ ਗਾਣਾ ਬਿਨਾਂ ਰੁਕੇ ਨੌਨ-ਸਟਾਪ ਪਲੇ ਹੁੰਦਾ ਰਹੇ।',
-  recentEyebrow:'Listening History',
-  recentTitle:'🕒 ਰੀਸੈਂਟ ਸੌਂਗ (Recent Played)',
-  clearRecentBtn:'Clear Recent',
-  recentEmpty:'ਜਦੋਂ ਵੀ ਤੁਸੀਂ ਕੋਈ ਸੌਂਗ ਸੁਣੋਗੇ, ਉਹ ਇੱਥੇ ਰੀਸੈਂਟ ਵਿੱਚ ਦਿਖੇਗਾ।',
-  songUnit:' ਸੌਂਗ',
-  recentTabTitle:'🕒 ਰੀਸੈਂਟ ਸੌਂਗ'
- },
- hi:{
-  hdrNonstop:'नॉन-स्टॉप सॉन्ग (₹10)',
-  hdrNewRel:'New Release',
-  hdrEarn:'Earn with us',
-  hdrSettings:'⚙ Settings',
-  heroEyebrow:'One place. Every Indian vibe.',
-  heroTitle:'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
-  heroSub:'Discover fresh releases and popular music videos from across India — Punjabi, Hindi, Tamil, Telugu, and more.',
-  startBtn:'▶ Start listening',
-  searchPh:'कोई भी गाना, शब्द या गायक खोजें (जैसे Sukoon / सुकून)…',
-  searchBtn:'Search',
-  refreshBtn:'↻ Refresh',
-  tabLatest:'✨ Latest releases',
-  tabTop10:'🔥 Top 10',
-  tabTop50:'🏆 Top 50',
-  tabRecent:'🕒 Recent',
-  sideLabel:'नॉन-स्टॉप सॉन्ग',
-  nonstopEyebrow:'Non-Stop Song Pass',
-  nonstopTitle:'🎶 नॉन-स्टॉप सॉन्ग — ₹10',
-  nonstopDesc:'इस लिंक को ओपन करके आप नॉन-स्टॉप गाने सुन सकते हैं, लेकिन इसके लिए आपको <b>10 रुपये</b> पे करने होंगे।',
-  qrBoxTitle:'₹10 स्कैन बार कोड (QR Code)',
-  qrHelperText:'अपने UPI ऐप से यह ₹10 वाला QR कोड स्कैन करके पेमेंट करें। पेमेंट करने के बाद नीचे <b>मैंने ₹10 पेमेंट कर दी है</b> दबाएं, तभी <b>Done</b> बटन शो होगा।',
-  paidConfirmBtn:'मैंने ₹10 पेमेंट कर दी है',
-  markDoneBtn:'Done (₹10 Payment Complete)',
-  lockAgainBtn:'Lock Again',
-  doneSuccessText:'पेमेंट डन हो गई है! आपका नॉन-स्टॉप सॉन्ग लिंक नीचे शो हो रहा है:',
-  unlockedLinkText:'▶ Open Non-Stop Song Link (https://brave.com/)',
-  guideNoteHtml:'<b>नोट — लिंक ओपन कैसे करना है और गाने नॉन-स्टॉप कैसे प्ले होंगे:</b><br>1. लिंक को कॉपी करें और इस ऐप के अंदर आकर पेस्ट कर दें, या ऊपर दिए लिंक <b>(https://brave.com/)</b> पर क्लिक करके इसे नए टैब/ब्राउज़र में ओपन करें।<br>2. लिंक ओपन होने के बाद अपनी प्लेलिस्ट या गाने चलाएं और ब्राउज़र में <b>Autoplay / Background / Continuous Play</b> चालू रखें ताकि एक गाना खत्म होते ही अगला गाना बिना रुके नॉन-स्टॉप प्ले होता रहे।',
-  recentEyebrow:'Listening History',
-  recentTitle:'🕒 रीसेंट गाने (Recent Played)',
-  clearRecentBtn:'Clear Recent',
-  recentEmpty:'जब भी आप कोई गाना सुनेंगे, वह यहाँ रीसेंट में दिखाई देगा।',
-  songUnit:' गाने',
-  recentTabTitle:'🕒 रीसेंट गाने'
- },
- en:{
-  hdrNonstop:'Non-Stop Song (₹10)',
-  hdrNewRel:'New Release',
-  hdrEarn:'Earn with us',
-  hdrSettings:'⚙ Settings',
-  heroEyebrow:'One place. Every Indian vibe.',
-  heroTitle:'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
-  heroSub:'Discover fresh releases and popular music videos from across India — Punjabi, Hindi, Tamil, Telugu, and more.',
-  startBtn:'▶ Start listening',
-  searchPh:'Search any song name, word or singer (e.g. Sukoon)…',
-  searchBtn:'Search',
-  refreshBtn:'↻ Refresh',
-  tabLatest:'✨ Latest releases',
-  tabTop10:'🔥 Top 10',
-  tabTop50:'🏆 Top 50',
-  tabRecent:'🕒 Recent',
-  sideLabel:'Non-Stop Song',
-  nonstopEyebrow:'Non-Stop Song Pass',
-  nonstopTitle:'🎶 Non-Stop Song — ₹10',
-  nonstopDesc:'Open this link to listen to non-stop songs, for which you need to pay <b>₹10</b>.',
-  qrBoxTitle:'₹10 Scan QR Code',
-  qrHelperText:'Scan this ₹10 QR code with your UPI app to pay. After paying, tap <b>I Have Paid ₹10</b> below to reveal the <b>Done</b> button.',
-  paidConfirmBtn:'I Have Paid ₹10',
-  markDoneBtn:'Done (₹10 Payment Complete)',
-  lockAgainBtn:'Lock Again',
-  doneSuccessText:'Payment is done! Your Non-Stop Song link is now shown below:',
-  unlockedLinkText:'▶ Open Non-Stop Song Link (https://brave.com/)',
-  guideNoteHtml:'<b>Note — How to open the link and play non-stop songs:</b><br>1. Copy the link and paste it into this app, or click <b>(https://brave.com/)</b> above to open it in a new tab/browser.<br>2. Once opened, play your songs or playlist and keep <b>Autoplay / Background / Continuous Play</b> enabled so tracks keep playing non-stop.',
-  recentEyebrow:'Listening History',
-  recentTitle:'🕒 Recent Songs',
-  clearRecentBtn:'Clear Recent',
-  recentEmpty:'Songs you listen to will appear here in Recent.',
-  songUnit:' songs',
-  recentTabTitle:'🕒 Recent Songs'
- }
-};
-
-function getUiLang(){
- const l=localStorage.getItem(UI_LANG_KEY)||'pa';
- return UI_TEXTS[l]?l:'pa';
-}
-
-function applyUiLanguage(lang){
- const l=UI_TEXTS[lang]?lang:'pa';
- localStorage.setItem(UI_LANG_KEY,l);
- if($('uiLangSelect'))$('uiLangSelect').value=l;
- const t=UI_TEXTS[l];
- $('hdrNonstopBtn').textContent=t.hdrNonstop;
- $('hdrNewRelBtn').textContent=t.hdrNewRel;
- $('hdrEarnBtn').textContent=t.hdrEarn;
- $('settingsBtn').textContent=t.hdrSettings; syncAdminSettingsVisibility();
- $('startBtn').textContent=t.startBtn;
- $('searchBox').placeholder=t.searchPh;
- $('searchBtn').textContent=t.searchBtn;
- $('refreshBtn').textContent=t.refreshBtn;
- document.querySelector('.tab[data-tab="latest"]').textContent=t.tabLatest;
- document.querySelector('.tab[data-tab="top10"]').textContent=t.tabTop10;
- document.querySelector('.tab[data-tab="top50"]').textContent=t.tabTop50;
- document.querySelector('.tab[data-tab="recent"]').textContent=t.tabRecent;
- document.querySelector('.side-nonstop-label').textContent=t.sideLabel;
- $('nonstopEyebrow').textContent=t.nonstopEyebrow;
- $('nonstopModalTitle').textContent=t.nonstopTitle;
- $('nonstopDesc').innerHTML=t.nonstopDesc;
- $('qrBoxTitle').textContent=t.qrBoxTitle;
- $('qrHelperText').innerHTML=t.qrHelperText;
- $('paidConfirmBtn').textContent=t.paidConfirmBtn;
- $('markDoneBtn').textContent=t.markDoneBtn;
- $('lockAgainBtn').textContent=t.lockAgainBtn;
- $('doneSuccessText').textContent=t.doneSuccessText;
- $('unlockedNonstopAnchor').textContent=t.unlockedLinkText;
- $('guideNoteBox').innerHTML=t.guideNoteHtml;
- document.querySelector('#recentPlayedSection .eyebrow').textContent=t.recentEyebrow;
- document.querySelector('#recentPlayedSection h2').textContent=t.recentTitle;
- $('clearRecentBtn').textContent=t.clearRecentBtn;
- renderRecent();
- render();
-}
-
-let apiKey=localStorage.getItem('asmeMusicApiKey')||'', tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, autoPlay=false, player=null, ready=false, isScrubbing=false, seekTimer=null, searchDebounce=null;
-
-
-
-function syncAutoPlayWithPayment(){
- if(!isPaymentDone()){
-  autoPlay=false;
-  if($('autoBtn')){
-   $('autoBtn').textContent='Auto: Locked (₹10)';
-   $('autoBtn').title='₹10 QR ਪੇਮੈਂਟ Done ਹੋਣ ਤੋਂ ਬਾਅਦ ਹੀ Auto Play ਚੱਲੇਗਾ';
-  }
- }else{
-  autoPlay=true;
-  if($('autoBtn')){
-   $('autoBtn').textContent='Auto: ON';
-   $('autoBtn').title='₹10 ਪੇਮੈਂਟ Done — ਸਾਰੇ ਸੌਂਗ ਆਪਣੇ ਆਪ ਪਲੇ ਹੋਣਗੇ';
-  }
- }
-}
-const CACHE_TTL=6*60*60*1000;
-const $=id=>document.getElementById(id);
-
-function getRecentSongs(){
- try{
-  const list=JSON.parse(localStorage.getItem(RECENT_SONGS_KEY)||'[]');
-  return Array.isArray(list)?list:[];
- }catch(e){return [];}
-}
-
-function saveRecentSong(song){
- if(!song || !song.id)return;
- const cur=getRecentSongs().filter(x=>x && x.id!==song.id);
- cur.unshift({
-  id:song.id,
-  title:song.title||'Unknown Song',
-  channel:song.channel||'YouTube',
-  views:Number(song.views)||0,
-  thumb:song.thumb||'',
-  playedAt:Date.now()
- });
- const trimmed=cur.slice(0,30);
- try{localStorage.setItem(RECENT_SONGS_KEY,JSON.stringify(trimmed));}catch(e){}
- renderRecent();
-}
-
-function renderRecent(){
- const t=UI_TEXTS[getUiLang()];
- const list=getRecentSongs();
- $('recentCountLabel').textContent=list.length+t.songUnit;
- if(!list.length){
-  $('recentGrid').innerHTML='<div class="empty">'+esc(t.recentEmpty)+'</div>';
-  return;
- }
- $('recentGrid').innerHTML=list.map(s=>`<article class="song" data-id="${esc(s.id)}"><img class="thumb" src="${esc(s.thumb)}" loading="lazy"><div class="song-info"><div class="song-title">${esc(s.title)}</div><div class="meta">${esc(s.channel)}${s.views?' · '+formatViews(s.views):''}</div></div></article>`).join('');
- $('recentGrid').querySelectorAll('.song[data-id]').forEach(el=>el.addEventListener('click',()=>playSong(el.dataset.id)));
- if(tab==='recent' && !activeQuery){
-  render();
- }
-}
-
-function syncNonstopFlowUI(){
- const isDone=localStorage.getItem(PAY_DONE_KEY)==='1';
- syncAutoPlayWithPayment();
- const isPaidConfirmed=localStorage.getItem(PAY_CONFIRMED_KEY)==='1';
- if($('qrScanStep'))$('qrScanStep').style.display=isDone?'none':'flex';
- $('paidConfirmBtn').style.display=(!isDone && !isPaidConfirmed)?'block':'none';
- $('markDoneBtn').style.display=(!isDone && isPaidConfirmed)?'block':'none';
- $('doneUnlockArea').classList.toggle('show',isDone);
- $('sideStatusBadge').textContent=isDone?'DONE ✓':'₹10 QR';
- $('unlockedNonstopAnchor').href=NONSTOP_SONGS_URL;
-}
-
-function openNonstopModal(){
- syncNonstopFlowUI();
- $('nonstopModal').classList.add('open');
-}
-
-function closeNonstopModal(){
- $('nonstopModal').classList.remove('open');
-}
-
-$('nonstopModal').addEventListener('click',e=>{
- if(e.target===$('nonstopModal'))closeNonstopModal();
-});
-
-$('paidConfirmBtn').addEventListener('click',()=>{
- localStorage.setItem(PAY_CONFIRMED_KEY,'1');
- syncNonstopFlowUI();
-});
-
-$('markDoneBtn').addEventListener('click',()=>{
- markPaymentDone();
- syncNonstopFlowUI();
- if(player && ready && typeof player.getPlayerState==='function'){
-  const st=player.getPlayerState();
-  if(st===YT.PlayerState.ENDED || st===YT.PlayerState.CUED){
-   next();
-  }else if(st===YT.PlayerState.PAUSED){
-   player.playVideo();
-  }
- }
-});
-
-$('lockAgainBtn').addEventListener('click',()=>{
- resetPaymentDone();
- syncNonstopFlowUI();
-});
-
-$('clearRecentBtn').addEventListener('click',()=>{
- localStorage.removeItem(RECENT_SONGS_KEY);
- renderRecent();
-});
-
-syncNonstopFlowUI();
-if($('uiLangSelect')){$('uiLangSelect').addEventListener('change',e=>applyUiLanguage(e.target.value));}
-applyUiLanguage(getUiLang());
-
-const LANG_CONFIG={
- all:{q:'new Indian song official music video -shorts -teaser -trailer -status -ringtone',audio:'hi',must:[],block:[]},
- Punjabi:{q:'new Punjabi song official music video -shorts -teaser -trailer -status',audio:'pa',must:['punjabi','sidhu','karan aujla','diljit','ap dhillon','shubh','ammy virk','gippy','parmish','babbu maan','gurdas','nimrat','sunanda','jassie','harrdy','b praak','jaani','navaan','prem dhillon','arjan','jordan sandhu','kulwinder','mankirt','ranjit bawa','tarsem jassar','sartaj','ਸੌਂਗ','ਗੀਤ','ਪੰਜਾਬੀ'],block:['bhojpuri','tamil song','telugu song','malayalam song','kannada song','marathi song','haryanvi song']},
- Hindi:{q:'new Hindi song Bollywood official music video -shorts -teaser -trailer -status',audio:'hi',must:['hindi','bollywood','arijit','jubin','shreya','neha kakkar','atif','vishal','pritam','tanishk','badshah','yo yo','t-series','zee music','sony music india','tips official','saregama','गाना','गीत','हिंदी'],block:['punjabi song','bhojpuri','tamil song','telugu song','malayalam song','kannada song','haryanvi song']},
- Tamil:{q:'new Tamil song official music video -shorts -teaser -trailer -status',audio:'ta',must:['tamil','anirudh','ar rahman','yuvan','gv prakash','sid sriram','vijay','dhanush','kollywood','பாடல்','தமிழ்'],block:['telugu song','malayalam song','kannada song','hindi song','punjabi song']},
- Telugu:{q:'new Telugu song official music video -shorts -teaser -trailer -status',audio:'te',must:['telugu','tollywood','thaman','devi sri prasad','dsp','sid sriram','mahesh babu','allu arjun','prabhas','పాట','తెలుగు'],block:['tamil song','malayalam song','kannada song','hindi song','punjabi song']},
- Malayalam:{q:'new Malayalam song official music video -shorts -teaser -trailer -status',audio:'ml',must:['malayalam','mollywood','vineeth','sushin','hesham','mohanlal','mammootty','dulquer','ഗാനം','മലയാളം'],block:['tamil song','telugu song','kannada song','hindi song','punjabi song']},
- Kannada:{q:'new Kannada song official music video -shorts -teaser -trailer -status',audio:'kn',must:['kannada','sandalwood','arjun janya','vijay prakash','yash','sudeep','darshan','ಹಾಡು','ಕನ್ನಡ'],block:['tamil song','telugu song','malayalam song','hindi song','punjabi song']},
- Bengali:{q:'new Bengali song Bangla official music video -shorts -teaser -trailer -status',audio:'bn',must:['bengali','bangla','svf','windows','anupam roy','arijit','গান','বাংলা'],block:['hindi song','punjabi song','bhojpuri','tamil song']},
- Marathi:{q:'new Marathi song official music video -shorts -teaser -trailer -status',audio:'mr',must:['marathi','ajay atul','zingaat','sairat','गाणे','मराठी'],block:['hindi song','punjabi song','bhojpuri','tamil song']},
- Haryanvi:{q:'new Haryanvi song official music video -shorts -teaser -trailer -status',audio:'hi',must:['haryanvi','sapna choudhary','masoom sharma','renuka panwar','khasa aala chahar','gulzaar chhaniwala','dhanda nyoliwala','हरियाणवी'],block:['punjabi song','bhojpuri','tamil song','telugu song']}
-};
-
-const NON_SONG_WORDS=['#shorts','shorts','status','whatsapp status','ringtone','teaser','trailer','dialogue','interview','podcast','vlog','reaction','behind the scenes','making of','tutorial','lesson','karaoke','instrumental only','8d audio','slowed','reverb','lofi flip'];
-
-function parseDurationSec(iso){
- const m=String(iso||'').match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
- if(!m)return 0;
- return (Number(m[1]||0)*3600)+(Number(m[2]||0)*60)+Number(m[3]||0);
-}
-
-function fmtSec(sec){
- if(!Number.isFinite(sec)||sec<0)return '00:00';
- const t=Math.floor(sec);
- const m=Math.floor(t/60);
- const s=t%60;
- return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-}
-
-function isValidSong(v,lang,strictLang=true){
- const title=(v.snippet?.title||'').toLowerCase();
- const desc=(v.snippet?.description||'').toLowerCase();
- const channel=(v.snippet?.channelTitle||'').toLowerCase();
- const tags=(v.snippet?.tags||[]).join(' ').toLowerCase();
- const combined=title+' '+channel+' '+tags+' '+desc.slice(0,300);
- const dur=parseDurationSec(v.contentDetails?.duration);
-
- if(dur && (dur<60 || dur>900))return false;
- if(NON_SONG_WORDS.some(w=>title.includes(w)||tags.includes(w)))return false;
-
- if(strictLang && lang!=='all'){
-  const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
-  const audioLang=(v.snippet?.defaultAudioLanguage||v.snippet?.defaultLanguage||'').toLowerCase();
-  if(cfg.block.some(b=>title.includes(b)||tags.includes(b)))return false;
-  const audioMatch=audioLang && audioLang.startsWith(cfg.audio);
-  const keywordMatch=cfg.must.some(k=>combined.includes(k));
-  if(!audioMatch && !keywordMatch)return false;
- }
- return true;
-}
-
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function formatViews(n){n=Number(n)||0;return n>=1e7?(n/1e7).toFixed(1)+'Cr views':n>=1e5?(n/1e5).toFixed(1)+'L views':n.toLocaleString()+' views';}
-function cacheKey(lang){return 'asmeMusicCacheV2_'+lang;}
-function readCache(lang){
- try{
-  const raw=localStorage.getItem(cacheKey(lang));
-  if(!raw)return null;
-  const data=JSON.parse(raw);
-  if(!data||!data.ts||!Array.isArray(data.all))return null;
-  return data;
- }catch(e){return null;}
-}
-function writeCache(lang,payload){
- try{localStorage.setItem(cacheKey(lang),JSON.stringify({...payload,ts:Date.now()}));}catch(e){}
-}
-function applyFeedData(data,fromCache){
- songs=data.all||[];
- window.latestSongs=data.latestSongs||[];
- window.topSongs=data.topSongs||[];
- render();
- const timeStr=new Date(data.ts||Date.now()).toLocaleTimeString();
- $('updated').textContent=(fromCache?'Loaded from cache (':'Updated ')+timeStr+(fromCache?') · auto-refresh every 6h':' · cached for 6h');
-}
-async function yt(path,params){const u=new URL('https://www.googleapis.com/youtube/v3/'+path);Object.entries({...params,key:apiKey}).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u);const d=await r.json();if(!r.ok)throw new Error(d.error?.message||'YouTube API error');return d;}
-
-async function fetchFeed(forceRefresh=false){
- if(!apiKey){$('settings').showModal();return;}
- const lang=$('language').value;
- const cached=readCache(lang);
- if(!forceRefresh && cached && (Date.now()-cached.ts)<CACHE_TTL && cached.all.length){
-  applyFeedData(cached,true);
-  return;
- }
- $('updated').textContent='Loading '+($('language').options[$('language').selectedIndex].text)+' songs…';
- try{
-  const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
-  const afterDate=new Date(Date.now()-120*24*60*60*1000).toISOString();
-  const baseParams={
-   part:'snippet',
-   type:'video',
-   videoCategoryId:'10',
-   regionCode:'IN',
-   relevanceLanguage:cfg.audio,
-   publishedAfter:afterDate,
-   maxResults:'35',
-   q:cfg.q
-  };
-  const [latestRes, topLatestRes]=await Promise.all([
-   yt('search',{...baseParams,order:'date'}),
-   yt('search',{...baseParams,order:'viewCount'})
-  ]);
-  const ids=[...new Set([...(latestRes.items||[]),...(topLatestRes.items||[])].map(x=>x.id&&x.id.videoId).filter(Boolean))];
-  if(!ids.length)throw new Error('No songs found for this language. Try Refresh.');
-
-  const items=[];
-  for(let i=0;i<ids.length;i+=50){
-   const chunk=ids.slice(i,i+50);
-   const details=await yt('videos',{part:'snippet,statistics,contentDetails',id:chunk.join(',')});
-   items.push(...(details.items||[]));
-  }
-
-  const valid=items.filter(v=>isValidSong(v,lang,true)).map(v=>({
-   id:v.id,
-   title:v.snippet.title,
-   channel:v.snippet.channelTitle,
-   date:v.snippet.publishedAt,
-   views:Number((v.statistics&&v.statistics.viewCount)||0),
-   thumb:v.snippet.thumbnails.medium?.url||v.snippet.thumbnails.default?.url||''
-  }));
-
-  if(!valid.length)throw new Error('No full songs matched after filtering Shorts. Click Refresh.');
-
-  const latestIds=new Set((latestRes.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean));
-  const latestSongs=[...valid].filter(x=>latestIds.has(x.id)).sort((a,b)=>new Date(b.date)-new Date(a.date));
-  const finalLatest=latestSongs.length>=8?latestSongs:[...valid].sort((a,b)=>new Date(b.date)-new Date(a.date));
-  const topSongs=[...valid].sort((a,b)=>b.views-a.views);
-
-  const payload={all:valid,latestSongs:finalLatest,topSongs,ts:Date.now()};
-  writeCache(lang,payload);
-  applyFeedData(payload,false);
- }catch(e){
-  if(cached && cached.all.length){
-   applyFeedData(cached,true);
-   $('updated').textContent='API limit reached · showing saved songs';
-  }else{
-   $('updated').textContent='Could not load feed';
-   $('songGrid').innerHTML='<div class="empty">'+esc(e.message)+'<br><br>Check your API key, quota and internet connection.</div>';
-  }
- }
-}
-
-function getLocalMatches(q){
- const lower=(q||'').trim().toLowerCase();
- const pool=[...(window.latestSongs||[]),...(window.topSongs||[]),...songs];
- const seen=new Set();
- const unique=pool.filter(s=>{
-  if(!s||!s.id||seen.has(s.id))return false;
-  seen.add(s.id);
-  return true;
- });
- if(!lower)return unique;
- return unique.filter(s=>(s.title+' '+s.channel).toLowerCase().includes(lower));
-}
-
-async function performSearch(rawQuery){
- const q=(rawQuery||'').trim();
- activeQuery=q;
- if(!q){
-  searchResults=[];
-  render();
-  return;
- }
-
- const localMatches=getLocalMatches(q);
- if(!apiKey){
-  searchResults=localMatches;
-  render();
-  $('updated').textContent='Showing matching songs from loaded list ('+searchResults.length+' found). Add YouTube API key in Settings to search all songs.';
-  return;
- }
-
- const lang=$('language').value;
- const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
- $('updated').textContent='Searching all songs for "'+q+'"…';
-
- try{
-  const langPrefix=lang!=='all'?lang+' ':'';
-  const queryText=langPrefix+q+' song -shorts -status -teaser -trailer';
-  const res=await yt('search',{
-   part:'snippet',
-   type:'video',
-   videoCategoryId:'10',
-   regionCode:'IN',
-   relevanceLanguage:cfg.audio,
-   maxResults:'40',
-   q:queryText
-  });
-
-  const ids=[...new Set((res.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean))];
-  let fetched=[];
-  if(ids.length){
-   const details=[];
-   for(let i=0;i<ids.length;i+=50){
-    const chunk=ids.slice(i,i+50);
-    const det=await yt('videos',{part:'snippet,statistics,contentDetails',id:chunk.join(',')});
-    details.push(...(det.items||[]));
-   }
-   fetched=details.filter(v=>isValidSong(v,lang,false)).map(v=>({
-    id:v.id,
-    title:v.snippet.title,
-    channel:v.snippet.channelTitle,
-    date:v.snippet.publishedAt,
-    views:Number((v.statistics&&v.statistics.viewCount)||0),
-    thumb:v.snippet.thumbnails.medium?.url||v.snippet.thumbnails.default?.url||''
-   }));
-  }
-
-  const combinedMap=new Map();
-  [...fetched,...localMatches].forEach(item=>{
-   if(item && item.id && !combinedMap.has(item.id)){
-    combinedMap.set(item.id,item);
-   }
-  });
-  searchResults=Array.from(combinedMap.values());
-  render();
-  $('updated').textContent='Found '+searchResults.length+' songs for "'+q+'"';
- }catch(e){
-  searchResults=localMatches;
-  render();
-  $('updated').textContent='Search API notice: showing '+searchResults.length+' matching songs ('+e.message+')';
- }
-}
-
-function currentList(){
- if(activeQuery)return searchResults||[];
- if(tab==='recent')return getRecentSongs();
- return tab==='latest'?window.latestSongs||[]:window.topSongs||[];
-}
-
-function render(){
- const list=currentList();
- const langLabel=$('language').value==='all'?'Indian':$('language').value;
- if(activeQuery){
-  $('sectionTitle').textContent='Songs matching "'+activeQuery+'" ('+list.length+')';
- }else if(tab==='recent'){
-  $('sectionTitle').textContent=UI_TEXTS[getUiLang()].recentTabTitle+' ('+list.length+')';
- }else{
-  $('sectionTitle').textContent=tab==='latest'?'Latest '+langLabel+' songs':tab==='top10'?'Top 10 new '+langLabel+' songs':'Top 50 new '+langLabel+' songs';
- }
- const shown=activeQuery?list:(tab==='top10'?list.slice(0,10):tab==='top50'?list.slice(0,50):list);
- const showRank=!activeQuery && (tab==='top10' || tab==='top50');
- $('songGrid').innerHTML=shown.length?shown.map((s,i)=>`<article class="song" data-id="${esc(s.id)}"><img class="thumb" src="${esc(s.thumb)}" loading="lazy"><div class="song-info"><div class="song-title">${showRank?'<span class="rank">#'+(i+1)+'</span>':''}${esc(s.title)}</div><div class="meta">${esc(s.channel)}${s.views?' · '+formatViews(s.views):''}</div></div></article>`).join(''):'<div class="empty">No matching songs found.</div>';
- $('songGrid').querySelectorAll('.song[data-id]').forEach(el=>el.addEventListener('click',()=>playSong(el.dataset.id)));
-}
-
-function setQueue(){
- if(activeQuery){
-  queue=[...(searchResults||[])];
-  return;
- }
- if(tab==='recent'){
-  queue=[...getRecentSongs()];
-  return;
- }
- queue=currentList().slice(0,tab==='top10'?10:50);
-}
-
-function playSong(id){
- setQueue();
- let idx=queue.findIndex(s=>s.id===id);
- if(idx<0){
-  const pool=[...(searchResults||[]),...getRecentSongs(),...songs];
-  queue=pool;
-  idx=queue.findIndex(s=>s.id===id);
- }
- current=idx;
- loadCurrent(true);
-}
-
-function startSeekTracker(){
- clearInterval(seekTimer);
- seekTimer=setInterval(()=>{
-  if(!player||!ready||isScrubbing||typeof player.getCurrentTime!=='function')return;
-  const cur=Number(player.getCurrentTime()||0);
-  const dur=Number(player.getDuration()||0);
-  if(dur>0){
-   $('seekLine').max=Math.floor(dur);
-   $('durTimeLbl').textContent=fmtSec(dur);
-  }
-  $('seekLine').value=Math.floor(cur);
-  $('curTimeLbl').textContent=fmtSec(cur);
- },500);
-}
-
-function loadCurrent(start){
- const s=queue[current];if(!s)return;
- $('nowThumb').src=s.thumb;$('nowTitle').textContent=s.title;$('nowArtist').textContent=s.channel;
- saveRecentSong(s);
- $('seekLine').value=0;$('curTimeLbl').textContent='00:00';$('durTimeLbl').textContent='00:00';
- if(!ready){
-  const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
-  window.onYouTubeIframeAPIReady=()=>{
-   player=new YT.Player('ytHost',{
-    height:'0',width:'0',videoId:s.id,
-    playerVars:{autoplay:start?1:0,playsinline:1,rel:0},
-    events:{
-     onReady:e=>{ready=true;if(start)e.target.playVideo();startSeekTracker();},
-     onStateChange:e=>{
-      if(e.data===YT.PlayerState.PLAYING){
-       $('playBtn').textContent='Ⅱ';
-       const dur=Number(player.getDuration()||0);
-       if(dur>0){$('seekLine').max=Math.floor(dur);$('durTimeLbl').textContent=fmtSec(dur);}
-       startSeekTracker();
-      }
-      else if(e.data===YT.PlayerState.PAUSED){$('playBtn').textContent='▶';}
-      else if(e.data===YT.PlayerState.ENDED){$('playBtn').textContent='▶';if(autoPlay && isPaymentDone())next();}
-     }
-    }
-   });
-  };
- }else{
-  player.loadVideoById(s.id);
-  if(!start)player.pauseVideo();
-  startSeekTracker();
- }
-}
-function seekBy(sec){
- if(!player || !ready || typeof player.getCurrentTime!=='function')return;
- const cur=Number(player.getCurrentTime()||0);
- const dur=Number(player.getDuration()||0);
- const target=Math.max(0, dur?Math.min(dur-1,cur+sec):cur+sec);
- player.seekTo(target,true);
- $('seekLine').value=Math.floor(target);
- $('curTimeLbl').textContent=fmtSec(target);
-}
-function next(){if(!queue.length)return;current=(current+1)%queue.length;loadCurrent(true);}
-function prev(){if(!queue.length)return;current=(current-1+queue.length)%queue.length;loadCurrent(true);}
-
-$('settingsBtn').onclick=()=>{if(!isAdminUser()){alert('ਸਿਰਫ਼ ਐਡਮਿਨ ਈਮੇਲ ('+ADMIN_EMAIL+') ਹੀ API Settings ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ।');return;}$('apiKey').value=apiKey;$('settings').showModal()};
-$('closeSettings').onclick=()=>$('settings').close();
-$('saveSettings').onclick=()=>{apiKey=$('apiKey').value.trim();localStorage.setItem('asmeMusicApiKey',apiKey);$('settings').close();fetchFeed(true)};
-$('refreshBtn').onclick=()=>fetchFeed(true);
-$('startBtn').onclick=()=>{if(!apiKey){$('settings').showModal();return;}if(queue.length)loadCurrent(true);else fetchFeed().then(()=>{setQueue();if(queue.length){current=0;loadCurrent(true)}})};
-
-$('searchBtn').onclick=()=>{clearTimeout(searchDebounce);performSearch($('searchBox').value);};
-$('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchDebounce);performSearch($('searchBox').value);}});
-$('searchBox').addEventListener('input',()=>{
- clearTimeout(searchDebounce);
- const val=$('searchBox').value.trim();
- if(!val){
-  activeQuery='';
-  searchResults=[];
-  render();
-  return;
- }
- searchDebounce=setTimeout(()=>performSearch(val),450);
-});
-$('clearSearchBtn').onclick=()=>{
- clearTimeout(searchDebounce);
- $('searchBox').value='';
- activeQuery='';
- searchResults=[];
- render();
- $('searchBox').focus();
-};
-
-$('language').onchange=()=>{
- queue=[];current=-1;
- if(activeQuery){performSearch(activeQuery);}else{fetchFeed(false);}
-};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
- b.classList.add('active');
- tab=b.dataset.tab;
- activeQuery='';
- searchResults=[];
- $('searchBox').value='';
- render();
-});
-$('nextBtn').onclick=next;$('prevBtn').onclick=prev;
-$('back10Btn').onclick=()=>seekBy(-10);
-$('fwd10Btn').onclick=()=>seekBy(10);
-$('playBtn').onclick=()=>{if(!player){$('startBtn').click();return;}if(player.getPlayerState()===1){player.pauseVideo();$('playBtn').textContent='▶'}else{player.playVideo();$('playBtn').textContent='Ⅱ'}};
-$('autoBtn').onclick=()=>{
- if(!isPaymentDone()){
-  autoPlay=false;
-  syncAutoPlayWithPayment();
-  openNonstopModal();
-  return;
- }
- autoPlay=!autoPlay;
- $('autoBtn').textContent='Auto: '+(autoPlay?'ON':'OFF');
-};
-syncAutoPlayWithPayment();
-
-$('seekLine').addEventListener('input',()=>{
- isScrubbing=true;
- $('curTimeLbl').textContent=fmtSec(Number($('seekLine').value));
-});
-$('seekLine').addEventListener('change',()=>{
- const target=Number($('seekLine').value);
- if(player && ready && typeof player.seekTo==='function'){
-  player.seekTo(target,true);
- }
- $('curTimeLbl').textContent=fmtSec(target);
- isScrubbing=false;
-});
-
-if(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length>=10){
- $('waDirectBtn').href='https://wa.me/'+WHATSAPP_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent('Hello ASME Music, I want to enquire / submit a new release.');
- $('waDirectBtn').style.display='inline-block';
-}
-
-$('newReleaseForm').addEventListener('submit',e=>{
- e.preventDefault();
- const title=$('nrTitle').value.trim();
- const artist=$('nrArtist').value.trim();
- const lang=$('nrLang').value;
- const link=$('nrLink').value.trim();
- const notes=$('nrNotes').value.trim();
- const msg=[
-  'New Release Request — ASME Music:',
-  '• Song: '+title,
-  '• Artist: '+artist,
-  '• Language: '+lang,
-  link?'• Link: '+link:'',
-  notes?'• Notes: '+notes:''
- ].filter(Boolean).join('\\n');
-
- if(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length>=10){
-  window.open('https://wa.me/'+WHATSAPP_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank','noopener');
-  $('nrStatus').textContent='WhatsApp opened with your New Release request.';
- }else{
-  if(navigator.clipboard && navigator.clipboard.writeText){
-   navigator.clipboard.writeText(msg).catch(()=>{});
-  }
-  $('nrStatus').textContent='Request ready & copied! Scan the WhatsApp QR code on the right to send it.';
- }
-});
-
-if(apiKey)fetchFeed(false);
-
-function openLead(type){$('leadHeading').textContent=type;$('leadStatus').textContent='';$('leadModal').style.display='block';}
-function closeLead(){$('leadModal').style.display='none';}
-$('leadForm').addEventListener('submit',e=>{e.preventDefault();const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');leads.push({type:$('leadHeading').textContent,name:$('leadName').value,phone:$('leadPhone').value,email:$('leadEmail').value,details:$('leadDetails').value,created:new Date().toISOString()});localStorage.setItem('asmeMusicLeads',JSON.stringify(leads));$('leadStatus').textContent='Saved in this browser demo. No email has been sent.';$('leadForm').reset();});
-const ADMIN_EMAIL="admin@asmemusic.com"; // ਆਪਣੀ ਐਡਮਿਨ ਈਮੇਲ ਆਈਡੀ ਇੱਥੇ ਲਿਖੋ
-const CURRENT_USER_KEY="asmeMusicCurrentUser_v1";
-const USERS_DB_KEY="asmeMusicUsersDb_v1";
-const GLOBAL_PAY_DONE_KEY="asmeMusicGlobalPayDone_v1";
-
-function getCurrentUser(){
- try{
-  const u=JSON.parse(localStorage.getItem(CURRENT_USER_KEY)||'null');
-  return u && u.id ? u : null;
- }catch(e){return null;}
-}
-
-function setCurrentUser(userObj){
- if(userObj){
-  localStorage.setItem(CURRENT_USER_KEY,JSON.stringify(userObj));
- }else{
-  localStorage.removeItem(CURRENT_USER_KEY);
- }
- syncAuthUI();
- syncAdminSettingsVisibility();
- syncNonstopFlowUI();
-}
-
-function isAdminUser(){
- const u=getCurrentUser();
- return !!(u && u.type==='email' && String(u.email||'').trim().toLowerCase()===ADMIN_EMAIL.trim().toLowerCase());
-}
-
-function syncAdminSettingsVisibility(){
- if(!$('settingsBtn'))return;
- $('settingsBtn').style.display=isAdminUser()?'inline-block':'none';
-}
-
-function getUserPayKey(){
- const u=getCurrentUser();
- return u ? ('asmeMusicPayDone_'+encodeURIComponent(u.id)) : 'asmeMusicPayDone_guest';
-}
-
-function isPaymentDone(){
- return localStorage.getItem(GLOBAL_PAY_DONE_KEY)==='1' || localStorage.getItem(getUserPayKey())==='1';
-}
-
-function markPaymentDone(){
- localStorage.setItem(GLOBAL_PAY_DONE_KEY,'1');
- localStorage.setItem(getUserPayKey(),'1');
-}
-
-function resetPaymentDone(){
- localStorage.removeItem(GLOBAL_PAY_DONE_KEY);
- localStorage.removeItem(getUserPayKey());
- localStorage.removeItem(PAY_CONFIRMED_KEY);
-}
-
-function syncAuthUI(){
- const u=getCurrentUser();
- const btn=$('authBtn');
- if(btn){
-  if(u){
-   const label=u.type==='email'?u.email:u.phone;
-   btn.textContent='👤 '+label+(isAdminUser()?' (Admin)':'');
-   btn.className='user-chip';
-  }else{
-   btn.textContent='🔐 Login / Sign Up';
-   btn.className='secondary';
-  }
- }
- if($('authLoggedInBox') && $('authFormsWrap') && $('authCurrentUserText')){
-  if(u){
-   $('authLoggedInBox').style.display='block';
-   $('authFormsWrap').style.display='none';
-   $('authCurrentUserText').textContent=(u.type==='email'?'ਈਮੇਲ: '+u.email:'ਮੋਬਾਈਲ: '+u.phone)+(isAdminUser()?' — Admin Access Enabled':'');
-  }else{
-   $('authLoggedInBox').style.display='none';
-   $('authFormsWrap').style.display='block';
-  }
- }
-}
-
-function openAuthModal(defaultMode='login'){
- switchAuthMode(defaultMode);
- $('authStatusMsg').textContent='';
- syncAuthUI();
- $('authModal').classList.add('open');
-}
-
-function closeAuthModal(){
- $('authModal').classList.remove('open');
-}
-
-function logoutUser(){
- setCurrentUser(null);
- $('authStatusMsg').textContent='ਤੁਸੀਂ ਲੌਗਆਊਟ ਹੋ ਗਏ ਹੋ।';
-}
-
-function switchAuthMode(mode){
- document.querySelectorAll('.auth-tab').forEach(b=>b.classList.toggle('active',b.dataset.authmode===mode));
- const isPhone=mode==='phone';
- $('emailAuthForm').style.display=isPhone?'none':'grid';
- $('phoneAuthForm').style.display=isPhone?'grid':'none';
- if(!isPhone){
-  const isSignup=mode==='signup';
-  $('authPasswordConfirm').style.display=isSignup?'block':'none';
-  $('authPasswordConfirm').required=isSignup;
-  $('authPassword').placeholder=isSignup?'ਨਵਾਂ ਪਾਸਵਰਡ ਰੱਖੋ *':'ਪਾਸਵਰਡ *';
-  $('emailAuthSubmitBtn').textContent=isSignup?'ਨਵਾਂ ਪਾਸਵਰਡ ਸੇਵ ਕਰਕੇ ਲੌਗਇਨ ਕਰੋ':'ਲੌਗਇਨ ਕਰੋ';
- }
-}
-
-$('authModal').addEventListener('click',e=>{
- if(e.target===$('authModal'))closeAuthModal();
-});
-
-$('emailAuthForm').addEventListener('submit',e=>{
- e.preventDefault();
- const email=$('authEmail').value.trim().toLowerCase();
- const pass=$('authPassword').value;
- const confirmPass=$('authPasswordConfirm').value;
- const isSignup=$('authPasswordConfirm').style.display!=='none';
- if(!email || !pass)return;
- let users={};
- try{users=JSON.parse(localStorage.getItem(USERS_DB_KEY)||'{}');}catch(err){users={};}
-
- if(isSignup){
-  if(pass.length<4){
-   $('authStatusMsg').textContent='ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 4 ਅੱਖਰਾਂ ਦਾ ਨਵਾਂ ਪਾਸਵਰਡ ਰੱਖੋ।';
-   return;
-  }
-  if(pass!==confirmPass){
-   $('authStatusMsg').textContent='ਦੋਵੇਂ ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।';
-   return;
-  }
-  users[email]={email,pass,createdAt:Date.now()};
-  localStorage.setItem(USERS_DB_KEY,JSON.stringify(users));
-  setCurrentUser({id:'email:'+email,type:'email',email});
-  $('authStatusMsg').textContent='ਨਵਾਂ ਪਾਸਵਰਡ ਸੇਵ ਹੋ ਗਿਆ ਅਤੇ ਲੌਗਇਨ ਸਫ਼ਲ ਰਿਹਾ!';
-  setTimeout(closeAuthModal,500);
- }else{
-  const existing=users[email];
-  if(existing){
-   if(existing.pass!==pass){
-    $('authStatusMsg').textContent='ਗ਼ਲਤ ਪਾਸਵਰਡ! ਜੇ ਨਵਾਂ ਪਾਸਵਰਡ ਰੱਖਣਾ ਹੈ ਤਾਂ "ਨਵਾਂ ਪਾਸਵਰਡ ਬਣਾਓ" ਟੈਬ ਚੁਣੋ।';
-    return;
-   }
-  }else{
-   users[email]={email,pass,createdAt:Date.now()};
-   localStorage.setItem(USERS_DB_KEY,JSON.stringify(users));
-  }
-  setCurrentUser({id:'email:'+email,type:'email',email});
-  $('authStatusMsg').textContent='ਲੌਗਇਨ ਸਫ਼ਲ ਰਿਹਾ!';
-  setTimeout(closeAuthModal,500);
- }
-});
-
-$('phoneAuthForm').addEventListener('submit',e=>{
- e.preventDefault();
- const phone=$('authPhone').value.trim();
- const otp=$('authPhoneOtp').value.trim();
- if(!phone || otp.length<4){
-  $('authStatusMsg').textContent='ਕਿਰਪਾ ਕਰਕੇ ਮੋਬਾਈਲ ਨੰਬਰ ਅਤੇ ਘੱਟੋ-ਘੱਟ 4 ਅੰਕਾਂ ਦਾ OTP ਭਰੋ।';
-  return;
- }
- setCurrentUser({id:'phone:'+phone,type:'phone',phone});
- $('authStatusMsg').textContent='ਮੋਬਾਈਲ ਨੰਬਰ ਨਾਲ ਲੌਗਇਨ ਸਫ਼ਲ ਰਿਹਾ!';
- setTimeout(closeAuthModal,500);
-});
-
-function openAdmin(){
- if(!isAdminUser()){
-  alert('API Settings ਸਿਰਫ਼ ਐਡਮਿਨ ਈਮੇਲ ('+ADMIN_EMAIL+') ਨਾਲ ਲੌਗਇਨ ਕਰਨ \'ਤੇ ਹੀ ਦਿਖੇਗੀ।');
-  openAuthModal('login');
-  return;
- }
- const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');
- $('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><b>Admin Email:</b> '+esc(ADMIN_EMAIL)+'<br><b>API Status:</b> '+(apiKey?'API Key Saved (Hidden from public)':'No API Key Saved')+'<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.')+'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" onclick="document.getElementById(\x27adminModal\x27).style.display=\x27none\x27;document.getElementById(\x27apiKey\x27).value=apiKey;document.getElementById(\x27settings\x27).showModal();">⚙ Open API Settings</button></div>';
- $('adminModal').style.display='block';
-}
-
-syncAuthUI();
-syncAdminSettingsVisibility();
-  alert('ਐਡਮਿਨ ਮੋਡ ਚਾਲੂ ਹੋ ਗਿਆ ਹੈ! ਹੁਣ ⚙ Settings ਸਿਰਫ਼ ਤੁਹਾਨੂੰ ਦਿਖੇਗੀ।');
-  return true;
- }
- alert('ਗ਼ਲਤ PIN! ਸਿਰਫ਼ ਐਡਮਿਨ ਹੀ API ਸੈਟਿੰਗ ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ।');
- return false;
-}
-
-function lockAdminMode(){
- localStorage.removeItem(ADMIN_PASS_KEY);
- syncAdminSettingsVisibility();
- if($('settings') && $('settings').open)$('settings').close();
-}
-
-function openAdmin(){
- if(!isAdminUnlocked() && !unlockAdminMode())return;
- const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');
- $('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><b>API Status:</b> '+(apiKey?'API Key Saved (Hidden from public)':'No API Key Saved')+'<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.')+'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" onclick="document.getElementById('adminModal').style.display='none';document.getElementById('apiKey').value=apiKey;document.getElementById('settings').showModal();">⚙ Open API Settings</button><button type="button" class="secondary" onclick="lockAdminMode()">🔒 Lock Admin</button></div>';
- $('adminModal').style.display='block';
-}
-syncAdminSettingsVisibility();
-function exportLeads(){const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');const rows=[['Type','Name','Phone','Email','Details','Created'],...leads.map(x=>[x.type,x.name,x.phone,x.email,x.details,x.created])];const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='asme-music-enquiries.csv';a.click();URL.revokeObjectURL(a.href);}
-</script>
-</body></html>
+</body>
+</html>
