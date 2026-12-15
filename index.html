@@ -243,9 +243,97 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 .lang-picker-icon{font-size:14px;line-height:1;display:inline-flex;align-items:center;user-select:none}
 .lang-picker-wrap select.field{background:transparent;border:0;padding:4px 3px;font-size:12px;border-radius:7px;cursor:pointer}
 </style>
-</head>
+<style>
+.logo{font-size:23px;font-weight:950;letter-spacing:.3px}
+.top-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.menu-wrap{position:relative;display:inline-block}
+.menu-dropdown{
+ display:none;
+ position:fixed;
+ top:62px;
+ right:16px;
+ width:250px;
+ background:linear-gradient(165deg,#18152e,#100e20);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:8px;
+ z-index:35;
+ box-shadow:0 18px 42px rgba(0,0,0,0.72)
+}
+.menu-dropdown.open{display:flex;flex-direction:column;gap:5px}
+.menu-item-btn{
+ width:100%;
+ text-align:left;
+ background:var(--panel2);
+ border:1px solid var(--border);
+ color:var(--text);
+ padding:10px 12px;
+ border-radius:11px;
+ font-size:13px;
+ font-weight:700;
+ box-shadow:none;
+ display:flex;
+ align-items:center;
+ justify-content:space-between
+}
+.menu-item-btn:hover{border-color:var(--accent);background:rgba(255,77,141,0.14)}
+.sub-quick-bar{
+ max-width:1200px;
+ margin:10px auto 0;
+ padding:8px 16px;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ overflow-x:auto;
+ scrollbar-width:none;
+ background:rgba(19,17,36,0.72);
+ border:1px solid var(--border);
+ border-radius:14px
+}
+.sub-quick-bar::-webkit-scrollbar{display:none}
+.sub-quick-bar button{padding:7px 12px;font-size:12px;border-radius:10px;white-space:nowrap;flex-shrink:0}
+@media(max-width:650px){
+ .logo{font-size:18px}
+ .top-strip{gap:6px}
+ .top-strip button.secondary,.user-chip{padding:6px 9px;font-size:11.5px}
+ .lang-picker-wrap{padding:2px 6px}
+ .lang-picker-wrap select.field{font-size:11.5px;padding:3px 2px}
+ .sub-quick-bar{margin:8px 12px 0;padding:7px 10px;gap:6px}
+ .sub-quick-bar button{padding:6px 10px;font-size:11.5px}
+}
+</style>
+
 <body>
-<header><div class="nav"><div class="logo">ASME <span>Music 🎵</span></div><div class="top-strip"><div class="lang-picker-wrap" title="Change Language / ਭਾਸ਼ਾ ਬਦਲੋ"><span class="lang-picker-icon" aria-hidden="true">🌐</span><select id="uiLangSelect" class="field" aria-label="Change Language — ਪੰਜਾਬੀ / हिन्दी / English"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">हिन्दी</option><option value="en">English</option></select></div><button class="secondary" id="hdrNonstopBtn" onclick="openNonstopModal()">ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)</button><button class="secondary" id="hdrNewRelBtn" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button><button class="secondary" id="hdrEarnBtn" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button><button class="secondary" id="authBtn" onclick="openAuthModal()">🔐 Login / Sign Up</button><button class="secondary" id="settingsBtn">⚙ Settings</button></div></div></header>
+<header>
+ <div class="nav">
+  <div class="logo">ASME <span>Music 🎵</span></div>
+  <div class="top-strip">
+   <button class="secondary" id="authBtn" onclick="openAuthModal('login')">🔐 Login / Sign Up</button>
+   <div class="lang-picker-wrap" title="Change Language / ਭਾਸ਼ਾ ਬਦਲੋ">
+    <span class="lang-picker-icon" aria-hidden="true">🌐</span>
+    <select id="uiLangSelect" class="field" aria-label="Change Language — ਪੰਜਾਬੀ / हिन्दी / English">
+     <option value="pa">ਪੰਜਾਬੀ</option>
+     <option value="hi">हिन्दी</option>
+     <option value="en">English</option>
+    </select>
+   </div>
+   <button class="secondary" id="menuToggleBtn" onclick="toggleMainMenu(event)" aria-expanded="false" aria-controls="mainFeatureMenu">☰ Menu</button>
+  </div>
+ </div>
+ <div id="mainFeatureMenu" class="menu-dropdown" role="menu">
+  <button type="button" class="menu-item-btn" id="hdrNonstopBtn" onclick="closeMainMenu();openNonstopModal()">🎶 ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)</button>
+  <button type="button" class="menu-item-btn" id="hdrNewRelBtn" onclick="closeMainMenu();document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">🎤 New Release</button>
+  <button type="button" class="menu-item-btn" id="hdrEarnBtn" onclick="closeMainMenu();document.getElementById('earn').scrollIntoView({behavior:'smooth'})">💸 Earn with us</button>
+  <button type="button" class="menu-item-btn" id="settingsBtn" onclick="closeMainMenu();openSettingsDialog()">⚙ Settings</button>
+  <button type="button" class="menu-item-btn" id="menuAdminBtn" onclick="closeMainMenu();openAdmin()">🛡 Admin tools</button>
+ </div>
+</header>
+<div class="sub-quick-bar" aria-label="Quick navigation">
+ <button type="button" class="secondary" id="quickNonstopBtn" onclick="openNonstopModal()">🎶 ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)</button>
+ <button type="button" class="secondary" id="quickNewRelBtn" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">🎤 New Release</button>
+ <button type="button" class="secondary" id="quickEarnBtn" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">💸 Earn with us</button>
+ <button type="button" class="secondary" id="quickSettingsBtn" onclick="openSettingsDialog()">⚙ Settings</button>
+</div>
 
 <div id="authModal" class="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
  <div class="auth-card">
@@ -450,12 +538,62 @@ const PAY_DONE_KEY="asmeMusicNonstopDone_v3";
 const PAY_CONFIRMED_KEY="asmeMusicPaidConfirmed_v3";
 const RECENT_SONGS_KEY="asmeMusicRecentSongs_v1";
 const UI_LANG_KEY="asmeMusicUiLang_v1";
+const ADMIN_EMAIL="admin@asmemusic.com";
+const CURRENT_USER_KEY="asmeMusicCurrentUser_v1";
+const USERS_DB_KEY="asmeMusicUsersDb_v1";
+const GLOBAL_PAY_DONE_KEY="asmeMusicGlobalPayDone_v1";
+
+const $=id=>document.getElementById(id);
+
+function esc(s){
+ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function formatViews(n){
+ n=Number(n)||0;
+ if(n>=1e7)return (n/1e7).toFixed(1)+'Cr views';
+ if(n>=1e5)return (n/1e5).toFixed(1)+'L views';
+ return n.toLocaleString()+' views';
+}
+
+function toggleMainMenu(ev){
+ if(ev)ev.stopPropagation();
+ const menu=$('mainFeatureMenu');
+ const btn=$('menuToggleBtn');
+ if(!menu)return;
+ const isOpen=menu.classList.toggle('open');
+ if(btn)btn.setAttribute('aria-expanded',isOpen?'true':'false');
+}
+
+function closeMainMenu(){
+ const menu=$('mainFeatureMenu');
+ const btn=$('menuToggleBtn');
+ if(menu)menu.classList.remove('open');
+ if(btn)btn.setAttribute('aria-expanded','false');
+}
+
+document.addEventListener('click',e=>{
+ const menu=$('mainFeatureMenu');
+ const btn=$('menuToggleBtn');
+ if(menu && menu.classList.contains('open')){
+  if(!menu.contains(e.target) && (!btn || !btn.contains(e.target))){
+   closeMainMenu();
+  }
+ }
+});
+
+function openSettingsDialog(){
+ if($('apiKey'))$('apiKey').value=apiKey||'';
+ if($('settings') && typeof $('settings').showModal==='function'){
+  $('settings').showModal();
+ }
+}
 
 const UI_TEXTS={
  pa:{
-  hdrNonstop:'ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)',
-  hdrNewRel:'New Release',
-  hdrEarn:'Earn with us',
+  hdrNonstop:'🎶 ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)',
+  hdrNewRel:'🎤 New Release',
+  hdrEarn:'💸 Earn with us',
   hdrSettings:'⚙ Settings',
   heroEyebrow:'One place. Every Indian vibe.',
   heroTitle:'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
@@ -488,9 +626,9 @@ const UI_TEXTS={
   recentTabTitle:'🕒 ਰੀਸੈਂਟ ਸੌਂਗ'
  },
  hi:{
-  hdrNonstop:'नॉन-स्टॉप सॉन्ग (₹10)',
-  hdrNewRel:'New Release',
-  hdrEarn:'Earn with us',
+  hdrNonstop:'🎶 नॉन-स्टॉप सॉन्ग (₹10)',
+  hdrNewRel:'🎤 New Release',
+  hdrEarn:'💸 Earn with us',
   hdrSettings:'⚙ Settings',
   heroEyebrow:'One place. Every Indian vibe.',
   heroTitle:'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
@@ -523,9 +661,9 @@ const UI_TEXTS={
   recentTabTitle:'🕒 रीसेंट गाने'
  },
  en:{
-  hdrNonstop:'Non-Stop Song (₹10)',
-  hdrNewRel:'New Release',
-  hdrEarn:'Earn with us',
+  hdrNonstop:'🎶 Non-Stop Song (₹10)',
+  hdrNewRel:'🎤 New Release',
+  hdrEarn:'💸 Earn with us',
   hdrSettings:'⚙ Settings',
   heroEyebrow:'One place. Every Indian vibe.',
   heroTitle:'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
@@ -569,40 +707,103 @@ function applyUiLanguage(lang){
  localStorage.setItem(UI_LANG_KEY,l);
  if($('uiLangSelect'))$('uiLangSelect').value=l;
  const t=UI_TEXTS[l];
- $('hdrNonstopBtn').textContent=t.hdrNonstop;
- $('hdrNewRelBtn').textContent=t.hdrNewRel;
- $('hdrEarnBtn').textContent=t.hdrEarn;
- $('settingsBtn').textContent=t.hdrSettings; if($('settingsBtn'))$('settingsBtn').style.display='inline-block';
- $('startBtn').textContent=t.startBtn;
- $('searchBox').placeholder=t.searchPh;
- $('searchBtn').textContent=t.searchBtn;
- $('refreshBtn').textContent=t.refreshBtn;
- document.querySelector('.tab[data-tab="latest"]').textContent=t.tabLatest;
- document.querySelector('.tab[data-tab="top10"]').textContent=t.tabTop10;
- document.querySelector('.tab[data-tab="top50"]').textContent=t.tabTop50;
- document.querySelector('.tab[data-tab="recent"]').textContent=t.tabRecent;
- document.querySelector('.side-nonstop-label').textContent=t.sideLabel;
- $('nonstopEyebrow').textContent=t.nonstopEyebrow;
- $('nonstopModalTitle').textContent=t.nonstopTitle;
- $('nonstopDesc').innerHTML=t.nonstopDesc;
- $('qrBoxTitle').textContent=t.qrBoxTitle;
- $('qrHelperText').innerHTML=t.qrHelperText;
- $('paidConfirmBtn').textContent=t.paidConfirmBtn;
- $('markDoneBtn').textContent=t.markDoneBtn;
- $('lockAgainBtn').textContent=t.lockAgainBtn;
- $('doneSuccessText').textContent=t.doneSuccessText;
- $('unlockedNonstopAnchor').textContent=t.unlockedLinkText;
- $('guideNoteBox').innerHTML=t.guideNoteHtml;
- document.querySelector('#recentPlayedSection .eyebrow').textContent=t.recentEyebrow;
- document.querySelector('#recentPlayedSection h2').textContent=t.recentTitle;
- $('clearRecentBtn').textContent=t.clearRecentBtn;
+ if($('hdrNonstopBtn'))$('hdrNonstopBtn').textContent=t.hdrNonstop;
+ if($('hdrNewRelBtn'))$('hdrNewRelBtn').textContent=t.hdrNewRel;
+ if($('hdrEarnBtn'))$('hdrEarnBtn').textContent=t.hdrEarn;
+ if($('settingsBtn'))$('settingsBtn').textContent=t.hdrSettings;
+ if($('quickNonstopBtn'))$('quickNonstopBtn').textContent=t.hdrNonstop;
+ if($('quickNewRelBtn'))$('quickNewRelBtn').textContent=t.hdrNewRel;
+ if($('quickEarnBtn'))$('quickEarnBtn').textContent=t.hdrEarn;
+ if($('quickSettingsBtn'))$('quickSettingsBtn').textContent=t.hdrSettings;
+ if($('startBtn'))$('startBtn').textContent=t.startBtn;
+ if($('searchBox'))$('searchBox').placeholder=t.searchPh;
+ if($('searchBtn'))$('searchBtn').textContent=t.searchBtn;
+ if($('refreshBtn'))$('refreshBtn').textContent=t.refreshBtn;
+ const tLatest=document.querySelector('.tab[data-tab="latest"]');
+ const tTop10=document.querySelector('.tab[data-tab="top10"]');
+ const tTop50=document.querySelector('.tab[data-tab="top50"]');
+ const tRecent=document.querySelector('.tab[data-tab="recent"]');
+ if(tLatest)tLatest.textContent=t.tabLatest;
+ if(tTop10)tTop10.textContent=t.tabTop10;
+ if(tTop50)tTop50.textContent=t.tabTop50;
+ if(tRecent)tRecent.textContent=t.tabRecent;
+ const sideLbl=document.querySelector('.side-nonstop-label');
+ if(sideLbl)sideLbl.textContent=t.sideLabel;
+ if($('nonstopEyebrow'))$('nonstopEyebrow').textContent=t.nonstopEyebrow;
+ if($('nonstopModalTitle'))$('nonstopModalTitle').textContent=t.nonstopTitle;
+ if($('nonstopDesc'))$('nonstopDesc').innerHTML=t.nonstopDesc;
+ if($('qrBoxTitle'))$('qrBoxTitle').textContent=t.qrBoxTitle;
+ if($('qrHelperText'))$('qrHelperText').innerHTML=t.qrHelperText;
+ if($('paidConfirmBtn'))$('paidConfirmBtn').textContent=t.paidConfirmBtn;
+ if($('markDoneBtn'))$('markDoneBtn').textContent=t.markDoneBtn;
+ if($('lockAgainBtn'))$('lockAgainBtn').textContent=t.lockAgainBtn;
+ if($('doneSuccessText'))$('doneSuccessText').textContent=t.doneSuccessText;
+ if($('unlockedNonstopAnchor'))$('unlockedNonstopAnchor').textContent=t.unlockedLinkText;
+ if($('guideNoteBox'))$('guideNoteBox').innerHTML=t.guideNoteHtml;
+ const recEye=document.querySelector('#recentPlayedSection .eyebrow');
+ const recH2=document.querySelector('#recentPlayedSection h2');
+ if(recEye)recEye.textContent=t.recentEyebrow;
+ if(recH2)recH2.textContent=t.recentTitle;
+ if($('clearRecentBtn'))$('clearRecentBtn').textContent=t.clearRecentBtn;
  renderRecent();
  render();
 }
 
-let apiKey=localStorage.getItem('asmeMusicApiKey')||'', tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, autoPlay=false, player=null, ready=false, isScrubbing=false, seekTimer=null, searchDebounce=null;
+let apiKey=localStorage.getItem('asmeMusicApiKey')||'';
+let tab='latest';
+let songs=[];
+let searchResults=[];
+let activeQuery='';
+let queue=[];
+let current=-1;
+let autoPlay=false;
+let player=null;
+let ready=false;
+let isScrubbing=false;
+let seekTimer=null;
+let searchDebounce=null;
 
+function getCurrentUser(){
+ try{
+  const u=JSON.parse(localStorage.getItem(CURRENT_USER_KEY)||'null');
+  return u && u.id ? u : null;
+ }catch(e){return null;}
+}
 
+function setCurrentUser(userObj){
+ if(userObj){
+  localStorage.setItem(CURRENT_USER_KEY,JSON.stringify(userObj));
+ }else{
+  localStorage.removeItem(CURRENT_USER_KEY);
+ }
+ syncAuthUI();
+ syncNonstopFlowUI();
+}
+
+function isAdminUser(){
+ const u=getCurrentUser();
+ return !!(u && u.type==='email' && String(u.email||'').trim().toLowerCase()===ADMIN_EMAIL.trim().toLowerCase());
+}
+
+function getUserPayKey(){
+ const u=getCurrentUser();
+ return u ? ('asmeMusicPayDone_'+encodeURIComponent(u.id)) : 'asmeMusicPayDone_guest';
+}
+
+function isPaymentDone(){
+ return localStorage.getItem(GLOBAL_PAY_DONE_KEY)==='1' || localStorage.getItem(getUserPayKey())==='1';
+}
+
+function markPaymentDone(){
+ localStorage.setItem(GLOBAL_PAY_DONE_KEY,'1');
+ localStorage.setItem(getUserPayKey(),'1');
+}
+
+function resetPaymentDone(){
+ localStorage.removeItem(GLOBAL_PAY_DONE_KEY);
+ localStorage.removeItem(getUserPayKey());
+ localStorage.removeItem(PAY_CONFIRMED_KEY);
+}
 
 function syncAutoPlayWithPayment(){
  if(!isPaymentDone()){
@@ -619,8 +820,8 @@ function syncAutoPlayWithPayment(){
   }
  }
 }
+
 const CACHE_TTL=6*60*60*1000;
-const $=id=>document.getElementById(id);
 
 function getRecentSongs(){
  try{
@@ -648,7 +849,8 @@ function saveRecentSong(song){
 function renderRecent(){
  const t=UI_TEXTS[getUiLang()];
  const list=getRecentSongs();
- $('recentCountLabel').textContent=list.length+t.songUnit;
+ if($('recentCountLabel'))$('recentCountLabel').textContent=list.length+t.songUnit;
+ if(!$('recentGrid'))return;
  if(!list.length){
   $('recentGrid').innerHTML='<div class="empty">'+esc(t.recentEmpty)+'</div>';
   return;
@@ -665,32 +867,32 @@ function syncNonstopFlowUI(){
  syncAutoPlayWithPayment();
  const isPaidConfirmed=localStorage.getItem(PAY_CONFIRMED_KEY)==='1';
  if($('qrScanStep'))$('qrScanStep').style.display=isDone?'none':'flex';
- $('paidConfirmBtn').style.display=(!isDone && !isPaidConfirmed)?'block':'none';
- $('markDoneBtn').style.display=(!isDone && isPaidConfirmed)?'block':'none';
- $('doneUnlockArea').classList.toggle('show',isDone);
- $('sideStatusBadge').textContent=isDone?'DONE ✓':'₹10 QR';
- $('unlockedNonstopAnchor').href=NONSTOP_SONGS_URL;
+ if($('paidConfirmBtn'))$('paidConfirmBtn').style.display=(!isDone && !isPaidConfirmed)?'block':'none';
+ if($('markDoneBtn'))$('markDoneBtn').style.display=(!isDone && isPaidConfirmed)?'block':'none';
+ if($('doneUnlockArea'))$('doneUnlockArea').classList.toggle('show',isDone);
+ if($('sideStatusBadge'))$('sideStatusBadge').textContent=isDone?'DONE ✓':'₹10 QR';
+ if($('unlockedNonstopAnchor'))$('unlockedNonstopAnchor').href=NONSTOP_SONGS_URL;
 }
 
 function openNonstopModal(){
  syncNonstopFlowUI();
- $('nonstopModal').classList.add('open');
+ if($('nonstopModal'))$('nonstopModal').classList.add('open');
 }
 
 function closeNonstopModal(){
- $('nonstopModal').classList.remove('open');
+ if($('nonstopModal'))$('nonstopModal').classList.remove('open');
 }
 
-$('nonstopModal').addEventListener('click',e=>{
+if($('nonstopModal'))$('nonstopModal').addEventListener('click',e=>{
  if(e.target===$('nonstopModal'))closeNonstopModal();
 });
 
-$('paidConfirmBtn').addEventListener('click',()=>{
+if($('paidConfirmBtn'))$('paidConfirmBtn').addEventListener('click',()=>{
  localStorage.setItem(PAY_CONFIRMED_KEY,'1');
  syncNonstopFlowUI();
 });
 
-$('markDoneBtn').addEventListener('click',()=>{
+if($('markDoneBtn'))$('markDoneBtn').addEventListener('click',()=>{
  markPaymentDone();
  syncNonstopFlowUI();
  if(player && ready && typeof player.getPlayerState==='function'){
@@ -703,19 +905,15 @@ $('markDoneBtn').addEventListener('click',()=>{
  }
 });
 
-$('lockAgainBtn').addEventListener('click',()=>{
+if($('lockAgainBtn'))$('lockAgainBtn').addEventListener('click',()=>{
  resetPaymentDone();
  syncNonstopFlowUI();
 });
 
-$('clearRecentBtn').addEventListener('click',()=>{
+if($('clearRecentBtn'))$('clearRecentBtn').addEventListener('click',()=>{
  localStorage.removeItem(RECENT_SONGS_KEY);
  renderRecent();
 });
-
-syncNonstopFlowUI();
-if($('uiLangSelect')){$('uiLangSelect').addEventListener('change',e=>applyUiLanguage(e.target.value));}
-applyUiLanguage(getUiLang());
 
 const LANG_CONFIG={
  all:{q:'new Indian song official music video -shorts -teaser -trailer -status -ringtone',audio:'hi',must:[],block:[]},
@@ -768,9 +966,8 @@ function isValidSong(v,lang,strictLang=true){
  return true;
 }
 
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function formatViews(n){n=Number(n)||0;return n>=1e7?(n/1e7).toFixed(1)+'Cr views':n>=1e5?(n/1e5).toFixed(1)+'L views':n.toLocaleString()+' views';}
 function cacheKey(lang){return 'asmeMusicCacheV2_'+lang;}
+
 function readCache(lang){
  try{
   const raw=localStorage.getItem(cacheKey(lang));
@@ -780,28 +977,39 @@ function readCache(lang){
   return data;
  }catch(e){return null;}
 }
+
 function writeCache(lang,payload){
  try{localStorage.setItem(cacheKey(lang),JSON.stringify({...payload,ts:Date.now()}));}catch(e){}
 }
+
 function applyFeedData(data,fromCache){
  songs=data.all||[];
  window.latestSongs=data.latestSongs||[];
  window.topSongs=data.topSongs||[];
  render();
  const timeStr=new Date(data.ts||Date.now()).toLocaleTimeString();
- $('updated').textContent=(fromCache?'Loaded from cache (':'Updated ')+timeStr+(fromCache?') · auto-refresh every 6h':' · cached for 6h');
+ if($('updated'))$('updated').textContent=(fromCache?'Loaded from cache (':'Updated ')+timeStr+(fromCache?') · auto-refresh every 6h':' · cached for 6h');
 }
-async function yt(path,params){const u=new URL('https://www.googleapis.com/youtube/v3/'+path);Object.entries({...params,key:apiKey}).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u);const d=await r.json();if(!r.ok)throw new Error(d.error?.message||'YouTube API error');return d;}
+
+async function yt(path,params){
+ const u=new URL('https://www.googleapis.com/youtube/v3/'+path);
+ Object.entries({...params,key:apiKey}).forEach(([k,v])=>u.searchParams.set(k,v));
+ const r=await fetch(u);
+ const d=await r.json();
+ if(!r.ok)throw new Error(d.error?.message||'YouTube API error');
+ return d;
+}
 
 async function fetchFeed(forceRefresh=false){
- if(!apiKey){$('settings').showModal();return;}
- const lang=$('language').value;
+ if(!apiKey){openSettingsDialog();return;}
+ const lang=$('language')?$('language').value:'all';
  const cached=readCache(lang);
  if(!forceRefresh && cached && (Date.now()-cached.ts)<CACHE_TTL && cached.all.length){
   applyFeedData(cached,true);
   return;
  }
- $('updated').textContent='Loading '+($('language').options[$('language').selectedIndex].text)+' songs…';
+ const langText=$('language')?$('language').options[$('language').selectedIndex].text:lang;
+ if($('updated'))$('updated').textContent='Loading '+langText+' songs…';
  try{
   const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
   const afterDate=new Date(Date.now()-120*24*60*60*1000).toISOString();
@@ -851,10 +1059,10 @@ async function fetchFeed(forceRefresh=false){
  }catch(e){
   if(cached && cached.all.length){
    applyFeedData(cached,true);
-   $('updated').textContent='API limit reached · showing saved songs';
+   if($('updated'))$('updated').textContent='API limit reached · showing saved songs';
   }else{
-   $('updated').textContent='Could not load feed';
-   $('songGrid').innerHTML='<div class="empty">'+esc(e.message)+'<br><br>Check your API key, quota and internet connection.</div>';
+   if($('updated'))$('updated').textContent='Could not load feed';
+   if($('songGrid'))$('songGrid').innerHTML='<div class="empty">'+esc(e.message)+'<br><br>Check your API key, quota and internet connection.</div>';
   }
  }
 }
@@ -885,13 +1093,13 @@ async function performSearch(rawQuery){
  if(!apiKey){
   searchResults=localMatches;
   render();
-  $('updated').textContent='Showing matching songs from loaded list ('+searchResults.length+' found). Add YouTube API key in Settings to search all songs.';
+  if($('updated'))$('updated').textContent='Showing matching songs from loaded list ('+searchResults.length+' found). Add YouTube API key in Settings to search all songs.';
   return;
  }
 
- const lang=$('language').value;
+ const lang=$('language')?$('language').value:'all';
  const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
- $('updated').textContent='Searching all songs for "'+q+'"…';
+ if($('updated'))$('updated').textContent='Searching all songs for "'+q+'"…';
 
  try{
   const langPrefix=lang!=='all'?lang+' ':'';
@@ -933,11 +1141,11 @@ async function performSearch(rawQuery){
   });
   searchResults=Array.from(combinedMap.values());
   render();
-  $('updated').textContent='Found '+searchResults.length+' songs for "'+q+'"';
+  if($('updated'))$('updated').textContent='Found '+searchResults.length+' songs for "'+q+'"';
  }catch(e){
   searchResults=localMatches;
   render();
-  $('updated').textContent='Search API notice: showing '+searchResults.length+' matching songs ('+e.message+')';
+  if($('updated'))$('updated').textContent='Search API notice: showing '+searchResults.length+' matching songs ('+e.message+')';
  }
 }
 
@@ -949,18 +1157,22 @@ function currentList(){
 
 function render(){
  const list=currentList();
- const langLabel=$('language').value==='all'?'Indian':$('language').value;
- if(activeQuery){
-  $('sectionTitle').textContent='Songs matching "'+activeQuery+'" ('+list.length+')';
- }else if(tab==='recent'){
-  $('sectionTitle').textContent=UI_TEXTS[getUiLang()].recentTabTitle+' ('+list.length+')';
- }else{
-  $('sectionTitle').textContent=tab==='latest'?'Latest '+langLabel+' songs':tab==='top10'?'Top 10 new '+langLabel+' songs':'Top 50 new '+langLabel+' songs';
+ const langLabel=($('language') && $('language').value==='all')?'Indian':($('language')?$('language').value:'Indian');
+ if($('sectionTitle')){
+  if(activeQuery){
+   $('sectionTitle').textContent='Songs matching "'+activeQuery+'" ('+list.length+')';
+  }else if(tab==='recent'){
+   $('sectionTitle').textContent=UI_TEXTS[getUiLang()].recentTabTitle+' ('+list.length+')';
+  }else{
+   $('sectionTitle').textContent=tab==='latest'?'Latest '+langLabel+' songs':tab==='top10'?'Top 10 new '+langLabel+' songs':'Top 50 new '+langLabel+' songs';
+  }
  }
  const shown=activeQuery?list:(tab==='top10'?list.slice(0,10):tab==='top50'?list.slice(0,50):list);
  const showRank=!activeQuery && (tab==='top10' || tab==='top50');
- $('songGrid').innerHTML=shown.length?shown.map((s,i)=>`<article class="song" data-id="${esc(s.id)}"><img class="thumb" src="${esc(s.thumb)}" loading="lazy"><div class="song-info"><div class="song-title">${showRank?'<span class="rank">#'+(i+1)+'</span>':''}${esc(s.title)}</div><div class="meta">${esc(s.channel)}${s.views?' · '+formatViews(s.views):''}</div></div></article>`).join(''):'<div class="empty">No matching songs found.</div>';
- $('songGrid').querySelectorAll('.song[data-id]').forEach(el=>el.addEventListener('click',()=>playSong(el.dataset.id)));
+ if($('songGrid')){
+  $('songGrid').innerHTML=shown.length?shown.map((s,i)=>`<article class="song" data-id="${esc(s.id)}"><img class="thumb" src="${esc(s.thumb)}" loading="lazy"><div class="song-info"><div class="song-title">${showRank?'<span class="rank">#'+(i+1)+'</span>':''}${esc(s.title)}</div><div class="meta">${esc(s.channel)}${s.views?' · '+formatViews(s.views):''}</div></div></article>`).join(''):'<div class="empty">No matching songs found.</div>';
+  $('songGrid').querySelectorAll('.song[data-id]').forEach(el=>el.addEventListener('click',()=>playSong(el.dataset.id)));
+ }
 }
 
 function setQueue(){
@@ -994,21 +1206,27 @@ function startSeekTracker(){
   const cur=Number(player.getCurrentTime()||0);
   const dur=Number(player.getDuration()||0);
   if(dur>0){
-   $('seekLine').max=Math.floor(dur);
-   $('durTimeLbl').textContent=fmtSec(dur);
+   if($('seekLine'))$('seekLine').max=Math.floor(dur);
+   if($('durTimeLbl'))$('durTimeLbl').textContent=fmtSec(dur);
   }
-  $('seekLine').value=Math.floor(cur);
-  $('curTimeLbl').textContent=fmtSec(cur);
+  if($('seekLine'))$('seekLine').value=Math.floor(cur);
+  if($('curTimeLbl'))$('curTimeLbl').textContent=fmtSec(cur);
  },500);
 }
 
 function loadCurrent(start){
  const s=queue[current];if(!s)return;
- $('nowThumb').src=s.thumb;$('nowTitle').textContent=s.title;$('nowArtist').textContent=s.channel;
+ if($('nowThumb'))$('nowThumb').src=s.thumb;
+ if($('nowTitle'))$('nowTitle').textContent=s.title;
+ if($('nowArtist'))$('nowArtist').textContent=s.channel;
  saveRecentSong(s);
- $('seekLine').value=0;$('curTimeLbl').textContent='00:00';$('durTimeLbl').textContent='00:00';
+ if($('seekLine'))$('seekLine').value=0;
+ if($('curTimeLbl'))$('curTimeLbl').textContent='00:00';
+ if($('durTimeLbl'))$('durTimeLbl').textContent='00:00';
  if(!ready){
-  const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+  const tag=document.createElement('script');
+  tag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
   window.onYouTubeIframeAPIReady=()=>{
    player=new YT.Player('ytHost',{
     height:'0',width:'0',videoId:s.id,
@@ -1017,13 +1235,16 @@ function loadCurrent(start){
      onReady:e=>{ready=true;if(start)e.target.playVideo();startSeekTracker();},
      onStateChange:e=>{
       if(e.data===YT.PlayerState.PLAYING){
-       $('playBtn').textContent='Ⅱ';
+       if($('playBtn'))$('playBtn').textContent='Ⅱ';
        const dur=Number(player.getDuration()||0);
-       if(dur>0){$('seekLine').max=Math.floor(dur);$('durTimeLbl').textContent=fmtSec(dur);}
+       if(dur>0){
+        if($('seekLine'))$('seekLine').max=Math.floor(dur);
+        if($('durTimeLbl'))$('durTimeLbl').textContent=fmtSec(dur);
+       }
        startSeekTracker();
       }
-      else if(e.data===YT.PlayerState.PAUSED){$('playBtn').textContent='▶';}
-      else if(e.data===YT.PlayerState.ENDED){$('playBtn').textContent='▶';if(autoPlay && isPaymentDone())next();}
+      else if(e.data===YT.PlayerState.PAUSED){if($('playBtn'))$('playBtn').textContent='▶';}
+      else if(e.data===YT.PlayerState.ENDED){if($('playBtn'))$('playBtn').textContent='▶';if(autoPlay && isPaymentDone())next();}
      }
     }
    });
@@ -1034,27 +1255,39 @@ function loadCurrent(start){
   startSeekTracker();
  }
 }
+
 function seekBy(sec){
  if(!player || !ready || typeof player.getCurrentTime!=='function')return;
  const cur=Number(player.getCurrentTime()||0);
  const dur=Number(player.getDuration()||0);
  const target=Math.max(0, dur?Math.min(dur-1,cur+sec):cur+sec);
  player.seekTo(target,true);
- $('seekLine').value=Math.floor(target);
- $('curTimeLbl').textContent=fmtSec(target);
+ if($('seekLine'))$('seekLine').value=Math.floor(target);
+ if($('curTimeLbl'))$('curTimeLbl').textContent=fmtSec(target);
 }
+
 function next(){if(!queue.length)return;current=(current+1)%queue.length;loadCurrent(true);}
 function prev(){if(!queue.length)return;current=(current-1+queue.length)%queue.length;loadCurrent(true);}
 
-$('settingsBtn').onclick=()=>{$('apiKey').value=apiKey;$('settings').showModal()};
-$('closeSettings').onclick=()=>$('settings').close();
-$('saveSettings').onclick=()=>{apiKey=$('apiKey').value.trim();localStorage.setItem('asmeMusicApiKey',apiKey);$('settings').close();fetchFeed(true)};
-$('refreshBtn').onclick=()=>fetchFeed(true);
-$('startBtn').onclick=()=>{if(!apiKey){$('settings').showModal();return;}if(queue.length)loadCurrent(true);else fetchFeed().then(()=>{setQueue();if(queue.length){current=0;loadCurrent(true)}})};
+if($('closeSettings'))$('closeSettings').onclick=()=>$('settings').close();
+if($('saveSettings'))$('saveSettings').onclick=()=>{
+ apiKey=$('apiKey').value.trim();
+ localStorage.setItem('asmeMusicApiKey',apiKey);
+ $('settings').close();
+ fetchFeed(true);
+};
+if($('refreshBtn'))$('refreshBtn').onclick=()=>fetchFeed(true);
+if($('startBtn'))$('startBtn').onclick=()=>{
+ if(!apiKey){openSettingsDialog();return;}
+ if(queue.length)loadCurrent(true);
+ else fetchFeed().then(()=>{setQueue();if(queue.length){current=0;loadCurrent(true);}});
+};
 
-$('searchBtn').onclick=()=>{clearTimeout(searchDebounce);performSearch($('searchBox').value);};
-$('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchDebounce);performSearch($('searchBox').value);}});
-$('searchBox').addEventListener('input',()=>{
+if($('searchBtn'))$('searchBtn').onclick=()=>{clearTimeout(searchDebounce);performSearch($('searchBox').value);};
+if($('searchBox'))$('searchBox').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();clearTimeout(searchDebounce);performSearch($('searchBox').value);}
+});
+if($('searchBox'))$('searchBox').addEventListener('input',()=>{
  clearTimeout(searchDebounce);
  const val=$('searchBox').value.trim();
  if(!val){
@@ -1065,7 +1298,7 @@ $('searchBox').addEventListener('input',()=>{
  }
  searchDebounce=setTimeout(()=>performSearch(val),450);
 });
-$('clearSearchBtn').onclick=()=>{
+if($('clearSearchBtn'))$('clearSearchBtn').onclick=()=>{
  clearTimeout(searchDebounce);
  $('searchBox').value='';
  activeQuery='';
@@ -1074,24 +1307,31 @@ $('clearSearchBtn').onclick=()=>{
  $('searchBox').focus();
 };
 
-$('language').onchange=()=>{
+if($('language'))$('language').onchange=()=>{
  queue=[];current=-1;
  if(activeQuery){performSearch(activeQuery);}else{fetchFeed(false);}
 };
+
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
  b.classList.add('active');
  tab=b.dataset.tab;
  activeQuery='';
  searchResults=[];
- $('searchBox').value='';
+ if($('searchBox'))$('searchBox').value='';
  render();
 });
-$('nextBtn').onclick=next;$('prevBtn').onclick=prev;
-$('back10Btn').onclick=()=>seekBy(-10);
-$('fwd10Btn').onclick=()=>seekBy(10);
-$('playBtn').onclick=()=>{if(!player){$('startBtn').click();return;}if(player.getPlayerState()===1){player.pauseVideo();$('playBtn').textContent='▶'}else{player.playVideo();$('playBtn').textContent='Ⅱ'}};
-$('autoBtn').onclick=()=>{
+
+if($('nextBtn'))$('nextBtn').onclick=next;
+if($('prevBtn'))$('prevBtn').onclick=prev;
+if($('back10Btn'))$('back10Btn').onclick=()=>seekBy(-10);
+if($('fwd10Btn'))$('fwd10Btn').onclick=()=>seekBy(10);
+if($('playBtn'))$('playBtn').onclick=()=>{
+ if(!player){$('startBtn').click();return;}
+ if(player.getPlayerState()===1){player.pauseVideo();$('playBtn').textContent='▶';}
+ else{player.playVideo();$('playBtn').textContent='Ⅱ';}
+};
+if($('autoBtn'))$('autoBtn').onclick=()=>{
  if(!isPaymentDone()){
   autoPlay=false;
   syncAutoPlayWithPayment();
@@ -1103,25 +1343,25 @@ $('autoBtn').onclick=()=>{
 };
 syncAutoPlayWithPayment();
 
-$('seekLine').addEventListener('input',()=>{
+if($('seekLine'))$('seekLine').addEventListener('input',()=>{
  isScrubbing=true;
- $('curTimeLbl').textContent=fmtSec(Number($('seekLine').value));
+ if($('curTimeLbl'))$('curTimeLbl').textContent=fmtSec(Number($('seekLine').value));
 });
-$('seekLine').addEventListener('change',()=>{
+if($('seekLine'))$('seekLine').addEventListener('change',()=>{
  const target=Number($('seekLine').value);
  if(player && ready && typeof player.seekTo==='function'){
   player.seekTo(target,true);
  }
- $('curTimeLbl').textContent=fmtSec(target);
+ if($('curTimeLbl'))$('curTimeLbl').textContent=fmtSec(target);
  isScrubbing=false;
 });
 
-if(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length>=10){
+if(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length>=10 && $('waDirectBtn')){
  $('waDirectBtn').href='https://wa.me/'+WHATSAPP_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent('Hello ASME Music, I want to enquire / submit a new release.');
  $('waDirectBtn').style.display='inline-block';
 }
 
-$('newReleaseForm').addEventListener('submit',e=>{
+if($('newReleaseForm'))$('newReleaseForm').addEventListener('submit',e=>{
  e.preventDefault();
  const title=$('nrTitle').value.trim();
  const artist=$('nrArtist').value.trim();
@@ -1135,76 +1375,44 @@ $('newReleaseForm').addEventListener('submit',e=>{
   '• Language: '+lang,
   link?'• Link: '+link:'',
   notes?'• Notes: '+notes:''
- ].filter(Boolean).join('\\n');
+ ].filter(Boolean).join('\n');
 
  if(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length>=10){
   window.open('https://wa.me/'+WHATSAPP_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank','noopener');
-  $('nrStatus').textContent='WhatsApp opened with your New Release request.';
+  if($('nrStatus'))$('nrStatus').textContent='WhatsApp opened with your New Release request.';
  }else{
   if(navigator.clipboard && navigator.clipboard.writeText){
    navigator.clipboard.writeText(msg).catch(()=>{});
   }
-  $('nrStatus').textContent='Request ready & copied! Scan the WhatsApp QR code on the right to send it.';
+  if($('nrStatus'))$('nrStatus').textContent='Request ready & copied! Scan the WhatsApp QR code on the right to send it.';
  }
 });
 
-if(apiKey)fetchFeed(false);
-
-function openLead(type){$('leadHeading').textContent=type;$('leadStatus').textContent='';$('leadModal').style.display='block';}
-function closeLead(){$('leadModal').style.display='none';}
-$('leadForm').addEventListener('submit',e=>{e.preventDefault();const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');leads.push({type:$('leadHeading').textContent,name:$('leadName').value,phone:$('leadPhone').value,email:$('leadEmail').value,details:$('leadDetails').value,created:new Date().toISOString()});localStorage.setItem('asmeMusicLeads',JSON.stringify(leads));$('leadStatus').textContent='Saved in this browser demo. No email has been sent.';$('leadForm').reset();});
-const ADMIN_EMAIL="admin@asmemusic.com"; // ਆਪਣੀ ਐਡਮਿਨ ਈਮੇਲ ਆਈਡੀ ਇੱਥੇ ਲਿਖੋ
-const CURRENT_USER_KEY="asmeMusicCurrentUser_v1";
-const USERS_DB_KEY="asmeMusicUsersDb_v1";
-const GLOBAL_PAY_DONE_KEY="asmeMusicGlobalPayDone_v1";
-
-function getCurrentUser(){
- try{
-  const u=JSON.parse(localStorage.getItem(CURRENT_USER_KEY)||'null');
-  return u && u.id ? u : null;
- }catch(e){return null;}
+function openLead(type){
+ if($('leadHeading'))$('leadHeading').textContent=type;
+ if($('leadStatus'))$('leadStatus').textContent='';
+ if($('leadModal'))$('leadModal').style.display='block';
 }
 
-function setCurrentUser(userObj){
- if(userObj){
-  localStorage.setItem(CURRENT_USER_KEY,JSON.stringify(userObj));
- }else{
-  localStorage.removeItem(CURRENT_USER_KEY);
- }
- syncAuthUI();
- syncAdminSettingsVisibility();
- syncNonstopFlowUI();
+function closeLead(){
+ if($('leadModal'))$('leadModal').style.display='none';
 }
 
-function isAdminUser(){
- const u=getCurrentUser();
- return !!(u && u.type==='email' && String(u.email||'').trim().toLowerCase()===ADMIN_EMAIL.trim().toLowerCase());
-}
-
-function syncAdminSettingsVisibility(){
- if(!$('settingsBtn'))return;
- $('settingsBtn').style.display='inline-block';
-}
-
-function getUserPayKey(){
- const u=getCurrentUser();
- return u ? ('asmeMusicPayDone_'+encodeURIComponent(u.id)) : 'asmeMusicPayDone_guest';
-}
-
-function isPaymentDone(){
- return localStorage.getItem(GLOBAL_PAY_DONE_KEY)==='1' || localStorage.getItem(getUserPayKey())==='1';
-}
-
-function markPaymentDone(){
- localStorage.setItem(GLOBAL_PAY_DONE_KEY,'1');
- localStorage.setItem(getUserPayKey(),'1');
-}
-
-function resetPaymentDone(){
- localStorage.removeItem(GLOBAL_PAY_DONE_KEY);
- localStorage.removeItem(getUserPayKey());
- localStorage.removeItem(PAY_CONFIRMED_KEY);
-}
+if($('leadForm'))$('leadForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');
+ leads.push({
+  type:$('leadHeading').textContent,
+  name:$('leadName').value,
+  phone:$('leadPhone').value,
+  email:$('leadEmail').value,
+  details:$('leadDetails').value,
+  created:new Date().toISOString()
+ });
+ localStorage.setItem('asmeMusicLeads',JSON.stringify(leads));
+ if($('leadStatus'))$('leadStatus').textContent='Saved in this browser demo. No email has been sent.';
+ $('leadForm').reset();
+});
 
 function syncAuthUI(){
  const u=getCurrentUser();
@@ -1233,39 +1441,41 @@ function syncAuthUI(){
 
 function openAuthModal(defaultMode='login'){
  switchAuthMode(defaultMode);
- $('authStatusMsg').textContent='';
+ if($('authStatusMsg'))$('authStatusMsg').textContent='';
  syncAuthUI();
- $('authModal').classList.add('open');
+ if($('authModal'))$('authModal').classList.add('open');
 }
 
 function closeAuthModal(){
- $('authModal').classList.remove('open');
+ if($('authModal'))$('authModal').classList.remove('open');
 }
 
 function logoutUser(){
  setCurrentUser(null);
- $('authStatusMsg').textContent='ਤੁਸੀਂ ਲੌਗਆਊਟ ਹੋ ਗਏ ਹੋ।';
+ if($('authStatusMsg'))$('authStatusMsg').textContent='ਤੁਸੀਂ ਲੌਗਆਊਟ ਹੋ ਗਏ ਹੋ।';
 }
 
 function switchAuthMode(mode){
  document.querySelectorAll('.auth-tab').forEach(b=>b.classList.toggle('active',b.dataset.authmode===mode));
  const isPhone=mode==='phone';
- $('emailAuthForm').style.display=isPhone?'none':'grid';
- $('phoneAuthForm').style.display=isPhone?'grid':'none';
+ if($('emailAuthForm'))$('emailAuthForm').style.display=isPhone?'none':'grid';
+ if($('phoneAuthForm'))$('phoneAuthForm').style.display=isPhone?'grid':'none';
  if(!isPhone){
   const isSignup=mode==='signup';
-  $('authPasswordConfirm').style.display=isSignup?'block':'none';
-  $('authPasswordConfirm').required=isSignup;
-  $('authPassword').placeholder=isSignup?'ਨਵਾਂ ਪਾਸਵਰਡ ਰੱਖੋ *':'ਪਾਸਵਰਡ *';
-  $('emailAuthSubmitBtn').textContent=isSignup?'ਨਵਾਂ ਪਾਸਵਰਡ ਸੇਵ ਕਰਕੇ ਲੌਗਇਨ ਕਰੋ':'ਲੌਗਇਨ ਕਰੋ';
+  if($('authPasswordConfirm')){
+   $('authPasswordConfirm').style.display=isSignup?'block':'none';
+   $('authPasswordConfirm').required=isSignup;
+  }
+  if($('authPassword'))$('authPassword').placeholder=isSignup?'ਨਵਾਂ ਪਾਸਵਰਡ ਰੱਖੋ *':'ਪਾਸਵਰਡ *';
+  if($('emailAuthSubmitBtn'))$('emailAuthSubmitBtn').textContent=isSignup?'ਨਵਾਂ ਪਾਸਵਰਡ ਸੇਵ ਕਰਕੇ ਲੌਗਇਨ ਕਰੋ':'ਲੌਗਇਨ ਕਰੋ';
  }
 }
 
-$('authModal').addEventListener('click',e=>{
+if($('authModal'))$('authModal').addEventListener('click',e=>{
  if(e.target===$('authModal'))closeAuthModal();
 });
 
-$('emailAuthForm').addEventListener('submit',e=>{
+if($('emailAuthForm'))$('emailAuthForm').addEventListener('submit',e=>{
  e.preventDefault();
  const email=$('authEmail').value.trim().toLowerCase();
  const pass=$('authPassword').value;
@@ -1306,7 +1516,7 @@ $('emailAuthForm').addEventListener('submit',e=>{
  }
 });
 
-$('phoneAuthForm').addEventListener('submit',e=>{
+if($('phoneAuthForm'))$('phoneAuthForm').addEventListener('submit',e=>{
  e.preventDefault();
  const phone=$('authPhone').value.trim();
  const otp=$('authPhoneOtp').value.trim();
@@ -1321,17 +1531,35 @@ $('phoneAuthForm').addEventListener('submit',e=>{
 
 function openAdmin(){
  if(!isAdminUser()){
-  alert('API Settings ਸਿਰਫ਼ ਐਡਮਿਨ ਈਮੇਲ ('+ADMIN_EMAIL+') ਨਾਲ ਲੌਗਇਨ ਕਰਨ \'ਤੇ ਹੀ ਦਿਖੇਗੀ।');
+  alert('Admin / API Settings ਸਿਰਫ਼ ਐਡਮਿਨ ਈਮੇਲ ('+ADMIN_EMAIL+') ਨਾਲ ਲੌਗਇਨ ਕਰਨ 'ਤੇ ਹੀ ਦਿਖੇਗੀ।');
   openAuthModal('login');
   return;
  }
  const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');
- $('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><b>Admin Email:</b> '+esc(ADMIN_EMAIL)+'<br><b>API Status:</b> '+(apiKey?'API Key Saved (Hidden from public)':'No API Key Saved')+'<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.')+'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" onclick="document.getElementById(\x27adminModal\x27).style.display=\x27none\x27;document.getElementById(\x27apiKey\x27).value=apiKey;document.getElementById(\x27settings\x27).showModal();">⚙ Open API Settings</button></div>';
+ $('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><b>Admin Email:</b> '+esc(ADMIN_EMAIL)+'<br><b>API Status:</b> '+(apiKey?'API Key Saved (Hidden from public)':'No API Key Saved')+'<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.')+'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" onclick="document.getElementById(\'adminModal\').style.display=\'none\';openSettingsDialog();">⚙ Open API Settings</button></div>';
  $('adminModal').style.display='block';
 }
 
+function exportLeads(){
+ const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');
+ const rows=[['Type','Name','Phone','Email','Details','Created'],...leads.map(x=>[x.type,x.name,x.phone,x.email,x.details,x.created])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='asme-music-enquiries.csv';
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+if($('uiLangSelect')){$('uiLangSelect').addEventListener('change',e=>applyUiLanguage(e.target.value));}
+syncNonstopFlowUI();
 syncAuthUI();
-syncAdminSettingsVisibility();
-function exportLeads(){const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');const rows=[['Type','Name','Phone','Email','Details','Created'],...leads.map(x=>[x.type,x.name,x.phone,x.email,x.details,x.created])];const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='asme-music-enquiries.csv';a.click();URL.revokeObjectURL(a.href);}
+applyUiLanguage(getUiLang());
+if(apiKey)fetchFeed(false);
+
+// Prompt Login / Sign Up first when link is opened if not logged in yet
+if(!getCurrentUser()){
+ setTimeout(()=>openAuthModal('login'),120);
+}
 </script>
 </body></html>
