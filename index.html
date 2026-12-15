@@ -38,14 +38,14 @@
       margin: 0 auto;
     }
 
-    /* Top header: Release, Earn with us, Login / Sign Up (slightly smaller) */
+    /* Top header: Release, Earn with us, Login / Sign Up, Menu, Language, Settings */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 5px;
       padding: 4px 0 12px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
     }
 
     .top-pill {
@@ -53,11 +53,50 @@
       color: var(--text-primary);
       border: 1px solid var(--pill-border);
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.72rem;
+      padding: 5px 9px;
+      font-size: 0.7rem;
       font-weight: 600;
       line-height: 1.2;
       white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .top-select {
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    /* Menu dropdown panel */
+    .menu-drawer {
+      display: none;
+      background: #23113b;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .menu-drawer.open {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu-item {
+      background: var(--pill-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -251,6 +290,74 @@
       color: var(--text-secondary);
     }
 
+    /* Settings modal / dialog */
+    dialog#settingsDialog {
+      margin: auto;
+      background: #1f0e36;
+      color: #ffffff;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 390px;
+      width: calc(100% - 28px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    dialog#settingsDialog::backdrop {
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .dialog-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .dialog-help {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .api-input {
+      width: 100%;
+      background: #130824;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .save-api-btn {
+      background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .close-api-btn {
+      background: var(--pill-bg);
+      color: #ffffff;
+      border: 1px solid var(--pill-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
     /* Bottom player */
     .player {
       position: fixed;
@@ -346,12 +453,28 @@
 </head>
 <body>
   <div class="app-wrap">
-    <!-- Top bar (slightly smaller) -->
+    <!-- Top bar: Release, Earn with us, Login / Sign Up, Menu, Language, Settings -->
     <header class="top-bar">
       <button class="top-pill" type="button">Release</button>
       <button class="top-pill" type="button">Earn with us</button>
       <button class="top-pill" type="button">Login / Sign Up</button>
+      <button class="top-pill" id="menuToggleBtn" type="button">☰ Menu</button>
+      <select class="top-select" id="topLangSelect" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="pa">PA</option>
+        <option value="hi">HI</option>
+      </select>
+      <button class="top-pill" id="openSettingsBtn" type="button">⚙ Settings</button>
     </header>
+
+    <!-- Collapsible Menu drawer -->
+    <nav class="menu-drawer" id="menuDrawer" aria-label="Main Menu">
+      <button class="menu-item" type="button">Home</button>
+      <button class="menu-item" type="button">Latest releases</button>
+      <button class="menu-item" type="button">Top 10</button>
+      <button class="menu-item" type="button">Top 50</button>
+      <button class="menu-item" id="drawerSettingsBtn" type="button">⚙ API Settings</button>
+    </nav>
 
     <!-- Main hero box: same lines & order, ASME Music 🎵 moved below Play your mood. -->
     <section class="hero-card">
@@ -390,10 +513,29 @@
     <!-- Latest Indian music -->
     <section class="feed-section">
       <h2 class="feed-title">Latest Indian music</h2>
-      <p class="feed-sub">Add a YouTube API key in Settings to load songs</p>
-      <div class="feed-card">Your music feed</div>
+      <p class="feed-sub" id="apiStatusText">Add a YouTube API key in Settings to load songs</p>
+      <div class="feed-card" id="musicFeedCard">Your music feed</div>
     </section>
   </div>
+
+  <!-- Settings Dialog for YouTube Data API Key -->
+  <dialog id="settingsDialog">
+    <div class="dialog-title">⚙ Settings — YouTube Data API Key</div>
+    <p class="dialog-help">
+      Enter your YouTube Data API v3 key to load songs and search tracks in ASME Music.
+    </p>
+    <input
+      type="password"
+      id="apiKeyInput"
+      class="api-input"
+      placeholder="Paste YouTube API key here..."
+      autocomplete="off"
+    />
+    <div class="dialog-actions">
+      <button type="button" class="close-api-btn" id="closeSettingsBtn">Cancel</button>
+      <button type="button" class="save-api-btn" id="saveApiKeyBtn">Save Key</button>
+    </div>
+  </dialog>
 
   <!-- Player -->
   <div class="player">
@@ -419,5 +561,63 @@
       </div>
     </div>
   </div>
+
+  <script>
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const menuDrawer = document.getElementById("menuDrawer");
+    const settingsDialog = document.getElementById("settingsDialog");
+    const openSettingsBtn = document.getElementById("openSettingsBtn");
+    const drawerSettingsBtn = document.getElementById("drawerSettingsBtn");
+    const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+    const saveApiKeyBtn = document.getElementById("saveApiKeyBtn");
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const apiStatusText = document.getElementById("apiStatusText");
+    const musicFeedCard = document.getElementById("musicFeedCard");
+
+    menuToggleBtn.addEventListener("click", () => {
+      menuDrawer.classList.toggle("open");
+    });
+
+    function openSettings() {
+      apiKeyInput.value = localStorage.getItem("asme_yt_api_key") || "";
+      if (typeof settingsDialog.showModal === "function") {
+        settingsDialog.showModal();
+      } else {
+        settingsDialog.setAttribute("open", "");
+      }
+    }
+
+    function closeSettings() {
+      if (typeof settingsDialog.close === "function") {
+        settingsDialog.close();
+      } else {
+        settingsDialog.removeAttribute("open");
+      }
+    }
+
+    openSettingsBtn.addEventListener("click", openSettings);
+    drawerSettingsBtn.addEventListener("click", openSettings);
+    closeSettingsBtn.addEventListener("click", closeSettings);
+
+    saveApiKeyBtn.addEventListener("click", () => {
+      const key = apiKeyInput.value.trim();
+      if (key) {
+        localStorage.setItem("asme_yt_api_key", key);
+        apiStatusText.textContent = "YouTube API key saved locally.";
+        musicFeedCard.textContent = "API key configured. Ready to load songs.";
+      } else {
+        localStorage.removeItem("asme_yt_api_key");
+        apiStatusText.textContent = "Add a YouTube API key in Settings to load songs";
+        musicFeedCard.textContent = "Your music feed";
+      }
+      closeSettings();
+    });
+
+    const savedKey = localStorage.getItem("asme_yt_api_key");
+    if (savedKey) {
+      apiStatusText.textContent = "YouTube API key saved locally.";
+      musicFeedCard.textContent = "API key configured. Ready to load songs.";
+    }
+  </script>
 </body>
 </html>
