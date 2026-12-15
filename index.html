@@ -58,8 +58,36 @@
     .search-box {
       display: flex;
       gap: 8px;
-      flex: 1 1 260px;
-      max-width: 460px;
+      flex: 1 1 280px;
+      max-width: 520px;
+      align-items: center;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input-wrap input {
+      width: 100%;
+      padding-right: 36px;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 4px 8px;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .clear-btn:hover {
+      color: var(--text);
     }
 
     input, select, textarea, button {
@@ -111,10 +139,18 @@
       padding: 16px;
     }
 
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .panel-title {
       font-size: 1.08rem;
       font-weight: 700;
-      margin-bottom: 12px;
     }
 
     .muted {
@@ -280,27 +316,35 @@
   <header>
     <div class="brand">ASME <span>MUSIC</span></div>
     <div class="search-box">
-      <input id="searchInput" type="text" placeholder="ਗਾਣਾ ਜਾਂ ਆਰਟਿਸਟ ਸਰਚ ਕਰੋ..." />
-      <button id="searchBtn" class="btn-primary">ਖੋਜੋ</button>
+      <div class="search-input-wrap">
+        <input id="searchInput" type="search" placeholder="ਕੋਈ ਵੀ ਗਾਣਾ ਜਾਂ ਆਰਟਿਸਟ ਲਿਖ ਕੇ ਸਰਚ ਕਰੋ..." aria-label="ਗਾਣਾ ਸਰਚ ਬਾਰ" />
+        <button id="clearSearchBtn" type="button" class="clear-btn" title="ਸਾਫ਼ ਕਰੋ" aria-label="ਸਰਚ ਸਾਫ਼ ਕਰੋ">✕</button>
+      </div>
+      <button id="searchBtn" type="button" class="btn-primary">ਸਰਚ</button>
     </div>
-    <button id="toggleSettingsBtn" class="btn-secondary">⚙ API Key</button>
+    <button id="toggleSettingsBtn" type="button" class="btn-secondary">⚙ API Key</button>
   </header>
 
   <div class="container">
     <!-- Optional YouTube API Key Settings -->
     <section id="settingsPanel" class="panel" style="display: none;">
-      <div class="panel-title">YouTube Data API v3 ਸੈਟਿੰਗਜ਼</div>
-      <p class="muted">ਜੇ ਤੁਸੀਂ live YouTube search ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ ਇੱਥੇ ਆਪਣੀ API Key ਸੇਵ ਕਰੋ। (ਨਮੂਨਾ ਗਾਣੇ ਬਿਨਾਂ API Key ਤੋਂ ਵੀ ਚੱਲਣਗੇ)</p>
+      <div class="panel-header">
+        <div class="panel-title">YouTube Data API v3 ਸੈਟਿੰਗਜ਼</div>
+      </div>
+      <p class="muted">ਜੇ ਤੁਸੀਂ ਪੂਰੇ YouTube ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਗਾਣਾ ਲਿਖ ਕੇ ਸਰਚ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਇੱਥੇ ਆਪਣੀ YouTube Data API v3 Key ਸੇਵ ਕਰੋ। ਬਿਨਾਂ API Key ਦੇ ਵੀ ਸੂਚੀ ਵਿੱਚੋਂ ਗਾਣੇ ਲੱਭੇ ਅਤੇ ਚਲਾਏ ਜਾ ਸਕਦੇ ਹਨ।</p>
       <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
         <input id="apiKeyInput" type="password" placeholder="YouTube API Key ਪਾਓ..." style="flex: 1; min-width: 220px;" />
-        <button id="saveApiKeyBtn" class="btn-primary">ਸੇਵ ਕਰੋ</button>
+        <button id="saveApiKeyBtn" type="button" class="btn-primary">ਸੇਵ ਕਰੋ</button>
       </div>
       <div id="apiStatus" class="status-msg"></div>
     </section>
 
     <!-- Tracks List -->
     <section class="panel">
-      <div class="panel-title">ਟ੍ਰੈਂਡਿੰਗ ਅਤੇ ਚੁਣੇ ਹੋਏ ਗਾਣੇ</div>
+      <div class="panel-header">
+        <div id="sectionHeading" class="panel-title">ਟ੍ਰੈਂਡਿੰਗ ਅਤੇ ਚੁਣੇ ਹੋਏ ਗਾਣੇ</div>
+        <div id="searchStatus" class="muted"></div>
+      </div>
       <div id="tracksGrid" class="tracks-grid"></div>
     </section>
 
@@ -308,7 +352,9 @@
     <section class="two-col">
       <!-- 1. New Release / Submit Song -->
       <div class="panel">
-        <div class="panel-title">ਨਵਾਂ ਗਾਣਾ ਰਿਲੀਜ਼ / ਐਡ ਕਰਵਾਓ (New Release)</div>
+        <div class="panel-header">
+          <div class="panel-title">ਨਵਾਂ ਗਾਣਾ ਰਿਲੀਜ਼ / ਐਡ ਕਰਵਾਓ (New Release)</div>
+        </div>
         <p class="muted" style="margin-bottom: 12px;">
           ਜੇ ਤੁਸੀਂ ਆਪਣਾ ਨਵਾਂ ਗਾਣਾ ASME Music 'ਤੇ ਲਗਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਹੇਠਾਂ ਵੇਰਵਾ ਭਰੋ। ਸੁਨੇਹਾ ਤਿਆਰ ਹੋ ਜਾਵੇਗਾ ਅਤੇ ਤੁਸੀਂ WhatsApp ਰਾਹੀਂ ਭੇਜ ਸਕੋਗੇ।
         </p>
@@ -331,7 +377,9 @@
 
       <!-- 2. WhatsApp QR Code Inquiry -->
       <div class="panel">
-        <div class="panel-title">WhatsApp ਰਾਹੀਂ ਸੰਪਰਕ ਅਤੇ ਕੁਐਰੀ</div>
+        <div class="panel-header">
+          <div class="panel-title">WhatsApp ਰਾਹੀਂ ਸੰਪਰਕ ਅਤੇ ਕੁਐਰੀ</div>
+        </div>
         <p class="muted" style="margin-bottom: 12px;">
           ਕੁਐਰੀ, ਸਪਾਂਸਰਸ਼ਿਪ, ਜਾਂ ਨਿਊ ਰਿਲੀਜ਼ ਲਈ ਹੇਠਾਂ ਦਿੱਤਾ QR ਕੋਡ ਸਕੈਨ ਕਰਕੇ ਸਿੱਧੀ ਗੱਲਬਾਤ ਕਰੋ।
         </p>
@@ -355,7 +403,7 @@
           <div id="nowArtist" class="muted">ਪਲੇ ਕਰਨ ਲਈ ਕਿਸੇ ਗਾਣੇ 'ਤੇ ਕਲਿੱਕ ਕਰੋ</div>
         </div>
         <div class="player-controls">
-          <button id="playPauseBtn" class="btn-primary">▶ Play</button>
+          <button id="playPauseBtn" type="button" class="btn-primary">▶ Play</button>
         </div>
       </div>
 
@@ -386,19 +434,31 @@
     ];
 
     let tracks = [...SAMPLE_TRACKS];
-    let currentIndex = -1;
     let ytPlayer = null;
     let ytReady = false;
     let isSeeking = false;
     let seekTimer = null;
+    let debounceTimer = null;
 
     const tracksGrid = document.getElementById("tracksGrid");
+    const sectionHeading = document.getElementById("sectionHeading");
+    const searchStatus = document.getElementById("searchStatus");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
     const nowTitle = document.getElementById("nowTitle");
     const nowArtist = document.getElementById("nowArtist");
     const playPauseBtn = document.getElementById("playPauseBtn");
     const seekBar = document.getElementById("seekBar");
     const currentTimeLabel = document.getElementById("currentTimeLabel");
     const durationLabel = document.getElementById("durationLabel");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function formatTime(sec) {
       if (!Number.isFinite(sec) || sec < 0) return "00:00";
@@ -408,17 +468,21 @@
       return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
-    function renderTracks(list) {
+    function renderTracks(list, queryText = "") {
       tracksGrid.innerHTML = "";
+      if (!list.length) {
+        tracksGrid.innerHTML = `<p class="muted">“${escapeHtml(queryText)}” ਲਈ ਕੋਈ ਗਾਣਾ ਨਹੀਂ ਮਿਲਿਆ। ਹੋਰ ਨਾਮ ਲਿਖ ਕੇ ਸਰਚ ਕਰੋ।</p>`;
+        return;
+      }
       list.forEach((item, idx) => {
         const card = document.createElement("div");
         card.className = "track-card";
         card.innerHTML = `
-          <img src="${item.thumbnail}" alt="${item.title}" loading="lazy" />
+          <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy" />
           <div class="track-info">
-            <div class="track-title">${item.title}</div>
-            <div class="muted">${item.artist} • ${item.category || "Music"}</div>
-            <button class="btn-primary" style="margin-top: 6px;" onclick="playTrackAt(${idx})">▶ ਚਲਾਓ</button>
+            <div class="track-title">${escapeHtml(item.title)}</div>
+            <div class="muted">${escapeHtml(item.artist)} • ${escapeHtml(item.category || "Music")}</div>
+            <button type="button" class="btn-primary" style="margin-top: 6px;" onclick="playTrackAt(${idx})">▶ ਚਲਾਓ</button>
           </div>
         `;
         tracksGrid.appendChild(card);
@@ -428,7 +492,6 @@
     function playTrackAt(idx) {
       const item = tracks[idx];
       if (!item) return;
-      currentIndex = idx;
       nowTitle.textContent = item.title;
       nowArtist.textContent = item.artist;
       seekBar.value = 0;
@@ -542,13 +605,13 @@
       isSeeking = false;
     });
 
-    // YouTube Search (optional when API key is saved)
+    // YouTube Search + Local Fallback
     const apiKeyInput = document.getElementById("apiKeyInput");
     const apiStatus = document.getElementById("apiStatus");
     const savedKey = localStorage.getItem("asme_yt_api_key") || "";
     if (savedKey) {
       apiKeyInput.value = savedKey;
-      apiStatus.textContent = "API Key ਸੇਵ ਕੀਤੀ ਹੋਈ ਹੈ।";
+      apiStatus.textContent = "API Key ਸੇਵ ਕੀਤੀ ਹੋਈ ਹੈ — ਹੁਣ ਤੁਸੀਂ ਕੋਈ ਵੀ ਗਾਣਾ ਸਰਚ ਕਰ ਸਕਦੇ ਹੋ।";
     }
 
     document.getElementById("toggleSettingsBtn").addEventListener("click", () => {
@@ -560,25 +623,60 @@
       const val = apiKeyInput.value.trim();
       localStorage.setItem("asme_yt_api_key", val);
       apiStatus.textContent = val ? "API Key ਸੇਵ ਹੋ ਗਈ ਹੈ।" : "API Key ਹਟਾ ਦਿੱਤੀ ਗਈ ਹੈ।";
+      if (searchInput.value.trim()) {
+        runSearch(searchInput.value.trim());
+      }
     });
 
-    async function searchYouTube(query) {
-      const key = localStorage.getItem("asme_yt_api_key") || "";
-      const q = (query || "Punjabi music").trim();
-      if (!key) {
-        const filtered = SAMPLE_TRACKS.filter(
-          (t) => t.title.toLowerCase().includes(q.toLowerCase()) || t.artist.toLowerCase().includes(q.toLowerCase())
-        );
-        tracks = filtered.length ? filtered : [...SAMPLE_TRACKS];
+    function filterLocalTracks(q) {
+      const lower = q.toLowerCase();
+      return SAMPLE_TRACKS.filter(
+        (t) =>
+          t.title.toLowerCase().includes(lower) ||
+          t.artist.toLowerCase().includes(lower) ||
+          (t.category && t.category.toLowerCase().includes(lower))
+      );
+    }
+
+    async function runSearch(rawQuery) {
+      const q = (rawQuery || "").trim();
+      const key = (localStorage.getItem("asme_yt_api_key") || "").trim();
+
+      if (!q) {
+        sectionHeading.textContent = "ਟ੍ਰੈਂਡਿੰਗ ਅਤੇ ਚੁਣੇ ਹੋਏ ਗਾਣੇ";
+        searchStatus.textContent = "";
+        tracks = [...SAMPLE_TRACKS];
         renderTracks(tracks);
         return;
       }
+
+      sectionHeading.textContent = `ਸਰਚ ਨਤੀਜੇ: "${q}"`;
+
+      if (!key) {
+        const localMatches = filterLocalTracks(q);
+        tracks = localMatches;
+        searchStatus.textContent = "ਲੋਕਲ ਸੂਚੀ ਵਿੱਚੋਂ (ਪੂਰੇ YouTube ਸਰਚ ਲਈ ⚙ API Key ਵਿੱਚ Key ਪਾਓ)";
+        renderTracks(tracks, q);
+        return;
+      }
+
+      searchStatus.textContent = "YouTube 'ਤੇ ਖੋਜਿਆ ਜਾ ਰਿਹਾ ਹੈ...";
       try {
-        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`;
+        const searchQuery = q.toLowerCase().includes("song") || q.toLowerCase().includes("music") ? q : `${q} song`;
+        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&q=${encodeURIComponent(searchQuery)}&key=${encodeURIComponent(key)}`;
         const res = await fetch(url);
         const data = await res.json();
-        if (!data.items || !data.items.length) return;
-        tracks = data.items.map((item) => ({
+
+        if (!res.ok || data.error) {
+          const localMatches = filterLocalTracks(q);
+          tracks = localMatches;
+          searchStatus.textContent = "API Key ਜਾਂ quota ਵਿੱਚ ਸਮੱਸਿਆ ਹੈ — ਲੋਕਲ ਸੂਚੀ ਦਿਖਾਈ ਜਾ ਰਹੀ ਹੈ।";
+          renderTracks(tracks, q);
+          return;
+        }
+
+        const items = (data.items || []).filter((item) => item.id && item.id.videoId);
+        tracks = items.map((item) => ({
           id: item.id.videoId,
           title: item.snippet.title,
           artist: item.snippet.channelTitle,
@@ -586,18 +684,48 @@
           videoId: item.id.videoId,
           thumbnail: item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.default?.url || ""
         }));
-        renderTracks(tracks);
+        searchStatus.textContent = `${tracks.length} ਗਾਣੇ ਮਿਲੇ`;
+        renderTracks(tracks, q);
       } catch (err) {
         console.error(err);
+        tracks = filterLocalTracks(q);
+        searchStatus.textContent = "ਨੈੱਟਵਰਕ ਜਾਂ API ਸਮੱਸਿਆ — ਲੋਕਲ ਸੂਚੀ ਦਿਖਾਈ ਜਾ ਰਹੀ ਹੈ।";
+        renderTracks(tracks, q);
       }
     }
 
     document.getElementById("searchBtn").addEventListener("click", () => {
-      searchYouTube(document.getElementById("searchInput").value);
+      clearTimeout(debounceTimer);
+      runSearch(searchInput.value);
     });
 
-    document.getElementById("searchInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") searchYouTube(e.target.value);
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        clearTimeout(debounceTimer);
+        runSearch(searchInput.value);
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      const val = searchInput.value;
+      clearTimeout(debounceTimer);
+      if (!val.trim()) {
+        runSearch("");
+        return;
+      }
+      // ਜਦੋਂ API Key ਨਾ ਹੋਵੇ ਤਾਂ ਟਾਈਪ ਕਰਦੇ ਹੀ ਲੋਕਲ ਸੂਚੀ ਫ਼ਿਲਟਰ ਹੋਵੇ; API Key ਹੋਣ 'ਤੇ ਰੁਕ ਕੇ ਸਰਚ ਹੋਵੇ
+      const hasKey = Boolean((localStorage.getItem("asme_yt_api_key") || "").trim());
+      debounceTimer = setTimeout(() => {
+        runSearch(val);
+      }, hasKey ? 550 : 150);
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearTimeout(debounceTimer);
+      runSearch("");
+      searchInput.focus();
     });
 
     // New Release Request Form
@@ -642,9 +770,6 @@
     });
 
     renderTracks(tracks);
-    if (localStorage.getItem("asme_yt_api_key")) {
-      searchYouTube("Punjabi music");
-    }
   </script>
 </body>
 </html>
