@@ -1,623 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASME Music</title>
-  <style>
-    :root {
-      --bg-top: #1b0c2e;
-      --bg-bottom: #0c0516;
-      --card-bg: rgba(34, 17, 56, 0.88);
-      --card-border: rgba(168, 85, 247, 0.24);
-      --pill-bg: rgba(43, 22, 70, 0.92);
-      --pill-border: rgba(255, 255, 255, 0.14);
-      --accent-purple: #8b5cf6;
-      --accent-pink: #ec4899;
-      --text-primary: #ffffff;
-      --text-secondary: #cbbadf;
-      --text-muted: #9e8cb8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      color: var(--text-primary);
-      min-height: 100vh;
-      padding: 12px 14px 135px;
-    }
-
-    .app-wrap {
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    /* Top header: Release, Earn with us, Login / Sign Up, Menu, Language, Settings */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 5px;
-      padding: 4px 0 12px;
-      flex-wrap: wrap;
-    }
-
-    .top-pill {
-      background: var(--pill-bg);
-      color: var(--text-primary);
-      border: 1px solid var(--pill-border);
-      border-radius: 999px;
-      padding: 5px 9px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      line-height: 1.2;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .top-select {
-      background: var(--pill-bg);
-      color: var(--text-primary);
-      border: 1px solid var(--pill-border);
-      border-radius: 999px;
-      padding: 5px 8px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      line-height: 1.2;
-      cursor: pointer;
-    }
-
-    /* Menu dropdown panel */
-    .menu-drawer {
-      display: none;
-      background: #23113b;
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-
-    .menu-drawer.open {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .menu-item {
-      background: var(--pill-bg);
-      color: var(--text-primary);
-      border: 1px solid var(--pill-border);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Hero card: exact lines & order, with large ASME Music 🎵 below Play your mood. */
-    .hero-card {
-      background: linear-gradient(155deg, rgba(56, 25, 92, 0.92) 0%, rgba(26, 12, 44, 0.96) 100%);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 16px 16px 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .eyebrow {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: #e9d5ff;
-      margin-bottom: 5px;
-    }
-
-    .hero-beat {
-      font-size: 1.55rem;
-      font-weight: 800;
-      line-height: 1.12;
-      color: #ffffff;
-    }
-
-    .hero-mood {
-      font-size: 1.55rem;
-      font-weight: 800;
-      line-height: 1.15;
-      color: #f472b6;
-      margin-bottom: 10px;
-    }
-
-    .hero-brand-big {
-      font-size: 2.05rem;
-      font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      color: #ffffff;
-      margin: 2px 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hero-brand-big .brand-text {
-      background: linear-gradient(90deg, #ff9a5a 0%, #f59e0b 55%, #fbbf24 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-brand-big .music-icon {
-      -webkit-text-fill-color: initial;
-      color: #f59e0b;
-      font-size: 1.9rem;
-    }
-
-    .hero-desc {
-      font-size: 0.84rem;
-      line-height: 1.42;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-
-    .start-btn {
-      background: linear-gradient(90deg, #8b5cf6 0%, #a855f7 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 11px;
-      padding: 10px 18px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Search row */
-    .search-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .search-input-box {
-      flex: 1.35;
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      border-radius: 11px;
-      padding: 9px 11px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .lang-box {
-      flex: 0.85;
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      border-radius: 11px;
-      padding: 9px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Action buttons */
-    .action-btns {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .btn-search {
-      background: linear-gradient(90deg, #8b5cf6 0%, #a855f7 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-refresh {
-      background: var(--pill-bg);
-      color: #ffffff;
-      border: 1px solid var(--pill-border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      overflow-x: auto;
-    }
-
-    .tab {
-      background: var(--pill-bg);
-      color: var(--text-secondary);
-      border: 1px solid var(--pill-border);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .tab.active {
-      background: rgba(139, 92, 246, 0.28);
-      border-color: #a855f7;
-      color: #ffffff;
-    }
-
-    /* Latest Indian music section */
-    .feed-section {
-      margin-top: 16px;
-    }
-
-    .feed-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .feed-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .feed-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    /* Settings modal / dialog */
-    dialog#settingsDialog {
-      margin: auto;
-      background: #1f0e36;
-      color: #ffffff;
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      border-radius: 16px;
-      padding: 18px;
-      max-width: 390px;
-      width: calc(100% - 28px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
-    }
-
-    dialog#settingsDialog::backdrop {
-      background: rgba(0, 0, 0, 0.65);
-    }
-
-    .dialog-title {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .dialog-help {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-
-    .api-input {
-      width: 100%;
-      background: #130824;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.82rem;
-      margin-bottom: 12px;
-    }
-
-    .dialog-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .save-api-btn {
-      background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .close-api-btn {
-      background: var(--pill-bg);
-      color: #ffffff;
-      border: 1px solid var(--pill-border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    /* Bottom player */
-    .player {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: #140824;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 10px 14px 12px;
-    }
-
-    .player-inner {
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    .player-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .thumb-box {
-      width: 42px;
-      height: 34px;
-      border-radius: 6px;
-      background: #2b1646;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .track-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-
-    .track-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .c-btn {
-      background: #24123b;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .c-play {
-      width: 42px;
-      height: 42px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, #8b5cf6, #ec4899);
-      color: #ffffff;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-
-    .timeline {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    .bar {
-      flex: 1;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      width: 18%;
-      height: 100%;
-      background: #ec4899;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10091d">
+<title>ASME Music 🎵</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0712;--panel:#171022;--panel2:#211431;--line:rgba(255,255,255,.09);
+  --text:#fff;--muted:#aa9bbd;--purple:#9b5cff;--pink:#f05bb8;--gold:#ffbd69;
+  --radius:22px;--shadow:0 18px 50px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:
+ radial-gradient(ellipse at 12% -8%,rgba(137,72,220,.25),transparent 36%),
+ radial-gradient(ellipse at 100% 24%,rgba(227,67,159,.10),transparent 30%),var(--bg);
+ color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ padding:0 0 calc(118px + env(safe-area-inset-bottom));}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{width:min(100%,720px);margin:auto;padding:14px 16px 26px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 18px}
+.brand-mini{display:flex;align-items:center;gap:9px;font-weight:850;letter-spacing:-.4px}
+.brand-mark{width:37px;height:37px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#a66aff,#ed58b2);box-shadow:0 7px 24px #a34df044;font-size:19px}
+.brand-mini span:last-child{font-size:17px}
+.top-actions{display:flex;gap:7px;align-items:center}
+.icon-btn,.top-btn{height:38px;border:1px solid var(--line);background:rgba(255,255,255,.055);color:#fff;border-radius:13px;padding:0 11px;font-size:12px;font-weight:700}
+.icon-btn{width:40px;padding:0;font-size:17px}
+.top-btn:hover,.icon-btn:hover{background:#342149}
+.menu{display:none;flex-wrap:wrap;gap:8px;padding:12px;margin:-6px 0 14px;border:1px solid var(--line);border-radius:17px;background:#171022}
+.menu.open{display:flex}
+.menu button{border:0;background:#2a1b3a;color:#eee;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(204,158,255,.19);border-radius:28px;padding:25px 22px 23px;background:
+ radial-gradient(circle at 88% 15%,rgba(235,94,186,.24),transparent 30%),
+ linear-gradient(135deg,#352052 0%,#211331 52%,#171020 100%);box-shadow:var(--shadow)}
+.hero:after{content:"♫";position:absolute;right:16px;top:4px;font-size:135px;line-height:1;color:rgba(255,255,255,.055);font-weight:900;transform:rotate(10deg);pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:850;color:#e3c9ff;text-transform:uppercase;margin-bottom:11px}
+.hero h1{font-size:clamp(29px,7vw,43px);line-height:1.04;letter-spacing:-1.5px;margin:0;max-width:390px;font-weight:900}
+.hero h1 span{display:block;background:linear-gradient(90deg,#ffbd75,#ff75c4 75%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:5px}
+.hero-brand{font-size:clamp(24px,6vw,32px);font-weight:950;letter-spacing:-1px;margin:15px 0 8px}
+.hero p{font-size:13px;line-height:1.55;color:#d1c2df;max-width:440px;margin:0 0 17px}
+.primary{border:0;border-radius:14px;padding:12px 17px;background:linear-gradient(100deg,#995cff,#e34fae);color:#fff;font-weight:850;font-size:13px;box-shadow:0 8px 24px #a44ee044}
+.primary:active{transform:scale(.98)}
+.search-panel{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:20px;background:rgba(25,16,37,.88);box-shadow:0 10px 30px #0002}
+.search-line{display:flex;gap:8px}
+.search-wrap{flex:1;min-width:0;position:relative}
+.search-wrap input{width:100%;height:46px;border:1px solid var(--line);border-radius:13px;background:#100b19;color:#fff;padding:0 13px 0 39px;outline:none;font-size:13px}
+.search-wrap input:focus{border-color:#a76bff;box-shadow:0 0 0 3px #a76bff22}
+.search-icon{position:absolute;left:13px;top:13px;color:#a995bd}
+.search-line select{width:118px;max-width:36%;height:46px;border:1px solid var(--line);border-radius:13px;background:#100b19;color:#eee;padding:0 8px;font-size:12px}
+.search-actions{display:flex;gap:8px;margin-top:9px}
+.search-actions button{height:39px;border-radius:12px;padding:0 15px;font-size:12px;font-weight:800}
+.search-btn{border:0;background:linear-gradient(100deg,#9558f5,#cf54c8);color:white}
+.refresh-btn{border:1px solid var(--line);background:#241832;color:#eee}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 1px 3px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#1b1228;color:#c5b6d4;font-size:12px;font-weight:800}
+.tab.active{background:linear-gradient(100deg,#7641c7,#a83f91);border-color:transparent;color:#fff;box-shadow:0 5px 18px #974be833}
+.section{margin-top:23px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.section h2{font-size:19px;letter-spacing:-.4px;margin:0;font-weight:900}
+.section-sub{font-size:11px;color:var(--muted);margin-top:5px}
+.text-link{border:0;background:none;color:#d4a7ff;font-size:12px;font-weight:800;padding:5px}
+.feature-card{border:1px solid var(--line);border-radius:20px;padding:17px;background:linear-gradient(130deg,#211532,#171020);display:flex;gap:13px;align-items:center}
+.feature-art{width:62px;height:62px;flex:0 0 62px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#7947bb,#d64d9c);font-size:26px;box-shadow:0 8px 24px #a44ee033}
+.feature-copy{min-width:0}
+.feature-copy strong{display:block;font-size:14px;margin-bottom:5px}
+.feature-copy p{margin:0;color:var(--muted);font-size:11px;line-height:1.45}
+.status{display:inline-flex;align-items:center;gap:6px;margin-top:9px;color:#cdb8e5;font-size:10px}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#f1b65f}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.quick-card{min-height:105px;border:1px solid var(--line);border-radius:19px;padding:15px;background:linear-gradient(145deg,#21152f,#171020);display:flex;flex-direction:column;justify-content:space-between}
+.quick-card .emoji{font-size:22px}
+.quick-card strong{font-size:13px}
+.quick-card small{font-size:10px;color:var(--muted);margin-top:4px}
+.note{margin-top:17px;padding:13px 14px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:11px;line-height:1.5;color:#bbaecc}
+.player{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(15,9,24,.94);backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.11)}
+.player-inner{width:min(100%,720px);margin:auto}
+.player-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.cover{width:43px;height:43px;border-radius:12px;flex:0 0 43px;display:grid;place-items:center;background:linear-gradient(145deg,#7545b9,#d74d9c);font-size:18px}
+.track{min-width:0;flex:1}
+.track strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.player-actions{display:flex;align-items:center;gap:7px}
+.player-actions button{border:0;background:none;color:#e9e0f2;font-size:16px;padding:6px}
+.player-actions .play{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#9c5cff,#e34fae);color:#fff;font-size:15px;box-shadow:0 5px 18px #a44ee044}
+.progress{height:3px;background:#392b48;border-radius:9px;overflow:hidden}
+.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#9b5cff,#f05bb8)}
+dialog{width:min(420px,calc(100% - 28px));border:1px solid #754ba0;border-radius:21px;padding:20px;background:#1a1027;color:#fff;box-shadow:0 25px 80px #000a}
+dialog::backdrop{background:#05020bcc;backdrop-filter:blur(4px)}
+.dialog-title{font-weight:900;font-size:17px;margin-bottom:7px}
+.dialog-help{font-size:12px;line-height:1.5;color:#c3b3d1;margin:0 0 15px}
+.api-input{width:100%;height:45px;border-radius:12px;border:1px solid var(--line);background:#0e0916;color:white;padding:0 12px;outline:none}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+.dialog-actions button{border-radius:11px;padding:10px 14px;font-size:12px;font-weight:800}
+.cancel{background:#2a1b3a;color:white;border:1px solid var(--line)}
+.save{background:linear-gradient(100deg,#995cff,#e34fae);border:0;color:white}
+@media(min-width:600px){
+ .app{padding:22px 22px 30px}.hero{padding:34px 32px}.hero p{font-size:14px}
+ .search-panel{padding:15px}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .player{padding-left:22px;padding-right:22px}
+}
+@media(max-width:360px){
+ .app{padding-left:12px;padding-right:12px}.top-btn{padding:0 8px;font-size:11px}
+ .search-line select{width:103px}.hero{padding:21px 17px}
+ .player-actions{gap:2px}.player-actions button{padding:5px}
+}
+</style>
 </head>
 <body>
-  <div class="app-wrap">
-    <!-- Top bar: Release, Earn with us, Login / Sign Up, Menu, Language, Settings -->
-    <header class="top-bar">
-      <button class="top-pill" type="button">Release</button>
-      <button class="top-pill" type="button">Earn with us</button>
-      <button class="top-pill" type="button">Login / Sign Up</button>
-      <button class="top-pill" id="menuToggleBtn" type="button">☰ Menu</button>
-      <select class="top-select" id="topLangSelect" aria-label="Language">
-        <option value="en">EN</option>
-        <option value="pa">PA</option>
-        <option value="hi">HI</option>
+<main class="app">
+  <header class="topbar">
+    <div class="brand-mini"><div class="brand-mark">♫</div><span>ASME Music</span></div>
+    <div class="top-actions">
+      <button class="top-btn" type="button" id="releaseBtn">Releases</button>
+      <button class="icon-btn" type="button" id="menuBtn" aria-label="Open menu">☰</button>
+      <button class="icon-btn" type="button" id="settingsBtn" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu">
+    <button type="button" data-target="home">Home</button>
+    <button type="button" data-target="latest">Latest releases</button>
+    <button type="button" data-target="charts">Top charts</button>
+    <button type="button" id="menuSettings">API Settings</button>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="eyebrow">ONE PLACE. EVERY INDIAN VIBE.</div>
+    <h1>Feel the beat.<span>Play your mood.</span></h1>
+    <div class="hero-brand">ASME Music 🎵</div>
+    <p>Discover fresh releases and popular music videos from across India — Punjabi, Hindi, Tamil, Telugu and more.</p>
+    <button class="primary" id="startBtn" type="button">▶ &nbsp; Start listening</button>
+  </section>
+
+  <section class="search-panel" aria-label="Music search">
+    <div class="search-line">
+      <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search songs, artists or albums..." autocomplete="off"></div>
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="all">All languages</option><option>Punjabi</option><option>Hindi</option><option>Tamil</option><option>Telugu</option><option>English</option>
       </select>
-      <button class="top-pill" id="openSettingsBtn" type="button">⚙ Settings</button>
-    </header>
-
-    <!-- Collapsible Menu drawer -->
-    <nav class="menu-drawer" id="menuDrawer" aria-label="Main Menu">
-      <button class="menu-item" type="button">Home</button>
-      <button class="menu-item" type="button">Latest releases</button>
-      <button class="menu-item" type="button">Top 10</button>
-      <button class="menu-item" type="button">Top 50</button>
-      <button class="menu-item" id="drawerSettingsBtn" type="button">⚙ API Settings</button>
-    </nav>
-
-    <!-- Main hero box: same lines & order, ASME Music 🎵 moved below Play your mood. -->
-    <section class="hero-card">
-      <div class="eyebrow">ONE PLACE. EVERY INDIAN VIBE.</div>
-      <div class="hero-beat">Feel the beat.</div>
-      <div class="hero-mood">Play your mood.</div>
-      <div class="hero-brand-big">
-        <span class="brand-text">ASME Music</span>
-        <span class="music-icon">🎵</span>
-      </div>
-      <p class="hero-desc">
-        Discover fresh releases and popular music videos from across India — Punjabi, Hindi, Tamil, Telugu, and more.
-      </p>
-      <button class="start-btn" type="button">▶ Start listening</button>
-    </section>
-
-    <!-- Search inputs -->
-    <div class="search-row">
-      <div class="search-input-box">Search any song name, wor...</div>
-      <div class="lang-box">All Indian lang...</div>
     </div>
-
-    <!-- Search & Refresh -->
-    <div class="action-btns">
-      <button class="btn-search" type="button">Search</button>
-      <button class="btn-refresh" type="button">↻ Refresh</button>
+    <div class="search-actions">
+      <button class="search-btn" id="searchBtn" type="button">Search songs</button>
+      <button class="refresh-btn" id="refreshBtn" type="button">↻ Refresh</button>
     </div>
+  </section>
 
-    <!-- Tabs -->
-    <div class="tabs">
-      <button class="tab active" type="button">✨ Latest releases</button>
-      <button class="tab" type="button">🔥 Top 10</button>
-      <button class="tab" type="button">🏆 Top 50</button>
-    </div>
-
-    <!-- Latest Indian music -->
-    <section class="feed-section">
-      <h2 class="feed-title">Latest Indian music</h2>
-      <p class="feed-sub" id="apiStatusText">Add a YouTube API key in Settings to load songs</p>
-      <div class="feed-card" id="musicFeedCard">Your music feed</div>
-    </section>
+  <div class="tabs" role="tablist" aria-label="Music categories">
+    <button class="tab active" data-tab="latest" type="button">✨ Latest releases</button>
+    <button class="tab" data-tab="top10" type="button">🔥 Top 10</button>
+    <button class="tab" data-tab="top50" type="button">🏆 Top 50</button>
   </div>
 
-  <!-- Settings Dialog for YouTube Data API Key -->
-  <dialog id="settingsDialog">
-    <div class="dialog-title">⚙ Settings — YouTube Data API Key</div>
-    <p class="dialog-help">
-      Enter your YouTube Data API v3 key to load songs and search tracks in ASME Music.
-    </p>
-    <input
-      type="password"
-      id="apiKeyInput"
-      class="api-input"
-      placeholder="Paste YouTube API key here..."
-      autocomplete="off"
-    />
-    <div class="dialog-actions">
-      <button type="button" class="close-api-btn" id="closeSettingsBtn">Cancel</button>
-      <button type="button" class="save-api-btn" id="saveApiKeyBtn">Save Key</button>
+  <section class="section" id="latest">
+    <div class="section-head"><div><h2 id="feedTitle">Latest Indian music</h2><div class="section-sub" id="feedSubtitle">New sounds. Fresh energy.</div></div><button class="text-link" id="seeAllBtn" type="button">Explore</button></div>
+    <div class="feature-card">
+      <div class="feature-art">♫</div>
+      <div class="feature-copy">
+        <strong id="feedMessage">Your music discovery starts here</strong>
+        <p id="feedDescription">Connect your YouTube Data API key in Settings to load music videos and search results.</p>
+        <div class="status" id="apiStatus">API key not added</div>
+      </div>
     </div>
-  </dialog>
+  </section>
 
-  <!-- Player -->
-  <div class="player">
-    <div class="player-inner">
-      <div class="player-top">
-        <div class="thumb-box"></div>
-        <div>
-          <div class="track-title">Nothing playing</div>
-          <div class="track-sub">Choose a song to begin</div>
-        </div>
-      </div>
-      <div class="controls">
-        <button class="c-btn" type="button">⏮</button>
-        <button class="c-btn" type="button">-10s</button>
-        <button class="c-play" type="button">▶</button>
-        <button class="c-btn" type="button">+10s</button>
-        <button class="c-btn" type="button">⏭</button>
-      </div>
-      <div class="timeline">
-        <span>00:00</span>
-        <div class="bar"><div class="bar-fill"></div></div>
-        <span>00:00</span>
+  <section class="section" id="charts">
+    <div class="section-head"><div><h2>Explore your vibe</h2><div class="section-sub">Find music by mood and language</div></div></div>
+    <div class="quick-grid">
+      <div class="quick-card"><span class="emoji">🎧</span><div><strong>Punjabi Hits</strong><small>Latest Punjabi music</small></div></div>
+      <div class="quick-card"><span class="emoji">🇮🇳</span><div><strong>Hindi Hits</strong><small>Popular Bollywood tracks</small></div></div>
+      <div class="quick-card"><span class="emoji">🔥</span><div><strong>Trending Now</strong><small>What's popular today</small></div></div>
+      <div class="quick-card"><span class="emoji">💜</span><div><strong>Chill & Relax</strong><small>Easy listening vibes</small></div></div>
+    </div>
+  </section>
+
+  <div class="note">ASME Music is your music discovery space. Song playback and live charts will appear when a supported music data source is connected.</div>
+</main>
+
+<div class="player" aria-label="Music player">
+  <div class="player-inner">
+    <div class="player-top">
+      <div class="cover">♫</div>
+      <div class="track"><strong id="trackTitle">Nothing playing</strong><span id="trackArtist">Choose a song to begin</span></div>
+      <div class="player-actions">
+        <button type="button" aria-label="Previous">⏮</button>
+        <button class="play" id="playBtn" type="button" aria-label="Play">▶</button>
+        <button type="button" aria-label="Next">⏭</button>
       </div>
     </div>
+    <div class="progress"><span></span></div>
   </div>
+</div>
 
-  <script>
-    const menuToggleBtn = document.getElementById("menuToggleBtn");
-    const menuDrawer = document.getElementById("menuDrawer");
-    const settingsDialog = document.getElementById("settingsDialog");
-    const openSettingsBtn = document.getElementById("openSettingsBtn");
-    const drawerSettingsBtn = document.getElementById("drawerSettingsBtn");
-    const closeSettingsBtn = document.getElementById("closeSettingsBtn");
-    const saveApiKeyBtn = document.getElementById("saveApiKeyBtn");
-    const apiKeyInput = document.getElementById("apiKeyInput");
-    const apiStatusText = document.getElementById("apiStatusText");
-    const musicFeedCard = document.getElementById("musicFeedCard");
+<dialog id="settingsDialog">
+  <div class="dialog-title">⚙ Music settings</div>
+  <p class="dialog-help">Add your YouTube Data API v3 key to enable supported search and music discovery features. The key is stored only in this browser on this device.</p>
+  <input class="api-input" id="apiKeyInput" type="password" placeholder="Paste YouTube API key..." autocomplete="off">
+  <div class="dialog-actions">
+    <button class="cancel" id="cancelSettings" type="button">Cancel</button>
+    <button class="save" id="saveSettings" type="button">Save key</button>
+  </div>
+</dialog>
 
-    menuToggleBtn.addEventListener("click", () => {
-      menuDrawer.classList.toggle("open");
-    });
-
-    function openSettings() {
-      apiKeyInput.value = localStorage.getItem("asme_yt_api_key") || "";
-      if (typeof settingsDialog.showModal === "function") {
-        settingsDialog.showModal();
-      } else {
-        settingsDialog.setAttribute("open", "");
-      }
-    }
-
-    function closeSettings() {
-      if (typeof settingsDialog.close === "function") {
-        settingsDialog.close();
-      } else {
-        settingsDialog.removeAttribute("open");
-      }
-    }
-
-    openSettingsBtn.addEventListener("click", openSettings);
-    drawerSettingsBtn.addEventListener("click", openSettings);
-    closeSettingsBtn.addEventListener("click", closeSettings);
-
-    saveApiKeyBtn.addEventListener("click", () => {
-      const key = apiKeyInput.value.trim();
-      if (key) {
-        localStorage.setItem("asme_yt_api_key", key);
-        apiStatusText.textContent = "YouTube API key saved locally.";
-        musicFeedCard.textContent = "API key configured. Ready to load songs.";
-      } else {
-        localStorage.removeItem("asme_yt_api_key");
-        apiStatusText.textContent = "Add a YouTube API key in Settings to load songs";
-        musicFeedCard.textContent = "Your music feed";
-      }
-      closeSettings();
-    });
-
-    const savedKey = localStorage.getItem("asme_yt_api_key");
-    if (savedKey) {
-      apiStatusText.textContent = "YouTube API key saved locally.";
-      musicFeedCard.textContent = "API key configured. Ready to load songs.";
-    }
-  </script>
+<script>
+const $ = id => document.getElementById(id);
+const dialog = $('settingsDialog');
+const storageKey = 'asme_yt_api_key';
+function openSettings(){
+  $('apiKeyInput').value = localStorage.getItem(storageKey) || '';
+  if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open','');
+}
+function closeSettings(){
+  if (dialog.close) dialog.close(); else dialog.removeAttribute('open');
+}
+function updateApiStatus(){
+  const hasKey = Boolean(localStorage.getItem(storageKey));
+  $('apiStatus').textContent = hasKey ? 'API key saved on this device' : 'API key not added';
+  $('feedMessage').textContent = hasKey ? 'API key is ready' : 'Your music discovery starts here';
+  $('feedDescription').textContent = hasKey
+    ? 'Your key is saved. A search/feed integration still needs to be connected to load actual songs.'
+    : 'Connect your YouTube Data API key in Settings to prepare music discovery.';
+}
+$('menuBtn').addEventListener('click', () => $('menu').classList.toggle('open'));
+$('settingsBtn').addEventListener('click', openSettings);
+$('menuSettings').addEventListener('click', openSettings);
+$('cancelSettings').addEventListener('click', closeSettings);
+$('saveSettings').addEventListener('click', () => {
+  const key = $('apiKeyInput').value.trim();
+  if (key) localStorage.setItem(storageKey,key); else localStorage.removeItem(storageKey);
+  updateApiStatus(); closeSettings();
+});
+$('startBtn').addEventListener('click', () => $('searchInput').focus());
+$('releaseBtn').addEventListener('click', () => $('latest').scrollIntoView({behavior:'smooth'}));
+$('seeAllBtn').addEventListener('click', () => $('charts').scrollIntoView({behavior:'smooth'}));
+$('refreshBtn').addEventListener('click', () => {
+  $('feedSubtitle').textContent = 'Feed status refreshed';
+  updateApiStatus();
+});
+$('searchBtn').addEventListener('click', () => {
+  const query = $('searchInput').value.trim();
+  if (!query) { $('searchInput').focus(); return; }
+  $('feedTitle').textContent = 'Search: ' + query;
+  $('feedSubtitle').textContent = 'Search integration is not connected yet';
+  $('feedMessage').textContent = 'Ready to search for ' + query;
+  $('feedDescription').textContent = 'Connect a music search/feed service to show matching songs here.';
+  $('latest').scrollIntoView({behavior:'smooth'});
+});
+$('searchInput').addEventListener('keydown', e => { if(e.key === 'Enter') $('searchBtn').click(); });
+document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  const labels = {latest:['Latest Indian music','New sounds. Fresh energy.'],top10:['Top 10 Indian songs','The most-played tracks'],top50:['Top 50 Indian songs','Popular music across India']};
+  const selected = labels[tab.dataset.tab];
+  $('feedTitle').textContent = selected[0]; $('feedSubtitle').textContent = selected[1];
+}));
+document.querySelectorAll('.menu button[data-target]').forEach(btn => btn.addEventListener('click', () => {
+  $(btn.dataset.target).scrollIntoView({behavior:'smooth'}); $('menu').classList.remove('open');
+}));
+$('playBtn').addEventListener('click', () => {
+  $('trackTitle').textContent = 'No song selected';
+  $('trackArtist').textContent = 'Choose a track after music is connected';
+});
+updateApiStatus();
+</script>
 </body>
 </html>
