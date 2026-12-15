@@ -245,7 +245,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">ASME <span>Music 🎵</span></div><div class="top-strip"><div class="lang-picker-wrap" title="Change Language / ਭਾਸ਼ਾ ਬਦਲੋ"><span class="lang-picker-icon" aria-hidden="true">🌐</span><select id="uiLangSelect" class="field" aria-label="Change Language — ਪੰਜਾਬੀ / हिन्दी / English"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">हिन्दी</option><option value="en">English</option></select></div><button class="secondary" id="hdrNonstopBtn" onclick="openNonstopModal()">ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)</button><button class="secondary" id="hdrNewRelBtn" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button><button class="secondary" id="hdrEarnBtn" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button><button class="secondary" id="authBtn" onclick="openAuthModal()">🔐 Login / Sign Up</button><button class="secondary" id="settingsBtn" style="display:none">⚙ Settings</button></div></div></header>
+<header><div class="nav"><div class="logo">ASME <span>Music 🎵</span></div><div class="top-strip"><div class="lang-picker-wrap" title="Change Language / ਭਾਸ਼ਾ ਬਦਲੋ"><span class="lang-picker-icon" aria-hidden="true">🌐</span><select id="uiLangSelect" class="field" aria-label="Change Language — ਪੰਜਾਬੀ / हिन्दी / English"><option value="pa">ਪੰਜਾਬੀ</option><option value="hi">हिन्दी</option><option value="en">English</option></select></div><button class="secondary" id="hdrNonstopBtn" onclick="openNonstopModal()">ਨੌਨ ਸਟਾਪ ਸੌਂਗ (₹10)</button><button class="secondary" id="hdrNewRelBtn" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button><button class="secondary" id="hdrEarnBtn" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button><button class="secondary" id="authBtn" onclick="openAuthModal()">🔐 Login / Sign Up</button><button class="secondary" id="settingsBtn">⚙ Settings</button></div></div></header>
 
 <div id="authModal" class="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
  <div class="auth-card">
@@ -572,7 +572,7 @@ function applyUiLanguage(lang){
  $('hdrNonstopBtn').textContent=t.hdrNonstop;
  $('hdrNewRelBtn').textContent=t.hdrNewRel;
  $('hdrEarnBtn').textContent=t.hdrEarn;
- $('settingsBtn').textContent=t.hdrSettings; syncAdminSettingsVisibility();
+ $('settingsBtn').textContent=t.hdrSettings; if($('settingsBtn'))$('settingsBtn').style.display='inline-block';
  $('startBtn').textContent=t.startBtn;
  $('searchBox').placeholder=t.searchPh;
  $('searchBtn').textContent=t.searchBtn;
@@ -1046,7 +1046,7 @@ function seekBy(sec){
 function next(){if(!queue.length)return;current=(current+1)%queue.length;loadCurrent(true);}
 function prev(){if(!queue.length)return;current=(current-1+queue.length)%queue.length;loadCurrent(true);}
 
-$('settingsBtn').onclick=()=>{if(!isAdminUser()){alert('ਸਿਰਫ਼ ਐਡਮਿਨ ਈਮੇਲ ('+ADMIN_EMAIL+') ਹੀ API Settings ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ।');return;}$('apiKey').value=apiKey;$('settings').showModal()};
+$('settingsBtn').onclick=()=>{$('apiKey').value=apiKey;$('settings').showModal()};
 $('closeSettings').onclick=()=>$('settings').close();
 $('saveSettings').onclick=()=>{apiKey=$('apiKey').value.trim();localStorage.setItem('asmeMusicApiKey',apiKey);$('settings').close();fetchFeed(true)};
 $('refreshBtn').onclick=()=>fetchFeed(true);
@@ -1183,7 +1183,7 @@ function isAdminUser(){
 
 function syncAdminSettingsVisibility(){
  if(!$('settingsBtn'))return;
- $('settingsBtn').style.display=isAdminUser()?'inline-block':'none';
+ $('settingsBtn').style.display='inline-block';
 }
 
 function getUserPayKey(){
