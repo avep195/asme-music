@@ -368,9 +368,9 @@ const I18N = {
   loginBtn: "✉ Email Login",
   logoutBtn: "Logout",
   settingsBtn: "⚙ API Settings",
-  heroEyebrow: "One place. Every Indian vibe.",
+  heroEyebrow: "One place. Every vibe.",
   heroTitle: 'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
-  heroDesc: "Discover fresh releases and popular music videos — Punjabi, Hindi, English, Tamil, Telugu, and more.",
+  heroDesc: "Discover fresh releases and popular music videos — English, Punjabi, Hindi, Tamil, Telugu, and more.",
   startBtn: "▶ Start listening",
   searchPlaceholder: "Search any song name, word or singer (e.g. Cheema / Sukoon)…",
   searchBtn: "Search",
@@ -651,7 +651,7 @@ const LANG_CONFIG={
  all:{q:'new song official music video -shorts -teaser -trailer -status -ringtone',audio:'en',must:[],block:[]},
  Punjabi:{q:'new Punjabi song official music video -shorts -teaser -trailer -status',audio:'pa',must:['punjabi','sidhu','karan aujla','diljit','ap dhillon','shubh','ammy virk','gippy','parmish','babbu maan','gurdas','nimrat','sunanda','jassie','harrdy','b praak','jaani','navaan','prem dhillon','arjan','jordan sandhu','kulwinder','mankirt','ranjit bawa','tarsem jassar','sartaj','ਸੌਂਗ','ਗੀਤ','ਪੰਜਾਬੀ'],block:['bhojpuri','tamil song','telugu song','malayalam song','kannada song','marathi song','haryanvi song']},
  Hindi:{q:'new Hindi song Bollywood official music video -shorts -teaser -trailer -status',audio:'hi',must:['hindi','bollywood','arijit','jubin','shreya','neha kakkar','atif','vishal','pritam','tanishk','badshah','yo yo','t-series','zee music','sony music india','tips official','saregama','गाना','गीत','हिंदी'],block:['punjabi song','bhojpuri','tamil song','telugu song','malayalam song','kannada song','haryanvi song']},
- English:{q:'new English song official music video -shorts -teaser -trailer -status',audio:'en',must:['english','official video','official audio','lyric video','music video','pop','hip hop','ed sheeran','taylor swift','the weeknd','billie eilish','bruno mars','dua lipa','justin bieber','ariana grande','eminem','drake','post malone'],block:['punjabi song','hindi song','bhojpuri','tamil song','telugu song','malayalam song','kannada song','marathi song','haryanvi song']},
+ English:{q:'top English songs official music video -shorts -status',audio:'en',must:[],block:['punjabi song','hindi song','bhojpuri','tamil song','telugu song','malayalam song','kannada song','marathi song','haryanvi song']},
  Tamil:{q:'new Tamil song official music video -shorts -teaser -trailer -status',audio:'ta',must:['tamil','anirudh','ar rahman','yuvan','gv prakash','sid sriram','vijay','dhanush','kollywood','பாடல்','தமிழ்'],block:['telugu song','malayalam song','kannada song','hindi song','punjabi song']},
  Telugu:{q:'new Telugu song official music video -shorts -teaser -trailer -status',audio:'te',must:['telugu','tollywood','thaman','devi sri prasad','dsp','sid sriram','mahesh babu','allu arjun','prabhas','పాట','తెలుగు'],block:['tamil song','malayalam song','kannada song','hindi song','punjabi song']},
  Malayalam:{q:'new Malayalam song official music video -shorts -teaser -trailer -status',audio:'ml',must:['malayalam','mollywood','vineeth','sushin','hesham','mohanlal','mammootty','dulquer','ഗാനം','മലയാളം'],block:['tamil song','telugu song','kannada song','hindi song','punjabi song']},
@@ -688,6 +688,14 @@ function isValidSong(v,lang,strictLang=true,isSearchMode=false){
  if(dur && (dur<45 || dur>1200))return false;
  if(!isSearchMode && NON_SONG_WORDS.some(w=>title.includes(w)||tags.includes(w)))return false;
  if(isSearchMode && (title.includes('#shorts') || title.includes('whatsapp status')))return false;
+
+ // English songs on YouTube often lack defaultAudioLanguage or explicit "english" tags,
+ // so only block explicit other-language song tags/titles while allowing English tracks.
+ if(lang === 'English'){
+  const cfg=LANG_CONFIG.English;
+  if(cfg.block.some(b=>title.includes(b)||tags.includes(b)))return false;
+  return true;
+ }
 
  if(strictLang && lang!=='all'){
   const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
@@ -781,17 +789,18 @@ async function fetchFeed(forceRefresh=false){
  $('updated').textContent = uiLang==='pa' ? 'ਗਾਣੇ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…' : 'Loading songs…';
  try{
   const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
-  const afterDate=new Date(Date.now()-120*24*60*60*1000).toISOString();
   const baseParams={
    part:'snippet',
    type:'video',
    videoCategoryId:'10',
    regionCode: lang==='English' ? 'US' : 'IN',
    relevanceLanguage:cfg.audio,
-   publishedAfter:afterDate,
    maxResults:'50',
    q:cfg.q
   };
+  if(lang !== 'English'){
+   baseParams.publishedAfter = new Date(Date.now()-120*24*60*60*1000).toISOString();
+  }
   const [latestRes, topLatestRes]=await Promise.all([
    yt('search',{...baseParams,order:'date'}),
    yt('search',{...baseParams,order:'viewCount'})
@@ -888,9 +897,9 @@ async function performSearch(rawQuery){
  $('updated').textContent = uiLang==='pa' ? '"'+q+'" ਲਈ ਸਰਚ ਹੋ ਰਿਹਾ ਹੈ…' : 'Searching YouTube for "'+q+'"…';
 
  try{
-  const queryText = lang !== 'all'
+  const queryText = (lang !== 'all' && lang !== 'English')
    ? (q + ' ' + lang + ' song -shorts -status')
-   : (q + ' song -shorts -status');
+   : (q + ' -shorts -status');
 
   const res = await yt('search',{
    part: 'snippet',
