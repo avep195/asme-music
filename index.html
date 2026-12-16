@@ -376,7 +376,7 @@ function fmtSec(sec){
  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
 
-function isValidSong(v,lang,strictLang=true){
+function isValidSong(v,lang,strictLang=true,isSearchMode=false){
  const title=(v.snippet?.title||'').toLowerCase();
  const desc=(v.snippet?.description||'').toLowerCase();
  const channel=(v.snippet?.channelTitle||'').toLowerCase();
@@ -384,8 +384,9 @@ function isValidSong(v,lang,strictLang=true){
  const combined=title+' '+channel+' '+tags+' '+desc.slice(0,300);
  const dur=parseDurationSec(v.contentDetails?.duration);
 
- if(dur && (dur<60 || dur>900))return false;
- if(NON_SONG_WORDS.some(w=>title.includes(w)||tags.includes(w)))return false;
+ if(dur && (dur<45 || dur>1200))return false;
+ if(!isSearchMode && NON_SONG_WORDS.some(w=>title.includes(w)||tags.includes(w)))return false;
+ if(isSearchMode && (title.includes('#shorts') || title.includes('whatsapp status')))return false;
 
  if(strictLang && lang!=='all'){
   const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
@@ -467,7 +468,7 @@ async function fetchFeed(forceRefresh=false){
    regionCode:'IN',
    relevanceLanguage:cfg.audio,
    publishedAfter:afterDate,
-   maxResults:'35',
+   maxResults:'50',
    q:cfg.q
   };
   const [latestRes, topLatestRes]=await Promise.all([
@@ -484,7 +485,7 @@ async function fetchFeed(forceRefresh=false){
    items.push(...(details.items||[]));
   }
 
-  let valid=items.filter(v=>isValidSong(v,lang,true)).map(v=>({
+  let valid=items.filter(v=>isValidSong(v,lang,true,false)).map(v=>({
    id:v.id,
    title:v.snippet.title,
    channel:v.snippet.channelTitle,
@@ -494,7 +495,7 @@ async function fetchFeed(forceRefresh=false){
   }));
 
   if(!valid.length){
-   valid=items.filter(v=>isValidSong(v,lang,false)).map(v=>({
+   valid=items.filter(v=>isValidSong(v,lang,false,false)).map(v=>({
     id:v.id,
     title:v.snippet.title,
     channel:v.snippet.channelTitle,
@@ -557,31 +558,52 @@ async function performSearch(rawQuery){
 
  const lang=$('language').value;
  const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
- $('updated').textContent='Searching all songs for "'+q+'"…';
+ $('updated').textContent='Searching YouTube for "'+q+'"…';
 
  try{
-  const langPrefix=lang!=='all'?lang+' ':'';
-  const queryText=langPrefix+q+' song -shorts -status -teaser -trailer';
-  const res=await yt('search',{
-   part:'snippet',
-   type:'video',
-   videoCategoryId:'10',
-   regionCode:'IN',
-   relevanceLanguage:cfg.audio,
-   maxResults:'40',
-   q:queryText
-  });
+  // Query directly with the user's typed song/artist name so exact song titles show up reliably
+  const queryText = lang !== 'all'
+   ? (q + ' ' + lang + ' song -shorts -status')
+   : (q + ' song -shorts -status');
 
-  const ids=[...new Set((res.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean))];
+  const collectedIds = [];
+  const seenIds = new Set();
+  let pageToken = '';
+  const maxPages = 3; // Fetches up to ~150 search results across pages instead of stopping at 50
+
+  for(let page = 0; page < maxPages; page++){
+   const params = {
+    part: 'snippet',
+    type: 'video',
+    videoCategoryId: '10',
+    regionCode: 'IN',
+    relevanceLanguage: cfg.audio,
+    maxResults: '50',
+    q: queryText
+   };
+   if(pageToken) params.pageToken = pageToken;
+
+   const res = await yt('search', params);
+   for(const item of (res.items || [])){
+    const vid = item.id && item.id.videoId;
+    if(vid && !seenIds.has(vid)){
+     seenIds.add(vid);
+     collectedIds.push(vid);
+    }
+   }
+   pageToken = res.nextPageToken || '';
+   if(!pageToken) break;
+  }
+
   let fetched=[];
-  if(ids.length){
+  if(collectedIds.length){
    const details=[];
-   for(let i=0;i<ids.length;i+=50){
-    const chunk=ids.slice(i,i+50);
+   for(let i=0;i<collectedIds.length;i+=50){
+    const chunk=collectedIds.slice(i,i+50);
     const det=await yt('videos',{part:'snippet,statistics,contentDetails',id:chunk.join(',')});
     details.push(...(det.items||[]));
    }
-   fetched=details.filter(v=>isValidSong(v,lang,false)).map(v=>({
+   fetched=details.filter(v=>isValidSong(v,lang,false,true)).map(v=>({
     id:v.id,
     title:v.snippet.title,
     channel:v.snippet.channelTitle,
@@ -599,7 +621,7 @@ async function performSearch(rawQuery){
   });
   searchResults=Array.from(combinedMap.values());
   render();
-  $('updated').textContent='Found '+searchResults.length+' songs for "'+q+'"';
+  $('updated').textContent='Found '+searchResults.length+' matching songs for "'+q+'"';
  }catch(e){
   searchResults=localMatches;
   render();
