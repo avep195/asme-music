@@ -7,10 +7,12 @@
 <title>ASME Music 🎵 — State, Country & Global Music Hub</title>
 <style>
 :root{--bg:#0b0b12;--panel:#151521;--panel2:#1c1c2b;--text:#f7f7fb;--muted:#a5a5b8;--accent:#ff4d78;--accent2:#8d6bff;--ok:#22c55e}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#34204b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0b0b12eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% -10%,#34204b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0b12ef;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
 .nav{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.logo{font-weight:900;letter-spacing:1px;font-size:21px}.logo span{color:var(--accent)}
+.logo{font-weight:900;letter-spacing:1px;font-size:21px}
+.logo span{color:var(--accent)}
 button,.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,var(--accent),#ff895d);color:white;font-weight:750;cursor:pointer;transition:.15s}
 button:disabled{opacity:.6;cursor:not-allowed}
 button:active{transform:scale(.98)}
@@ -22,7 +24,9 @@ button.secondary{background:var(--panel2);border:1px solid #ffffff18;color:var(-
 .badge-admin{background:#22c55e22;color:#6ee7b7;border:1px solid #22c55e55;padding:2px 7px;border-radius:999px;font-weight:700;font-size:11px}
 main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .hero{border-radius:24px;padding:30px;background:linear-gradient(115deg,#35204c,#19223c 60%,#20203a);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;overflow:hidden}
-.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.06;margin:10px 0}.hero p{color:#ded9ed;max-width:560px}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 10px 30px #0008)}
+.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.06;margin:10px 0}
+.hero p{color:#ded9ed;max-width:560px}
+.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 10px 30px #0008)}
 .eyebrow{color:#ffb2c4;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;align-items:center}
 .controls input,.controls select,.field{background:var(--panel);color:var(--text);border:1px solid #ffffff20;border-radius:11px;padding:12px}
@@ -30,11 +34,19 @@ main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .search-wrap input{width:100%;padding-right:36px}
 .clear-x{position:absolute;right:8px;background:transparent;border:0;color:var(--muted);padding:4px 8px;font-size:15px}
 .clear-x:hover{color:var(--text)}
-.tabs{display:flex;gap:8px;overflow:auto;margin:24px 0 16px}.tab{white-space:nowrap;background:var(--panel);border:1px solid #ffffff12;color:var(--muted)}.tab.active{background:#4a2341;color:white;border-color:#ff4d7880}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 14px;flex-wrap:wrap}.section-head h2{margin:0;font-size:23px}.section-head small{color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;margin:24px 0 16px}
+.tab{white-space:nowrap;background:var(--panel);border:1px solid #ffffff12;color:var(--muted)}
+.tab.active{background:#4a2341;color:white;border-color:#ff4d7880}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 14px;flex-wrap:wrap}
+.section-head h2{margin:0;font-size:23px}
+.section-head small{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:15px}
-.song{background:var(--panel);border:1px solid #ffffff0d;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s}.song:hover{transform:translateY(-3px);border-color:#ff4d7866}
-.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#252538;display:block}.song-info{padding:11px}.song-title{font-weight:750;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta{font-size:12px;color:var(--muted);margin-top:6px}
+.song{background:var(--panel);border:1px solid #ffffff0d;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s}
+.song:hover{transform:translateY(-3px);border-color:#ff4d7866}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#252538;display:block}
+.song-info{padding:11px}
+.song-title{font-weight:750;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:12px;color:var(--muted);margin-top:6px}
 .rank{color:#ff8ba6;font-weight:900;margin-right:6px}
 .empty{background:var(--panel);border:1px dashed #ffffff30;border-radius:16px;padding:25px;color:var(--muted);text-align:center}
 .release-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
@@ -47,15 +59,35 @@ main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .donate-qr-box img{width:200px;height:200px;object-fit:contain;border-radius:12px;background:#0f0f1a;padding:6px}
 .player{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#11111df5;border-top:1px solid #ffffff20;backdrop-filter:blur(15px);padding:10px 18px}
 .player-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
-.now{display:flex;align-items:center;gap:12px;min-width:0}.now img{width:64px;height:40px;object-fit:cover;border-radius:7px;background:#252538}.now-text{min-width:0}.now-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now-text small{color:var(--muted)}
-.player-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.player-actions button{padding:9px 11px;font-size:13px}.player-actions .play{border-radius:50%;width:44px;height:44px;padding:0;font-size:17px}
+.now{display:flex;align-items:center;gap:12px;min-width:0}
+.now img{width:64px;height:40px;object-fit:cover;border-radius:7px;background:#252538}
+.now-text{min-width:0}
+.now-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-text small{color:var(--muted)}
+.player-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.player-actions button{padding:9px 11px;font-size:13px}
+.player-actions .play{border-radius:50%;width:44px;height:44px;padding:0;font-size:17px}
 .seek-bar-row{grid-column:1 / -1;display:flex;align-items:center;gap:10px}
 .time-txt{font-size:12px;color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
 input[type="range"]#seekLine{flex:1;height:6px;accent-color:var(--accent);background:#ffffff24;border-radius:999px;cursor:pointer;padding:0;border:0}
 iframe{width:100%;max-width:0;height:0;border:0;position:absolute}
-dialog{background:#171725;color:var(--text);border:1px solid #ffffff25;border-radius:18px;max-width:520px;width:calc(100% - 30px);padding:24px}dialog::backdrop{background:#000b}.dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+dialog{background:#171725;color:var(--text);border:1px solid #ffffff25;border-radius:18px;max-width:520px;width:calc(100% - 30px);padding:24px}
+dialog::backdrop{background:#000b}
+.dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:700px){.donate-banner{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:23px}.hero-art{display:none}.nav{padding:13px 16px}main{padding:18px 15px 180px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.song-info{padding:9px}.player-inner{grid-template-columns:1fr}.player-actions{justify-content:space-between}.player-actions button{padding:8px 10px}.player-actions .label{display:none}}
+@media(max-width:700px){
+  .donate-banner{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;padding:23px}
+  .hero-art{display:none}
+  .nav{padding:13px 16px}
+  main{padding:18px 15px 180px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .song-info{padding:9px}
+  .player-inner{grid-template-columns:1fr}
+  .player-actions{justify-content:space-between}
+  .player-actions button{padding:8px 10px}
+  .player-actions .label{display:none}
+}
 </style>
 </head>
 <body>
@@ -95,7 +127,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <button type="button" class="clear-x" id="clearSearchBtn" title="Clear search" aria-label="Clear search">✕</button>
  </div>
 
- <!-- State / Region Filter -->
  <select id="stateFilter" title="Select State / Region">
   <option value="all" data-pa="ਸਾਰੇ ਸਟੇਟ / ਖੇਤਰ" data-en="All States / Regions">ਸਾਰੇ ਸਟੇਟ / ਖੇਤਰ</option>
   <option value="Punjab" data-pa="ਪੰਜਾਬ (Punjab)" data-en="Punjab">ਪੰਜਾਬ (Punjab)</option>
@@ -109,7 +140,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <option value="North India (Hindi)" data-pa="ਉੱਤਰ ਭਾਰਤ / ਹਿੰਦੀ ਖੇਤਰ" data-en="North India (Hindi)">ਉੱਤਰ ਭਾਰਤ / ਹਿੰਦੀ ਖੇਤਰ</option>
  </select>
 
- <!-- Country Filter -->
  <select id="countryFilter" title="Select Country">
   <option value="IN" data-pa="ਭਾਰਤ (India)" data-en="India">ਭਾਰਤ (India)</option>
   <option value="GLOBAL" data-pa="ਦੁਨੀਆ ਭਰ (Worldwide / Any)" data-en="Worldwide / Any">ਦੁਨੀਆ ਭਰ (Worldwide / Any)</option>
@@ -121,7 +151,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <option value="AE" data-pa="ਯੂਏਈ (UAE)" data-en="UAE">ਯੂਏਈ (UAE)</option>
  </select>
 
- <!-- Song Language Filter -->
  <select id="language" title="Select Song Language">
   <option value="all" data-pa="ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ (Any Language)" data-en="Any Language">ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ (Any Language)</option>
   <option value="Punjabi" data-pa="ਪੰਜਾਬੀ" data-en="Punjabi">ਪੰਜਾਬੀ</option>
@@ -150,7 +179,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="section-head"><h2 id="sectionTitle">ਨਵੇਂ ਗਾਣੇ</h2><small id="updated">ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ</small></div>
 <div id="songGrid" class="grid"><div class="empty" id="initialEmptyMsg">ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</div></div>
 
-<!-- Optional Donation QR Section -->
 <section id="donateSection" class="donate-banner">
  <div>
   <div class="eyebrow" id="donateEyebrow">ਵਿਕਲਪਿਕ ਸਹਿਯੋਗ · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ</div>
@@ -168,7 +196,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  </div>
 </section>
 
-<!-- New Release Submission + WhatsApp QR Inquiry -->
 <section id="newReleaseSection" class="release-qr-grid">
  <div class="release-card">
   <div class="eyebrow" id="nrEyebrow">ਕਲਾਕਾਰ ਅਤੇ ਲੇਬਲ ਡੈਸਕ</div>
@@ -223,7 +250,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="empty" id="bizDesc">ਗਾਣੇ ਦੀ ਪ੍ਰਮੋਸ਼ਨ, ਸਪਾਂਸਰਡ ਥਾਂ ਜਾਂ ਭਾਈਵਾਲੀ ਲਈ ਪੁੱਛਗਿੱਛ ਫਾਰਮ ਵਰਤੋ।</div>
 </section>
 
-<!-- Admin tools button only visible to verified admin email -->
 <div id="adminToolsRow" style="display:none;justify-content:flex-end;margin-top:15px">
  <button class="secondary" id="adminToolsBtn" onclick="openAdmin()">ਐਡਮਿਨ ਟੂਲਜ਼</button>
 </div>
@@ -254,7 +280,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 <div id="ytHost"></div>
 
-<!-- Email + One-Time Password (OTP) Login Dialog -->
 <dialog id="loginDialog">
  <h2 id="loginDialogTitle" style="margin-top:0">ਈਮੇਲ ਅਤੇ OTP ਨਾਲ ਲੌਗਇਨ</h2>
  <p id="loginDialogDesc" style="color:var(--muted);font-size:14px">ਆਪਣੇ Gmail ਇਨਬੌਕਸ ਵਿੱਚ 6-ਅੰਕਾਂ ਦਾ One-Time Password (OTP) ਮੰਗਵਾਉਣ ਲਈ ਈਮੇਲ ID ਭਰੋ।</p>
@@ -284,7 +309,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  </form>
 </dialog>
 
-<!-- Admin-only API Settings Dialog -->
 <dialog id="settings">
  <h2 id="settingsTitle" style="margin-top:0">ਐਡਮਿਨ — YouTube API ਸੈਟਅੱਪ</h2>
  <p id="settingsDesc" style="color:var(--muted);font-size:14px">ਸਿਰਫ਼ ਐਡਮਿਨ ਈਮੇਲ ਅਤੇ ਵੈਰੀਫਾਈਡ OTP ਨਾਲ ਲੌਗਇਨ ਹੋਣ 'ਤੇ ਦਿਖਦਾ ਹੈ। Google Cloud Console ਤੋਂ <b>YouTube Data API v3</b> ਦੀ key ਇੱਥੇ ਪੇਸਟ ਕਰੋ।</p>
@@ -302,194 +326,106 @@ const UI_LANG_STORAGE_KEY = "asmeMusicUiLang";
 
 const I18N = {
  pa: {
-  navNewRelease: "ਨਵਾਂ ਰਿਲੀਜ਼",
-  navDonate: "💝 ਡੋਨੇਟ",
-  navEarn: "ਸਾਡੇ ਨਾਲ ਕਮਾਈ ਕਰੋ",
-  loginBtn: "✉ ਈਮੇਲ ਲੌਗਇਨ",
-  logoutBtn: "ਲੌਗਆਊਟ",
-  settingsBtn: "⚙ API ਸੈਟਿੰਗਜ਼",
+  navNewRelease: "ਨਵਾਂ ਰਿਲੀਜ਼", navDonate: "💝 ਡੋਨੇਟ", navEarn: "ਸਾਡੇ ਨਾਲ ਕਮਾਈ ਕਰੋ",
+  loginBtn: "✉ ਈਮੇਲ ਲੌਗਇਨ", logoutBtn: "ਲੌਗਆਊਟ", settingsBtn: "⚙ API ਸੈਟਿੰਗਜ਼",
   heroEyebrow: "ਸਟੇਟ ਵਾਈਜ਼ · ਕੰਟਰੀ ਵਾਈਜ਼ · ਹਰ ਭਾਸ਼ਾ",
   heroTitle: 'ਬੀਟ ਮਹਿਸੂਸ ਕਰੋ।<br><span style="color:#ff91ae">ਆਪਣਾ ਮੂਡ ਚਲਾਓ।</span>',
   heroDesc: "ਭਾਰਤ ਦੇ ਹਰ ਸਟੇਟ, ਹਰ ਭਾਸ਼ਾ ਅਤੇ ਦੁਨੀਆ ਦੇ ਕਿਸੇ ਵੀ ਦੇਸ਼ ਦੇ ਗਾਣੇ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਇੰਗਲਿਸ਼, ਬੰਗਾਲੀ, ਮਲਿਆਲਮ, ਤਾਮਿਲ, ਤੇਲਗੂ, ਚਾਈਨੀਜ਼ ਜਾਂ ਕੋਈ ਵੀ — ਇੱਕ ਥਾਂ ਸਰਚ ਅਤੇ ਪਲੇ ਕਰੋ।",
   startBtn: "▶ ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ",
   searchPlaceholder: "ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…",
-  searchBtn: "ਸਰਚ",
-  refreshBtn: "↻ ਰਿਫ੍ਰੈਸ਼",
-  tabLatest: "✨ ਨਵੇਂ ਰਿਲੀਜ਼",
-  tabTop10: "🔥 ਟਾਪ 10",
-  tabTop20: "🏆 ਟਾਪ 20",
-  feedReady: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ",
-  loadingFeed: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…",
-  noMatchingSongs: "ਕੋਈ ਮੈਚਿੰਗ ਗਾਣਾ ਨਹੀਂ ਮਿਲਿਆ।",
-  donateEyebrow: "ਵਿਕਲਪਿਕ ਸਹਿਯੋਗ · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ",
-  donateHeading: "💝 ASME Music ਨੂੰ ਸਪੋਰਟ ਕਰੋ (ਡੋਨੇਟ)",
+  searchBtn: "ਸਰਚ", refreshBtn: "↻ ਰਿਫ੍ਰੈਸ਼",
+  tabLatest: "✨ ਨਵੇਂ ਰਿਲੀਜ਼", tabTop10: "🔥 ਟਾਪ 10", tabTop20: "🏆 ਟਾਪ 20",
+  feedReady: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ", loadingFeed: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…", noMatchingSongs: "ਕੋਈ ਮੈਚਿੰਗ ਗਾਣਾ ਨਹੀਂ ਮਿਲਿਆ।",
+  donateEyebrow: "ਵਿਕਲਪਿਕ ਸਹਿਯੋਗ · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ", donateHeading: "💝 ASME Music ਨੂੰ ਸਪੋਰਟ ਕਰੋ (ਡੋਨੇਟ)",
   donateDescPa: "ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
   donateDescEn: "If anyone wants to donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
   donateQrHint: "UPI ਜਾਂ ਕੈਮਰੇ ਨਾਲ ਸਕੈਨ ਕਰਕੇ ਡੋਨੇਟ ਕਰੋ",
-  nrEyebrow: "ਕਲਾਕਾਰ ਅਤੇ ਲੇਬਲ ਡੈਸਕ",
-  nrHeading: "🎶 ਨਵਾਂ ਰਿਲੀਜ਼ / ਗਾਣਾ ਭੇਜੋ",
+  nrEyebrow: "ਕਲਾਕਾਰ ਅਤੇ ਲੇਬਲ ਡੈਸਕ", nrHeading: "🎶 ਨਵਾਂ ਰਿਲੀਜ਼ / ਗਾਣਾ ਭੇਜੋ",
   nrDesc: "ਕੀ ਤੁਸੀਂ ਆਪਣਾ ਗਾਣਾ ASME Music 'ਤੇ ਲਿਆਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਹੇਠਾਂ ਵੇਰਵੇ ਭਰੋ ਅਤੇ WhatsApp ਸੁਨੇਹਾ ਤਿਆਰ ਕਰੋ।",
-  nrTitle: "ਗਾਣੇ ਦਾ ਨਾਮ *",
-  nrArtist: "ਕਲਾਕਾਰ / ਗਾਇਕ ਦਾ ਨਾਮ *",
-  nrLink: "YouTube / Audio Link (https://...)",
-  nrNotes: "ਰਿਲੀਜ਼ ਤਾਰੀਖ, ਪ੍ਰਮੋਸ਼ਨ ਨੋਟ ਜਾਂ ਸੰਪਰਕ ਜਾਣਕਾਰੀ...",
-  nrSubmitBtn: "ਨਵੇਂ ਰਿਲੀਜ਼ ਦੀ ਬੇਨਤੀ ਭੇਜੋ",
-  waEyebrow: "ਸਿੱਧੀ WhatsApp ਪੁੱਛਗਿੱਛ",
-  waHeading: "WhatsApp ਲਈ QR ਸਕੈਨ ਕਰੋ",
-  waDesc: "ਗਾਣੇ ਭੇਜਣ, ਪ੍ਰਮੋਸ਼ਨ ਜਾਂ ਪੁੱਛਗਿੱਛ ਲਈ ਫ਼ੋਨ ਕੈਮਰੇ ਜਾਂ WhatsApp ਸਕੈਨਰ ਨਾਲ QR ਸਕੈਨ ਕਰੋ।",
-  waOpenChatBtn: "WhatsApp ਚੈਟ ਖੋਲ੍ਹੋ",
-  earnHeading: "💸 ASME Music ਨਾਲ ਕਮਾਈ ਕਰੋ",
-  earnSub: "ਸੰਗੀਤ, ਕਰੀਏਟਰ ਅਤੇ ਬ੍ਰਾਂਡ ਭਾਈਵਾਲੀ",
-  c1Title: "ਆਪਣੇ ਗਾਣੇ ਦੀ ਪ੍ਰਮੋਸ਼ਨ",
-  c1Desc: "ਆਪਣੇ ਨਵੇਂ ਗਾਣੇ ਨੂੰ ਪ੍ਰਮੋਸ਼ਨ ਸੈਕਸ਼ਨ ਵਿੱਚ ਫੀਚਰ ਕਰਵਾਉਣ ਲਈ ਵੇਰਵੇ ਭੇਜੋ।",
-  c1Btn: "ਗਾਣਾ ਭੇਜੋ",
-  c2Title: "ਸਾਡੇ ਨਾਲ ਇਸ਼ਤਿਹਾਰ ਦਿਓ",
-  c2Desc: "ਆਪਣੇ ਬ੍ਰਾਂਡ, ਇਵੈਂਟ, ਸਟੂਡੀਓ, DJ ਸਰਵਿਸ ਜਾਂ ਮਿਊਜ਼ਿਕ ਕਾਰੋਬਾਰ ਦਾ ਪ੍ਰਚਾਰ ਕਰੋ।",
-  c2Btn: "ਇਸ਼ਤਿਹਾਰ ਲਈ ਬੇਨਤੀ",
-  c3Title: "ਮਿਊਜ਼ਿਕ ਐਕਸੈਸਰੀਜ਼",
-  c3Desc: "ਹੈੱਡਫੋਨ, ਸਪੀਕਰ, ਮਾਈਕ੍ਰੋਫੋਨ ਅਤੇ ਕਰੀਏਟਰ ਗੀਅਰ ਲਈ ਆਉਣ ਵਾਲਾ ਐਫੀਲੀਏਟ ਸੈਕਸ਼ਨ।",
-  c3Btn: "ਸਟੋਰ ਜਾਣਕਾਰੀ ਦੇਖੋ",
-  c4Title: "ਮਿਊਜ਼ਿਕ ਖ਼ਬਰਾਂ ਅਤੇ ਫੀਚਰ",
-  c4Desc: "ਕਲਾਕਾਰਾਂ ਦੀਆਂ ਇੰਟਰਵਿਊ, ਰਿਲੀਜ਼ ਕਹਾਣੀਆਂ ਅਤੇ ਸੰਗੀਤ ਨਾਲ ਜੁੜੀਆਂ ਖ਼ਬਰਾਂ।",
-  c4Btn: "ਕਹਾਣੀ ਭੇਜੋ",
-  sponHeading: "ਸਪਾਂਸਰਡ ਸਪੌਟਲਾਈਟ",
-  sponSub: "ਇਸ਼ਤਿਹਾਰ ਥਾਂ",
+  nrTitle: "ਗਾਣੇ ਦਾ ਨਾਮ *", nrArtist: "ਕਲਾਕਾਰ / ਗਾਇਕ ਦਾ ਨਾਮ *", nrLink: "YouTube / Audio Link (https://...)",
+  nrNotes: "ਰਿਲੀਜ਼ ਤਾਰੀਖ, ਪ੍ਰਮੋਸ਼ਨ ਨੋਟ ਜਾਂ ਸੰਪਰਕ ਜਾਣਕਾਰੀ...", nrSubmitBtn: "ਨਵੇਂ ਰਿਲੀਜ਼ ਦੀ ਬੇਨਤੀ ਭੇਜੋ",
+  waEyebrow: "ਸਿੱਧੀ WhatsApp ਪੁੱਛਗਿੱਛ", waHeading: "WhatsApp ਲਈ QR ਸਕੈਨ ਕਰੋ",
+  waDesc: "ਗਾਣੇ ਭੇਜਣ, ਪ੍ਰਮੋਸ਼ਨ ਜਾਂ ਪੁੱਛਗਿੱਛ ਲਈ ਫ਼ੋਨ ਕੈਮਰੇ ਜਾਂ WhatsApp ਸਕੈਨਰ ਨਾਲ QR ਸਕੈਨ ਕਰੋ।", waOpenChatBtn: "WhatsApp ਚੈਟ ਖੋਲ੍ਹੋ",
+  earnHeading: "💸 ASME Music ਨਾਲ ਕਮਾਈ ਕਰੋ", earnSub: "ਸੰਗੀਤ, ਕਰੀਏਟਰ ਅਤੇ ਬ੍ਰਾਂਡ ਭਾਈਵਾਲੀ",
+  c1Title: "ਆਪਣੇ ਗਾਣੇ ਦੀ ਪ੍ਰਮੋਸ਼ਨ", c1Desc: "ਆਪਣੇ ਨਵੇਂ ਗਾਣੇ ਨੂੰ ਪ੍ਰਮੋਸ਼ਨ ਸੈਕਸ਼ਨ ਵਿੱਚ ਫੀਚਰ ਕਰਵਾਉਣ ਲਈ ਵੇਰਵੇ ਭੇਜੋ।", c1Btn: "ਗਾਣਾ ਭੇਜੋ",
+  c2Title: "ਸਾਡੇ ਨਾਲ ਇਸ਼ਤਿਹਾਰ ਦਿਓ", c2Desc: "ਆਪਣੇ ਬ੍ਰਾਂਡ, ਇਵੈਂਟ, ਸਟੂਡੀਓ, DJ ਸਰਵਿਸ ਜਾਂ ਮਿਊਜ਼ਿਕ ਕਾਰੋਬਾਰ ਦਾ ਪ੍ਰਚਾਰ ਕਰੋ।", c2Btn: "ਇਸ਼ਤਿਹਾਰ ਲਈ ਬੇਨਤੀ",
+  c3Title: "ਮਿਊਜ਼ਿਕ ਐਕਸੈਸਰੀਜ਼", c3Desc: "ਹੈੱਡਫੋਨ, ਸਪੀਕਰ, ਮਾਈਕ੍ਰੋਫੋਨ ਅਤੇ ਕਰੀਏਟਰ ਗੀਅਰ ਲਈ ਆਉਣ ਵਾਲਾ ਐਫੀਲੀਏਟ ਸੈਕਸ਼ਨ।", c3Btn: "ਸਟੋਰ ਜਾਣਕਾਰੀ ਦੇਖੋ",
+  c4Title: "ਮਿਊਜ਼ਿਕ ਖ਼ਬਰਾਂ ਅਤੇ ਫੀਚਰ", c4Desc: "ਕਲਾਕਾਰਾਂ ਦੀਆਂ ਇੰਟਰਵਿਊ, ਰਿਲੀਜ਼ ਕਹਾਣੀਆਂ ਅਤੇ ਸੰਗੀਤ ਨਾਲ ਜੁੜੀਆਂ ਖ਼ਬਰਾਂ।", c4Btn: "ਕਹਾਣੀ ਭੇਜੋ",
+  sponHeading: "ਸਪਾਂਸਰਡ ਸਪੌਟਲਾਈਟ", sponSub: "ਇਸ਼ਤਿਹਾਰ ਥਾਂ",
   adPromiseBox: "<b>ASME Music ਵਿਗਿਆਪਨ ਵਾਅਦਾ</b><br>ਸਾਡੀ ਵੈੱਬਸਾਈਟ ਦੇ ਵਿਗਿਆਪਨ ਸਿਰਫ਼ ਬੈਨਰ ਥਾਵਾਂ 'ਤੇ ਰਹਿੰਦੇ ਹਨ। ਅਸੀਂ ਗਾਣੇ ਦੌਰਾਨ ਆਪਣੇ ਆਪ ਕੋਈ ਆਡੀਓ/ਵੀਡੀਓ ਵਿਗਿਆਪਨ ਨਹੀਂ ਪਾਉਂਦੇ। YouTube ਪਲੇਅਰ ਦੇ ਅੰਦਰ ਆਉਣ ਵਾਲੇ ਵਿਗਿਆਪਨ YouTube ਦੇ ਆਪਣੇ ਸਿਸਟਮ ਅਨੁਸਾਰ ਹੋ ਸਕਦੇ ਹਨ।",
-  sponEyebrow: "ਤੁਹਾਡਾ ਬ੍ਰਾਂਡ ਇੱਥੇ ਦਿਖ ਸਕਦਾ ਹੈ",
-  sponTitle: "ASME Music 'ਤੇ ਸੰਗੀਤ ਪ੍ਰੇਮੀਆਂ ਤੱਕ ਪਹੁੰਚੋ",
-  sponDesc: "ਸਪਾਂਸਰਡ ਬੈਨਰ ਥਾਂ ਸਮਝੌਤੇ ਤੋਂ ਬਾਅਦ ਉਪਲਬਧ ਹੈ। ਇਸ ਵੈੱਬਸਾਈਟ ਦੇ ਵਿਗਿਆਪਨ ਗਾਣਾ ਨਹੀਂ ਰੋਕਦੇ।",
-  sponBtn: "ਸਪਾਂਸਰਡ ਥਾਂ ਬੁੱਕ ਕਰੋ",
-  affHeading: "🎧 ਕਰੀਏਟਰ ਅਤੇ ਆਡੀਓ ਗੀਅਰ",
-  affSub: "ਐਫੀਲੀਏਟ ਸ਼ਾਪ ਖੇਤਰ",
+  sponEyebrow: "ਤੁਹਾਡਾ ਬ੍ਰਾਂਡ ਇੱਥੇ ਦਿਖ ਸਕਦਾ ਹੈ", sponTitle: "ASME Music 'ਤੇ ਸੰਗੀਤ ਪ੍ਰੇਮੀਆਂ ਤੱਕ ਪਹੁੰਚੋ",
+  sponDesc: "ਸਪਾਂਸਰਡ ਬੈਨਰ ਥਾਂ ਸਮਝੌਤੇ ਤੋਂ ਬਾਅਦ ਉਪਲਬਧ ਹੈ। ਇਸ ਵੈੱਬਸਾਈਟ ਦੇ ਵਿਗਿਆਪਨ ਗਾਣਾ ਨਹੀਂ ਰੋਕਦੇ।", sponBtn: "ਸਪਾਂਸਰਡ ਥਾਂ ਬੁੱਕ ਕਰੋ",
+  affHeading: "🎧 ਕਰੀਏਟਰ ਅਤੇ ਆਡੀਓ ਗੀਅਰ", affSub: "ਐਫੀਲੀਏਟ ਸ਼ਾਪ ਖੇਤਰ",
   affDesc: "ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਐਫੀਲੀਏਟ ਲਿੰਕ ਜੋੜਨ ਤੋਂ ਬਾਅਦ ਪ੍ਰੋਡਕਟ ਕਾਰਡ ਸਰਗਰਮ ਕੀਤੇ ਜਾਣਗੇ।",
-  bizHeading: "ਕਲਾਕਾਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਲਈ",
-  bizSub: "ਰਜਿਸਟ੍ਰੇਸ਼ਨ / ਪੁੱਛਗਿੱਛ",
+  bizHeading: "ਕਲਾਕਾਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਲਈ", bizSub: "ਰਜਿਸਟ੍ਰੇਸ਼ਨ / ਪੁੱਛਗਿੱਛ",
   bizDesc: "ਗਾਣੇ ਦੀ ਪ੍ਰਮੋਸ਼ਨ, ਸਪਾਂਸਰਡ ਥਾਂ ਜਾਂ ਭਾਈਵਾਲੀ ਲਈ ਪੁੱਛਗਿੱਛ ਫਾਰਮ ਵਰਤੋ।",
-  adminToolsBtn: "ਐਡਮਿਨ ਟੂਲਜ਼",
-  leadNote: "ਆਪਣੇ ਵੇਰਵੇ ਭਰੋ। ਇਹ ਡੈਮੋ ਪੁੱਛਗਿੱਛ ਨੂੰ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਕਰਦਾ ਹੈ।",
-  lblLeadName: "ਨਾਮ / ਕਾਰੋਬਾਰ",
-  lblLeadPhone: "ਫ਼ੋਨ / WhatsApp",
-  lblLeadEmail: "ਈਮੇਲ",
-  lblLeadDetails: "ਗਾਣਾ / ਵੈੱਬਸਾਈਟ / ਵੇਰਵੇ",
-  leadSaveBtn: "ਪੁੱਛਗਿੱਛ ਸੇਵ ਕਰੋ",
-  adminModalTitle: "ਐਡਮਿਨ ਟੂਲਜ਼",
-  adminModalSub: "ਸਿਰਫ਼ ਵੈਰੀਫਾਈਡ ਐਡਮਿਨ ਈਮੇਲ ਸੈਸ਼ਨ ਲਈ।",
+  adminToolsBtn: "ਐਡਮਿਨ ਟੂਲਜ਼", leadNote: "ਆਪਣੇ ਵੇਰਵੇ ਭਰੋ। ਇਹ ਡੈਮੋ ਪੁੱਛਗਿੱਛ ਨੂੰ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਕਰਦਾ ਹੈ।",
+  lblLeadName: "ਨਾਮ / ਕਾਰੋਬਾਰ", lblLeadPhone: "ਫ਼ੋਨ / WhatsApp", lblLeadEmail: "ਈਮੇਲ",
+  lblLeadDetails: "ਗਾਣਾ / ਵੈੱਬਸਾਈਟ / ਵੇਰਵੇ", leadSaveBtn: "ਪੁੱਛਗਿੱਛ ਸੇਵ ਕਰੋ",
+  adminModalTitle: "ਐਡਮਿਨ ਟੂਲਜ਼", adminModalSub: "ਸਿਰਫ਼ ਵੈਰੀਫਾਈਡ ਐਡਮਿਨ ਈਮੇਲ ਸੈਸ਼ਨ ਲਈ।",
   exportCsvBtn: "ਪੁੱਛਗਿੱਛਾਂ ਦੀ CSV ਡਾਊਨਲੋਡ ਕਰੋ",
   footerText: "ASME Music 🎵 · ਮਿਊਜ਼ਿਕ ਵੀਡੀਓ YouTube ਤੋਂ ਚਲਾਏ ਜਾਂਦੇ ਹਨ। ਡੋਨੇਟ ਕਰਨਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਪਣੀ ਮਰਜ਼ੀ 'ਤੇ ਹੈ, ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ ਹੈ।",
-  nowTitleIdle: "ਕੋਈ ਗਾਣਾ ਨਹੀਂ ਚੱਲ ਰਿਹਾ",
-  nowArtistIdle: "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ ਗਾਣਾ ਚੁਣੋ",
+  nowTitleIdle: "ਕੋਈ ਗਾਣਾ ਨਹੀਂ ਚੱਲ ਰਿਹਾ", nowArtistIdle: "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ ਗਾਣਾ ਚੁਣੋ",
   loginDialogTitle: "ਈਮੇਲ ਅਤੇ OTP ਨਾਲ ਲੌਗਇਨ",
   loginDialogDesc: "ਆਪਣੇ Gmail ਇਨਬੌਕਸ ਵਿੱਚ 6-ਅੰਕਾਂ ਦਾ One-Time Password (OTP) ਮੰਗਵਾਉਣ ਲਈ ਈਮੇਲ ID ਭਰੋ।",
-  lblLoginEmail: "ਈਮੇਲ ID",
-  closeLoginStep1: "ਰੱਦ ਕਰੋ",
-  sendOtpBtn: "ਈਮੇਲ 'ਤੇ OTP ਭੇਜੋ",
-  lblOtpCode: "One-Time Password (ਈਮੇਲ ਤੋਂ 6 ਅੰਕ)",
-  otpCodeInput: "6-ਅੰਕਾਂ ਦਾ OTP ਭਰੋ",
-  changeEmailBtn: "ਈਮੇਲ ਬਦਲੋ",
-  resendOtpBtn: "OTP ਦੁਬਾਰਾ ਭੇਜੋ",
-  verifyOtpBtn: "ਵੈਰੀਫਾਈ ਅਤੇ ਲੌਗਇਨ",
+  lblLoginEmail: "ਈਮੇਲ ID", closeLoginStep1: "ਰੱਦ ਕਰੋ", sendOtpBtn: "ਈਮੇਲ 'ਤੇ OTP ਭੇਜੋ",
+  lblOtpCode: "One-Time Password (ਈਮੇਲ ਤੋਂ 6 ਅੰਕ)", otpCodeInput: "6-ਅੰਕਾਂ ਦਾ OTP ਭਰੋ",
+  changeEmailBtn: "ਈਮੇਲ ਬਦਲੋ", resendOtpBtn: "OTP ਦੁਬਾਰਾ ਭੇਜੋ", verifyOtpBtn: "ਵੈਰੀਫਾਈ ਅਤੇ ਲੌਗਇਨ",
   settingsTitle: "ਐਡਮਿਨ — YouTube API ਸੈਟਅੱਪ",
   settingsDesc: "ਸਿਰਫ਼ ਐਡਮਿਨ ਈਮੇਲ ਅਤੇ ਵੈਰੀਫਾਈਡ OTP ਨਾਲ ਲੌਗਇਨ ਹੋਣ 'ਤੇ ਦਿਖਦਾ ਹੈ। Google Cloud Console ਤੋਂ <b>YouTube Data API v3</b> ਦੀ key ਇੱਥੇ ਪੇਸਟ ਕਰੋ।",
-  lblApiKey: "YouTube Data API key",
-  apiKey: "API key ਪੇਸਟ ਕਰੋ",
-  settingsNote: "ਇਹ key ਸਿਰਫ਼ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਰਹਿੰਦੀ ਹੈ।",
-  closeSettings: "ਰੱਦ ਕਰੋ",
-  saveSettings: "ਸੇਵ ਅਤੇ ਗਾਣੇ ਲੋਡ ਕਰੋ"
+  lblApiKey: "YouTube Data API key", apiKey: "API key ਪੇਸਟ ਕਰੋ",
+  settingsNote: "ਇਹ key ਸਿਰਫ਼ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਰਹਿੰਦੀ ਹੈ।", closeSettings: "ਰੱਦ ਕਰੋ", saveSettings: "ਸੇਵ ਅਤੇ ਗਾਣੇ ਲੋਡ ਕਰੋ"
  },
  en: {
-  navNewRelease: "New Release",
-  navDonate: "💝 Donate",
-  navEarn: "Earn with us",
-  loginBtn: "✉ Email Login",
-  logoutBtn: "Logout",
-  settingsBtn: "⚙ API Settings",
+  navNewRelease: "New Release", navDonate: "💝 Donate", navEarn: "Earn with us",
+  loginBtn: "✉ Email Login", logoutBtn: "Logout", settingsBtn: "⚙ API Settings",
   heroEyebrow: "State-wise · Country-wise · Any Language",
   heroTitle: 'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
   heroDesc: "Search and play songs from any Indian state, any country worldwide, and any language — English, Punjabi, Hindi, Bengali, Malayalam, Tamil, Telugu, Chinese, or more.",
   startBtn: "▶ Start listening",
   searchPlaceholder: "Search any song, artist or language (English, Bengali, Malayalam, Chinese, Cheema)…",
-  searchBtn: "Search",
-  refreshBtn: "↻ Refresh",
-  tabLatest: "✨ Latest releases",
-  tabTop10: "🔥 Top 10",
-  tabTop20: "🏆 Top 20",
-  feedReady: "Music feed ready",
-  loadingFeed: "Loading music feed…",
-  noMatchingSongs: "No matching songs found.",
-  donateEyebrow: "Optional Support · No Requirement",
-  donateHeading: "💝 Support ASME Music (Donate)",
+  searchBtn: "Search", refreshBtn: "↻ Refresh",
+  tabLatest: "✨ Latest releases", tabTop10: "🔥 Top 10", tabTop20: "🏆 Top 20",
+  feedReady: "Music feed ready", loadingFeed: "Loading music feed…", noMatchingSongs: "No matching songs found.",
+  donateEyebrow: "Optional Support · No Requirement", donateHeading: "💝 Support ASME Music (Donate)",
   donateDescPa: "ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
   donateDescEn: "If anyone wants to donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
   donateQrHint: "Scan with UPI or Camera to Donate",
-  nrEyebrow: "Artist & Label Desk",
-  nrHeading: "🎶 New Release / Submit Song",
+  nrEyebrow: "Artist & Label Desk", nrHeading: "🎶 New Release / Submit Song",
   nrDesc: "Want to feature or release a song on ASME Music? Fill in the details below to prepare your WhatsApp request message.",
-  nrTitle: "Song Title *",
-  nrArtist: "Artist / Singer Name *",
-  nrLink: "YouTube / Audio Link (https://...)",
-  nrNotes: "Release date, promotion note or contact info...",
-  nrSubmitBtn: "Send New Release Request",
-  waEyebrow: "Direct WhatsApp Inquiry",
-  waHeading: "Scan QR for WhatsApp",
-  waDesc: "Scan the QR code with your phone camera or WhatsApp scanner for song submissions, promotions, and inquiries.",
-  waOpenChatBtn: "Open WhatsApp Chat",
-  earnHeading: "💸 Earn with ASME Music",
-  earnSub: "Music, creators & brand partnerships",
-  c1Title: "Promote your song",
-  c1Desc: "Get your new release featured in our promotion area. Submit your details for a paid promotion quote.",
-  c1Btn: "Submit a song",
-  c2Title: "Advertise with us",
-  c2Desc: "Promote your brand, event, studio, DJ service or music business to our visitors.",
-  c2Btn: "Request advertising",
-  c3Title: "Music accessories",
-  c3Desc: "A future affiliate shelf for headphones, speakers, microphones and creator gear.",
-  c3Btn: "View store info",
-  c4Title: "Music news & features",
-  c4Desc: "Discover artist interviews, release stories and original music coverage.",
-  c4Btn: "Pitch a story",
-  sponHeading: "Sponsored spotlight",
-  sponSub: "Advertising space",
+  nrTitle: "Song Title *", nrArtist: "Artist / Singer Name *", nrLink: "YouTube / Audio Link (https://...)",
+  nrNotes: "Release date, promotion note or contact info...", nrSubmitBtn: "Send New Release Request",
+  waEyebrow: "Direct WhatsApp Inquiry", waHeading: "Scan QR for WhatsApp",
+  waDesc: "Scan the QR code with your phone camera or WhatsApp scanner for song submissions, promotions, and inquiries.", waOpenChatBtn: "Open WhatsApp Chat",
+  earnHeading: "💸 Earn with ASME Music", earnSub: "Music, creators & brand partnerships",
+  c1Title: "Promote your song", c1Desc: "Get your new release featured in our promotion area. Submit your details for a paid promotion quote.", c1Btn: "Submit a song",
+  c2Title: "Advertise with us", c2Desc: "Promote your brand, event, studio, DJ service or music business to our visitors.", c2Btn: "Request advertising",
+  c3Title: "Music accessories", c3Desc: "A future affiliate shelf for headphones, speakers, microphones and creator gear.", c3Btn: "View store info",
+  c4Title: "Music news & features", c4Desc: "Discover artist interviews, release stories and original music coverage.", c4Btn: "Pitch a story",
+  sponHeading: "Sponsored spotlight", sponSub: "Advertising space",
   adPromiseBox: "<b>ASME Music Ad Promise</b><br>Our website advertisements stay in banner spaces. We will not insert our own audio/video ads during a song or pause playback for an ad. YouTube may independently show ads inside its embedded player.",
-  sponEyebrow: "Your brand can appear here",
-  sponTitle: "Reach music lovers on ASME Music",
-  sponDesc: "Sponsored banner placement is available after an advertising agreement. Ads on this website are static banners and will never pause a song.",
-  sponBtn: "Book a sponsored spot",
-  affHeading: "🎧 Creator & audio gear",
-  affSub: "Affiliate shop area",
+  sponEyebrow: "Your brand can appear here", sponTitle: "Reach music lovers on ASME Music",
+  sponDesc: "Sponsored banner placement is available after an advertising agreement. Ads on this website are static banners and will never pause a song.", sponBtn: "Book a sponsored spot",
+  affHeading: "🎧 Creator & audio gear", affSub: "Affiliate shop area",
   affDesc: "Affiliate product cards will be activated after approved affiliate links are added.",
-  bizHeading: "For artists & businesses",
-  bizSub: "Registration / enquiry",
+  bizHeading: "For artists & businesses", bizSub: "Registration / enquiry",
   bizDesc: "Use the enquiry form to contact ASME Music about song promotion, sponsored placements, artist features or partnerships.",
-  adminToolsBtn: "Admin tools",
-  leadNote: "Fill in your details. This demo saves the enquiry in this browser only.",
-  lblLeadName: "Name / Business",
-  lblLeadPhone: "Phone / WhatsApp",
-  lblLeadEmail: "Email",
-  lblLeadDetails: "Song / Website / Details",
-  leadSaveBtn: "Save enquiry",
-  adminModalTitle: "Admin tools",
-  adminModalSub: "Restricted to verified admin email session in this browser.",
+  adminToolsBtn: "Admin tools", leadNote: "Fill in your details. This demo saves the enquiry in this browser only.",
+  lblLeadName: "Name / Business", lblLeadPhone: "Phone / WhatsApp", lblLeadEmail: "Email",
+  lblLeadDetails: "Song / Website / Details", leadSaveBtn: "Save enquiry",
+  adminModalTitle: "Admin tools", adminModalSub: "Restricted to verified admin email session in this browser.",
   exportCsvBtn: "Export enquiries CSV",
   footerText: "ASME Music 🎵 · Music videos are played from YouTube. Donations are completely optional with no requirement.",
-  nowTitleIdle: "Nothing playing",
-  nowArtistIdle: "Choose a song to begin",
+  nowTitleIdle: "Nothing playing", nowArtistIdle: "Choose a song to begin",
   loginDialogTitle: "Login with Email & One-Time Password",
   loginDialogDesc: "Enter your Email ID to receive a 6-digit One-Time Password directly in your Gmail inbox.",
-  lblLoginEmail: "Email ID",
-  closeLoginStep1: "Cancel",
-  sendOtpBtn: "Send OTP to Email",
-  lblOtpCode: "One-Time Password (6 digits from email)",
-  otpCodeInput: "Enter 6-digit OTP",
-  changeEmailBtn: "Change Email",
-  resendOtpBtn: "Resend OTP",
-  verifyOtpBtn: "Verify & Login",
+  lblLoginEmail: "Email ID", closeLoginStep1: "Cancel", sendOtpBtn: "Send OTP to Email",
+  lblOtpCode: "One-Time Password (6 digits from email)", otpCodeInput: "Enter 6-digit OTP",
+  changeEmailBtn: "Change Email", resendOtpBtn: "Resend OTP", verifyOtpBtn: "Verify & Login",
   settingsTitle: "Admin — YouTube API setup",
   settingsDesc: "Visible only when logged in with the admin email and verified OTP. Create an API key in Google Cloud Console, enable <b>YouTube Data API v3</b>, then paste the key below.",
-  lblApiKey: "YouTube Data API key",
-  apiKey: "Paste API key",
-  settingsNote: "The key is saved only in this browser.",
-  closeSettings: "Cancel",
-  saveSettings: "Save & load music"
+  lblApiKey: "YouTube Data API key", apiKey: "Paste API key",
+  settingsNote: "The key is saved only in this browser.", closeSettings: "Cancel", saveSettings: "Save & load music"
  }
 };
 
@@ -507,53 +443,45 @@ const STATE_CONFIG = {
 };
 
 const LANG_AUDIO_MAP = {
- all: '',
- Punjabi: 'pa',
- Hindi: 'hi',
- English: 'en',
- Bengali: 'bn',
- Malayalam: 'ml',
- Tamil: 'ta',
- Telugu: 'te',
- Kannada: 'kn',
- Marathi: 'mr',
- Haryanvi: 'hi',
- Chinese: 'zh',
- Korean: 'ko'
+ all: '', Punjabi: 'pa', Hindi: 'hi', English: 'en', Bengali: 'bn', Malayalam: 'ml',
+ Tamil: 'ta', Telugu: 'te', Kannada: 'kn', Marathi: 'mr', Haryanvi: 'hi', Chinese: 'zh', Korean: 'ko'
 };
 
-let uiLang = (localStorage.getItem(UI_LANG_STORAGE_KEY) === 'en') ? 'en' : 'pa';
+function safeStorageGet(key){
+ try{ return window.localStorage.getItem(key); }catch(e){ return null; }
+}
+function safeStorageSet(key, val){
+ try{ window.localStorage.setItem(key, val); }catch(e){}
+}
+function safeStorageRemove(key){
+ try{ window.localStorage.removeItem(key); }catch(e){}
+}
+
+let uiLang = (safeStorageGet(UI_LANG_STORAGE_KEY) === 'en') ? 'en' : 'pa';
 
 function loadSavedSession(){
  try{
-  const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+  const raw = safeStorageGet(SESSION_STORAGE_KEY);
   if(!raw) return null;
   const parsed = JSON.parse(raw);
   if(parsed && parsed.otpVerified === true && typeof parsed.email === "string" && parsed.email.trim()){
    return { email: parsed.email.trim().toLowerCase(), otpVerified: true };
   }
   return null;
- }catch(e){
-  return null;
- }
+ }catch(e){ return null; }
 }
 
 function saveSession(sess){
- try{
-  if(sess && sess.otpVerified && sess.email){
-   localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
-    email: String(sess.email).trim().toLowerCase(),
-    otpVerified: true
-   }));
-  }else{
-   localStorage.removeItem(SESSION_STORAGE_KEY);
-  }
- }catch(e){}
+ if(sess && sess.otpVerified && sess.email){
+  safeStorageSet(SESSION_STORAGE_KEY, JSON.stringify({ email: String(sess.email).trim().toLowerCase(), otpVerified: true }));
+ }else{
+  safeStorageRemove(SESSION_STORAGE_KEY);
+ }
 }
 
 let session = loadSavedSession();
 let pendingEmail = "";
-let apiKey = localStorage.getItem('asmeMusicApiKey') || '';
+let apiKey = safeStorageGet('asmeMusicApiKey') || '';
 let tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, autoPlay=true, player=null, ready=false, isScrubbing=false, seekTimer=null, searchDebounce=null;
 window.latestSongs = [];
 window.topSongs = [];
@@ -561,71 +489,67 @@ const CACHE_TTL=6*60*60*1000;
 const $=id=>document.getElementById(id);
 
 function applyUiLanguage(lang){
- uiLang = (lang === 'en') ? 'en' : 'pa';
- try{ localStorage.setItem(UI_LANG_STORAGE_KEY, uiLang); }catch(e){}
- document.documentElement.lang = uiLang;
+ try{
+  uiLang = (lang === 'en') ? 'en' : 'pa';
+  safeStorageSet(UI_LANG_STORAGE_KEY, uiLang);
+  document.documentElement.lang = uiLang;
 
- $('uiLangPa').classList.toggle('active', uiLang === 'pa');
- $('uiLangEn').classList.toggle('active', uiLang === 'en');
+  $('uiLangPa').classList.toggle('active', uiLang === 'pa');
+  $('uiLangEn').classList.toggle('active', uiLang === 'en');
 
- const t = I18N[uiLang];
- const textIds = [
-  'navNewRelease','navDonate','navEarn','loginBtn','logoutBtn','settingsBtn',
-  'heroEyebrow','heroDesc','startBtn','searchBtn','refreshBtn',
-  'tabLatest','tabTop10','tabTop20',
-  'donateEyebrow','donateHeading','donateDescPa','donateDescEn','donateQrHint',
-  'nrEyebrow','nrHeading','nrDesc','nrSubmitBtn',
-  'waEyebrow','waHeading','waDesc','waOpenChatBtn',
-  'earnHeading','earnSub',
-  'c1Title','c1Desc','c1Btn','c2Title','c2Desc','c2Btn',
-  'c3Title','c3Desc','c3Btn','c4Title','c4Desc','c4Btn',
-  'sponHeading','sponSub','sponEyebrow','sponTitle','sponDesc','sponBtn',
-  'affHeading','affSub','affDesc','bizHeading','bizSub','bizDesc',
-  'adminToolsBtn','leadNote','lblLeadName','lblLeadPhone','lblLeadEmail','lblLeadDetails','leadSaveBtn',
-  'adminModalTitle','adminModalSub','exportCsvBtn','footerText',
-  'loginDialogTitle','loginDialogDesc','lblLoginEmail','closeLoginStep1','sendOtpBtn',
-  'lblOtpCode','changeEmailBtn','resendOtpBtn','verifyOtpBtn',
-  'settingsTitle','lblApiKey','settingsNote','closeSettings','saveSettings'
- ];
- textIds.forEach(id=>{
-  if($(id) && t[id] !== undefined) $(id).textContent = t[id];
- });
+  const t = I18N[uiLang];
+  const textIds = [
+   'navNewRelease','navDonate','navEarn','loginBtn','logoutBtn','settingsBtn',
+   'heroEyebrow','heroDesc','startBtn','searchBtn','refreshBtn',
+   'tabLatest','tabTop10','tabTop20',
+   'donateEyebrow','donateHeading','donateDescPa','donateDescEn','donateQrHint',
+   'nrEyebrow','nrHeading','nrDesc','nrSubmitBtn',
+   'waEyebrow','waHeading','waDesc','waOpenChatBtn',
+   'earnHeading','earnSub',
+   'c1Title','c1Desc','c1Btn','c2Title','c2Desc','c2Btn',
+   'c3Title','c3Desc','c3Btn','c4Title','c4Desc','c4Btn',
+   'sponHeading','sponSub','sponEyebrow','sponTitle','sponDesc','sponBtn',
+   'affHeading','affSub','affDesc','bizHeading','bizSub','bizDesc',
+   'adminToolsBtn','leadNote','lblLeadName','lblLeadPhone','lblLeadEmail','lblLeadDetails','leadSaveBtn',
+   'adminModalTitle','adminModalSub','exportCsvBtn','footerText',
+   'loginDialogTitle','loginDialogDesc','lblLoginEmail','closeLoginStep1','sendOtpBtn',
+   'lblOtpCode','changeEmailBtn','resendOtpBtn','verifyOtpBtn',
+   'settingsTitle','lblApiKey','settingsNote','closeSettings','saveSettings'
+  ];
+  textIds.forEach(id=>{ if($(id) && t[id] !== undefined) $(id).textContent = t[id]; });
 
- if($('heroTitle')) $('heroTitle').innerHTML = t.heroTitle;
- if($('adPromiseBox')) $('adPromiseBox').innerHTML = t.adPromiseBox;
- if($('settingsDesc')) $('settingsDesc').innerHTML = t.settingsDesc;
- if($('searchBox')) $('searchBox').placeholder = t.searchPlaceholder;
- if($('nrTitle')) $('nrTitle').placeholder = t.nrTitle;
- if($('nrArtist')) $('nrArtist').placeholder = t.nrArtist;
- if($('nrLink')) $('nrLink').placeholder = t.nrLink;
- if($('nrNotes')) $('nrNotes').placeholder = t.nrNotes;
- if($('otpCodeInput')) $('otpCodeInput').placeholder = t.otpCodeInput;
- if($('apiKey')) $('apiKey').placeholder = t.apiKey;
+  if($('heroTitle')) $('heroTitle').innerHTML = t.heroTitle;
+  if($('adPromiseBox')) $('adPromiseBox').innerHTML = t.adPromiseBox;
+  if($('settingsDesc')) $('settingsDesc').innerHTML = t.settingsDesc;
+  if($('searchBox')) $('searchBox').placeholder = t.searchPlaceholder;
+  if($('nrTitle')) $('nrTitle').placeholder = t.nrTitle;
+  if($('nrArtist')) $('nrArtist').placeholder = t.nrArtist;
+  if($('nrLink')) $('nrLink').placeholder = t.nrLink;
+  if($('nrNotes')) $('nrNotes').placeholder = t.nrNotes;
+  if($('otpCodeInput')) $('otpCodeInput').placeholder = t.otpCodeInput;
+  if($('apiKey')) $('apiKey').placeholder = t.apiKey;
 
- document.querySelectorAll('#language option, #stateFilter option, #countryFilter option').forEach(opt=>{
-  const label = opt.getAttribute(uiLang === 'en' ? 'data-en' : 'data-pa');
-  if(label) opt.textContent = label;
- });
+  document.querySelectorAll('#language option, #stateFilter option, #countryFilter option').forEach(opt=>{
+   const label = opt.getAttribute(uiLang === 'en' ? 'data-en' : 'data-pa');
+   if(label) opt.textContent = label;
+  });
 
- if(!player){
-  $('nowTitle').textContent = t.nowTitleIdle;
-  $('nowArtist').textContent = t.nowArtistIdle;
+  if(!player){
+   $('nowTitle').textContent = t.nowTitleIdle;
+   $('nowArtist').textContent = t.nowArtistIdle;
+  }
+  $('autoBtn').textContent = (uiLang === 'pa' ? 'ਆਟੋ: ' : 'Auto: ') + (autoPlay ? (uiLang === 'pa' ? 'ਚਾਲੂ' : 'ON') : (uiLang === 'pa' ? 'ਬੰਦ' : 'OFF'));
+
+  syncAuthUI();
+  render();
+ }catch(e){
+  console.error('UI language error:', e);
  }
- $('autoBtn').textContent = (uiLang === 'pa' ? 'ਆਟੋ: ' : 'Auto: ') + (autoPlay ? (uiLang === 'pa' ? 'ਚਾਲੂ' : 'ON') : (uiLang === 'pa' ? 'ਬੰਦ' : 'OFF'));
-
- syncAuthUI();
- render();
 }
 
 function isAdmin(){
  const target = (ADMIN_EMAIL || '').trim().toLowerCase();
- return Boolean(
-  session &&
-  session.otpVerified === true &&
-  session.email &&
-  target &&
-  session.email === target
- );
+ return Boolean(session && session.otpVerified === true && session.email && target && session.email === target);
 }
 
 function syncAuthUI(){
@@ -641,16 +565,10 @@ function syncAuthUI(){
   $('userStatusBadge').style.display = 'none';
   $('userStatusBadge').innerHTML = '';
  }
-
  $('settingsBtn').style.display = admin ? 'inline-block' : 'none';
  $('adminToolsRow').style.display = admin ? 'flex' : 'none';
-
- if(!admin && $('settings').open){
-  $('settings').close();
- }
- if(!admin){
-  $('adminModal').style.display = 'none';
- }
+ if(!admin && $('settings').open) $('settings').close();
+ if(!admin) $('adminModal').style.display = 'none';
 }
 
 async function callOtpScript(payload){
@@ -666,13 +584,11 @@ async function callOtpScript(payload){
 }
 
 async function requestOtpViaGmail(email){
- const sendBtn = $('sendOtpBtn');
- const resendBtn = $('resendOtpBtn');
+ const sendBtn = $('sendOtpBtn'), resendBtn = $('resendOtpBtn');
  if(sendBtn) sendBtn.disabled = true;
  if(resendBtn) resendBtn.disabled = true;
  $('emailStepError').textContent = '';
  $('otpErrorMsg').textContent = '';
-
  try{
   const data = await callOtpScript({ action: 'send_otp', email });
   if(!data || !data.ok){
@@ -681,7 +597,6 @@ async function requestOtpViaGmail(email){
    else $('emailStepError').textContent = msg;
    return;
   }
-
   pendingEmail = email;
   $('otpCodeInput').value = '';
   $('otpErrorMsg').textContent = '';
@@ -718,15 +633,11 @@ function parseDurationSec(iso){
  if(!m)return 0;
  return (Number(m[1]||0)*3600)+(Number(m[2]||0)*60)+Number(m[3]||0);
 }
-
 function fmtSec(sec){
  if(!Number.isFinite(sec)||sec<0)return '00:00';
- const t=Math.floor(sec);
- const m=Math.floor(t/60);
- const s=t%60;
+ const t=Math.floor(sec), m=Math.floor(t/60), s=t%60;
  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
-
 function isValidSong(v, isSearchMode=false){
  const title=(v.snippet?.title||'').toLowerCase();
  const tags=(v.snippet?.tags||[]).join(' ').toLowerCase();
@@ -736,7 +647,6 @@ function isValidSong(v, isSearchMode=false){
  if(title.includes('#shorts') || title.includes('whatsapp status'))return false;
  return true;
 }
-
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function formatViews(n){n=Number(n)||0;return n>=1e7?(n/1e7).toFixed(1)+'Cr views':n>=1e5?(n/1e5).toFixed(1)+'L views':n.toLocaleString()+' views';}
 
@@ -746,28 +656,23 @@ function getFilterSignature(){
  const la = ($('language') && $('language').value) || 'all';
  return st + '__' + co + '__' + la;
 }
-
 function cacheKey(){return 'asmeMusicCacheV3_' + getFilterSignature();}
 function searchCacheKey(q){return 'asmeMusicSearchV2_' + getFilterSignature() + '_' + q.toLowerCase();}
 
 function readSearchCache(q){
  try{
-  const raw=localStorage.getItem(searchCacheKey(q));
+  const raw=safeStorageGet(searchCacheKey(q));
   if(!raw)return null;
   const parsed=JSON.parse(raw);
   return Array.isArray(parsed && parsed.items)?parsed.items:null;
  }catch(e){return null;}
 }
-
 function writeSearchCache(q,items){
- try{
-  localStorage.setItem(searchCacheKey(q),JSON.stringify({items,ts:Date.now()}));
- }catch(e){}
+ safeStorageSet(searchCacheKey(q),JSON.stringify({items,ts:Date.now()}));
 }
-
 function readCache(allowExpired=false){
  try{
-  const raw=localStorage.getItem(cacheKey());
+  const raw=safeStorageGet(cacheKey());
   if(!raw)return null;
   const data=JSON.parse(raw);
   if(!data || !Array.isArray(data.all) || !data.all.length)return null;
@@ -775,9 +680,8 @@ function readCache(allowExpired=false){
   return data;
  }catch(e){return null;}
 }
-
 function writeCache(payload){
- try{localStorage.setItem(cacheKey(),JSON.stringify({...payload,ts:Date.now()}));}catch(e){}
+ safeStorageSet(cacheKey(),JSON.stringify({...payload,ts:Date.now()}));
 }
 
 function applyFeedData(data,fromCache){
@@ -808,11 +712,8 @@ function buildFeedQuery(){
  const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
  const la = ($('language') && $('language').value) || 'all';
  const parts = [];
-
  if(la !== 'all') parts.push(la + ' song');
- if(st !== 'all' && STATE_CONFIG[st] && STATE_CONFIG[st].queryHint){
-  if(la === 'all') parts.push(STATE_CONFIG[st].queryHint);
- }
+ else if(st !== 'all' && STATE_CONFIG[st] && STATE_CONFIG[st].queryHint) parts.push(STATE_CONFIG[st].queryHint);
  if(!parts.length){
   if(co === 'KR') parts.push('K-pop Korean song');
   else if(co === 'CN') parts.push('Chinese song');
@@ -824,28 +725,21 @@ function buildFeedQuery(){
 }
 
 async function fetchFeed(forceRefresh=false){
- const freshCached=readCache(false);
- if(!forceRefresh && freshCached){
-  applyFeedData(freshCached,true);
-  return;
- }
+ try{
+  const freshCached=readCache(false);
+  if(!forceRefresh && freshCached){ applyFeedData(freshCached,true); return; }
+  const anyCached=readCache(true);
 
- const anyCached=readCache(true);
-
- if(!apiKey){
-  if(anyCached){
-   applyFeedData(anyCached,true);
+  if(!apiKey){
+   if(anyCached){ applyFeedData(anyCached,true); return; }
+   $('updated').textContent = uiLang==='pa' ? 'YouTube API key ਸੈੱਟ ਨਹੀਂ ਹੈ' : 'YouTube API key not configured yet';
+   $('songGrid').innerHTML='<div class="empty">'+(uiLang==='pa'
+    ? (isAdmin() ? 'ਅਜੇ ਕੋਈ ਸੇਵ ਗਾਣੇ ਨਹੀਂ ਹਨ। ਉੱਪਰ <b>⚙ API ਸੈਟਿੰਗਜ਼</b> \'ਤੇ ਕਲਿੱਕ ਕਰਕੇ YouTube Data API v3 key ਪਾਓ।' : 'ਅਜੇ ਕੋਈ ਸੇਵ ਗਾਣੇ ਨਹੀਂ ਹਨ। ਐਡਮਿਨ ਈਮੇਲ ਅਤੇ Gmail OTP ਨਾਲ ਲੌਗਇਨ ਕਰਕੇ API key ਸੈੱਟ ਕਰੋ।')
+    : (isAdmin() ? 'No cached songs available yet. Click <b>⚙ API Settings</b> at the top to add your YouTube Data API v3 key.' : 'No cached songs available yet. Log in with the admin email & Gmail OTP to configure the YouTube API key.'))+'</div>';
    return;
   }
-  $('updated').textContent = uiLang==='pa' ? 'YouTube API key ਸੈੱਟ ਨਹੀਂ ਹੈ' : 'YouTube API key not configured yet';
-  $('songGrid').innerHTML='<div class="empty">'+(uiLang==='pa'
-   ? (isAdmin() ? 'ਅਜੇ ਕੋਈ ਸੇਵ ਗਾਣੇ ਨਹੀਂ ਹਨ। ਉੱਪਰ <b>⚙ API ਸੈਟਿੰਗਜ਼</b> \'ਤੇ ਕਲਿੱਕ ਕਰਕੇ YouTube Data API v3 key ਪਾਓ।' : 'ਅਜੇ ਕੋਈ ਸੇਵ ਗਾਣੇ ਨਹੀਂ ਹਨ। ਐਡਮਿਨ ਈਮੇਲ ਅਤੇ Gmail OTP ਨਾਲ ਲੌਗਇਨ ਕਰਕੇ API key ਸੈੱਟ ਕਰੋ।')
-   : (isAdmin() ? 'No cached songs available yet. Click <b>⚙ API Settings</b> at the top to add your YouTube Data API v3 key.' : 'No cached songs available yet. Log in with the admin email & Gmail OTP to configure the YouTube API key.'))+'</div>';
-  return;
- }
 
- $('updated').textContent = uiLang==='pa' ? 'ਗਾਣੇ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…' : 'Loading songs…';
- try{
+  $('updated').textContent = uiLang==='pa' ? 'ਗਾਣੇ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…' : 'Loading songs…';
   const st = ($('stateFilter') && $('stateFilter').value) || 'all';
   const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
   const la = ($('language') && $('language').value) || 'all';
@@ -853,16 +747,7 @@ async function fetchFeed(forceRefresh=false){
   const regionCode = co === 'GLOBAL' ? '' : co;
   const q = buildFeedQuery();
 
-  const baseParams={
-   part:'snippet',
-   type:'video',
-   videoCategoryId:'10',
-   regionCode,
-   relevanceLanguage: audioLang,
-   maxResults:'20',
-   q
-  };
-
+  const baseParams={ part:'snippet', type:'video', videoCategoryId:'10', regionCode, relevanceLanguage: audioLang, maxResults:'20', q };
   const [latestRes, topLatestRes]=await Promise.all([
    yt('search',{...baseParams,order:'date'}),
    yt('search',{...baseParams,order:'viewCount'})
@@ -877,15 +762,11 @@ async function fetchFeed(forceRefresh=false){
    items.push(...(details.items||[]));
   }
 
-  let valid=items.filter(v=>isValidSong(v,false)).map(v=>({
-   id:v.id,
-   title:v.snippet.title,
-   channel:v.snippet.channelTitle,
-   date:v.snippet.publishedAt,
-   views:Number((v.statistics&&v.statistics.viewCount)||0),
+  const valid=items.filter(v=>isValidSong(v,false)).map(v=>({
+   id:v.id, title:v.snippet.title, channel:v.snippet.channelTitle,
+   date:v.snippet.publishedAt, views:Number((v.statistics&&v.statistics.viewCount)||0),
    thumb:v.snippet.thumbnails.medium?.url||v.snippet.thumbnails.default?.url||''
   }));
-
   if(!valid.length)throw new Error('No songs matched after filtering Shorts. Click Refresh.');
 
   const latestIds=new Set((latestRes.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean));
@@ -897,6 +778,7 @@ async function fetchFeed(forceRefresh=false){
   writeCache(payload);
   applyFeedData(payload,false);
  }catch(e){
+  const anyCached=readCache(true);
   if(anyCached){
    applyFeedData(anyCached,true);
    $('updated').textContent = (uiLang==='pa' ? 'API ਨੋਟਿਸ · ਸੇਵ ਕੀਤੇ ਗਾਣੇ ਦਿਖ ਰਹੇ ਹਨ (' : 'API notice · showing saved songs (')+e.message+')';
@@ -911,11 +793,7 @@ function getLocalMatches(q){
  const lower=(q||'').trim().toLowerCase();
  const pool=[...(window.latestSongs||[]),...(window.topSongs||[]),...songs];
  const seen=new Set();
- const unique=pool.filter(s=>{
-  if(!s||!s.id||seen.has(s.id))return false;
-  seen.add(s.id);
-  return true;
- });
+ const unique=pool.filter(s=>{ if(!s||!s.id||seen.has(s.id))return false; seen.add(s.id); return true; });
  if(!lower)return unique;
  return unique.filter(s=>(s.title+' '+s.channel).toLowerCase().includes(lower));
 }
@@ -923,11 +801,7 @@ function getLocalMatches(q){
 async function performSearch(rawQuery){
  const q=(rawQuery||'').trim();
  activeQuery=q;
- if(!q){
-  searchResults=[];
-  render();
-  return;
- }
+ if(!q){ searchResults=[]; render(); return; }
 
  const localMatches=getLocalMatches(q);
  const cachedSearch=readSearchCache(q) || [];
@@ -937,9 +811,7 @@ async function performSearch(rawQuery){
   [...cachedSearch,...localMatches].forEach(item=>{if(item && item.id && !merged.has(item.id))merged.set(item.id,item);});
   searchResults=Array.from(merged.values());
   render();
-  $('updated').textContent = uiLang==='pa'
-   ? 'ਸੇਵ ਕੀਤੀ ਲਿਸਟ ਵਿੱਚੋਂ '+searchResults.length+' ਗਾਣੇ ਮਿਲੇ।'
-   : 'Showing '+searchResults.length+' matching songs from saved list.';
+  $('updated').textContent = uiLang==='pa' ? 'ਸੇਵ ਕੀਤੀ ਲਿਸਟ ਵਿੱਚੋਂ '+searchResults.length+' ਗਾਣੇ ਮਿਲੇ।' : 'Showing '+searchResults.length+' matching songs from saved list.';
   return;
  }
 
@@ -948,28 +820,15 @@ async function performSearch(rawQuery){
  const la = ($('language') && $('language').value) || 'all';
  const audioLang = LANG_AUDIO_MAP[la] || '';
  const regionCode = co === 'GLOBAL' ? '' : co;
-
  $('updated').textContent = uiLang==='pa' ? '"'+q+'" ਲਈ ਸਰਚ ਹੋ ਰਿਹਾ ਹੈ…' : 'Searching YouTube for "'+q+'"…';
 
  try{
   const queryParts = [q];
-  if(la !== 'all' && !q.toLowerCase().includes(la.toLowerCase())){
-   queryParts.push(la);
-  }else if(st !== 'all' && STATE_CONFIG[st] && STATE_CONFIG[st].defaultLang && !q.toLowerCase().includes(STATE_CONFIG[st].defaultLang.toLowerCase())){
-   queryParts.push(STATE_CONFIG[st].defaultLang);
-  }
+  if(la !== 'all' && !q.toLowerCase().includes(la.toLowerCase())) queryParts.push(la);
+  else if(st !== 'all' && STATE_CONFIG[st] && STATE_CONFIG[st].defaultLang && !q.toLowerCase().includes(STATE_CONFIG[st].defaultLang.toLowerCase())) queryParts.push(STATE_CONFIG[st].defaultLang);
   queryParts.push('song -shorts -status');
 
-  const res = await yt('search',{
-   part: 'snippet',
-   type: 'video',
-   videoCategoryId: '10',
-   regionCode,
-   relevanceLanguage: audioLang,
-   maxResults: '20',
-   q: queryParts.join(' ')
-  });
-
+  const res = await yt('search',{ part:'snippet', type:'video', videoCategoryId:'10', regionCode, relevanceLanguage:audioLang, maxResults:'20', q:queryParts.join(' ') });
   const ids=[...new Set((res.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean))];
   let fetched=[];
   if(ids.length){
@@ -980,43 +839,26 @@ async function performSearch(rawQuery){
     details.push(...(det.items||[]));
    }
    fetched=details.filter(v=>isValidSong(v,true)).map(v=>({
-    id:v.id,
-    title:v.snippet.title,
-    channel:v.snippet.channelTitle,
-    date:v.snippet.publishedAt,
-    views:Number((v.statistics&&v.statistics.viewCount)||0),
+    id:v.id, title:v.snippet.title, channel:v.snippet.channelTitle,
+    date:v.snippet.publishedAt, views:Number((v.statistics&&v.statistics.viewCount)||0),
     thumb:v.snippet.thumbnails.medium?.url||v.snippet.thumbnails.default?.url||''
    }));
   }
 
   const combinedMap=new Map();
-  [...fetched,...cachedSearch,...localMatches].forEach(item=>{
-   if(item && item.id && !combinedMap.has(item.id)){
-    combinedMap.set(item.id,item);
-   }
-  });
+  [...fetched,...cachedSearch,...localMatches].forEach(item=>{ if(item && item.id && !combinedMap.has(item.id)) combinedMap.set(item.id,item); });
   searchResults=Array.from(combinedMap.values());
-  if(searchResults.length){
-   writeSearchCache(q,searchResults);
-  }
+  if(searchResults.length) writeSearchCache(q,searchResults);
   render();
-  $('updated').textContent = uiLang==='pa'
-   ? '"'+q+'" ਲਈ '+searchResults.length+' ਗਾਣੇ ਮਿਲੇ'
-   : 'Found '+searchResults.length+' matching songs for "'+q+'"';
+  $('updated').textContent = uiLang==='pa' ? '"'+q+'" ਲਈ '+searchResults.length+' ਗਾਣੇ ਮਿਲੇ' : 'Found '+searchResults.length+' matching songs for "'+q+'"';
  }catch(e){
   const fallbackMap=new Map();
-  [...cachedSearch,...localMatches].forEach(item=>{
-   if(item && item.id && !fallbackMap.has(item.id)){
-    fallbackMap.set(item.id,item);
-   }
-  });
+  [...cachedSearch,...localMatches].forEach(item=>{ if(item && item.id && !fallbackMap.has(item.id)) fallbackMap.set(item.id,item); });
   searchResults=Array.from(fallbackMap.values());
   render();
   const isQuota=String(e.message||'').toLowerCase().includes('quota');
   $('updated').textContent = isQuota
-   ? (uiLang==='pa'
-      ? 'YouTube Search ਕੋਟਾ ਪੂਰਾ ਹੋ ਗਿਆ · '+searchResults.length+' ਸੇਵ ਗਾਣੇ ਦਿਖ ਰਹੇ ਹਨ।'
-      : 'Daily YouTube Search quota full · showing '+searchResults.length+' saved songs.')
+   ? (uiLang==='pa' ? 'YouTube Search ਕੋਟਾ ਪੂਰਾ ਹੋ ਗਿਆ · '+searchResults.length+' ਸੇਵ ਗਾਣੇ ਦਿਖ ਰਹੇ ਹਨ।' : 'Daily YouTube Search quota full · showing '+searchResults.length+' saved songs.')
    : (uiLang==='pa' ? searchResults.length+' ਸੇਵ ਗਾਣੇ ਦਿਖ ਰਹੇ ਹਨ ('+e.message+')' : 'Showing '+searchResults.length+' saved songs ('+e.message+')');
  }
 }
@@ -1025,14 +867,12 @@ function currentList(){
  if(activeQuery)return searchResults||[];
  return tab==='latest'?(window.latestSongs||[]):(window.topSongs||[]);
 }
-
 function getSelectedLabel(selectId, fallbackPa, fallbackEn){
  const sel = $(selectId);
  const opt = sel && sel.options[sel.selectedIndex];
  if(!opt) return uiLang==='en' ? fallbackEn : fallbackPa;
  return opt.getAttribute(uiLang==='en' ? 'data-en' : 'data-pa') || (uiLang==='en' ? fallbackEn : fallbackPa);
 }
-
 function render(){
  const list=currentList();
  const t=I18N[uiLang];
@@ -1042,16 +882,12 @@ function render(){
  const countryLabel = getSelectedLabel('countryFilter', 'ਭਾਰਤ', 'India');
 
  if(activeQuery){
-  $('sectionTitle').textContent = uiLang==='pa'
-   ? '"'+activeQuery+'" ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਗਾਣੇ ('+list.length+')'
-   : 'Songs matching "'+activeQuery+'" ('+list.length+')';
+  $('sectionTitle').textContent = uiLang==='pa' ? '"'+activeQuery+'" ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਗਾਣੇ ('+list.length+')' : 'Songs matching "'+activeQuery+'" ('+list.length+')';
  }else{
   const scope = stateVal !== 'all' ? (stateLabel + ' · ' + langLabel) : (countryLabel + ' · ' + langLabel);
-  if(uiLang==='pa'){
-   $('sectionTitle').textContent = tab==='latest' ? 'ਨਵੇਂ ਗਾਣੇ ('+scope+')' : tab==='top10' ? 'ਟਾਪ 10 ਗਾਣੇ ('+scope+')' : 'ਟਾਪ 20 ਗਾਣੇ ('+scope+')';
-  }else{
-   $('sectionTitle').textContent = tab==='latest' ? 'Latest songs ('+scope+')' : tab==='top10' ? 'Top 10 songs ('+scope+')' : 'Top 20 songs ('+scope+')';
-  }
+  $('sectionTitle').textContent = uiLang==='pa'
+   ? (tab==='latest' ? 'ਨਵੇਂ ਗਾਣੇ ('+scope+')' : tab==='top10' ? 'ਟਾਪ 10 ਗਾਣੇ ('+scope+')' : 'ਟਾਪ 20 ਗਾਣੇ ('+scope+')')
+   : (tab==='latest' ? 'Latest songs ('+scope+')' : tab==='top10' ? 'Top 10 songs ('+scope+')' : 'Top 20 songs ('+scope+')');
  }
 
  const shown=activeQuery?list:(tab==='top10'?list.slice(0,10):tab==='top20'?list.slice(0,20):list);
@@ -1060,40 +896,26 @@ function render(){
 }
 
 function setQueue(){
- if(activeQuery){
-  queue=[...(searchResults||[])];
-  return;
- }
+ if(activeQuery){ queue=[...(searchResults||[])]; return; }
  queue=currentList().slice(0,tab==='top10'?10:20);
 }
-
 function playSong(id){
  setQueue();
  let idx=queue.findIndex(s=>s.id===id);
- if(idx<0){
-  const pool=[...(searchResults||[]),...songs];
-  queue=pool;
-  idx=queue.findIndex(s=>s.id===id);
- }
+ if(idx<0){ const pool=[...(searchResults||[]),...songs]; queue=pool; idx=queue.findIndex(s=>s.id===id); }
  current=idx;
  loadCurrent(true);
 }
-
 function startSeekTracker(){
  clearInterval(seekTimer);
  seekTimer=setInterval(()=>{
   if(!player||!ready||isScrubbing||typeof player.getCurrentTime!=='function')return;
-  const cur=Number(player.getCurrentTime()||0);
-  const dur=Number(player.getDuration()||0);
-  if(dur>0){
-   $('seekLine').max=Math.floor(dur);
-   $('durTimeLbl').textContent=fmtSec(dur);
-  }
+  const cur=Number(player.getCurrentTime()||0), dur=Number(player.getDuration()||0);
+  if(dur>0){ $('seekLine').max=Math.floor(dur); $('durTimeLbl').textContent=fmtSec(dur); }
   $('seekLine').value=Math.floor(cur);
   $('curTimeLbl').textContent=fmtSec(cur);
  },500);
 }
-
 function loadCurrent(start){
  const s=queue[current];if(!s)return;
  $('nowThumb').src=s.thumb;$('nowTitle').textContent=s.title;$('nowArtist').textContent=s.channel;
@@ -1112,8 +934,7 @@ function loadCurrent(start){
        const dur=Number(player.getDuration()||0);
        if(dur>0){$('seekLine').max=Math.floor(dur);$('durTimeLbl').textContent=fmtSec(dur);}
        startSeekTracker();
-      }
-      else if(e.data===YT.PlayerState.PAUSED){$('playBtn').textContent='▶';}
+      }else if(e.data===YT.PlayerState.PAUSED){$('playBtn').textContent='▶';}
       else if(e.data===YT.PlayerState.ENDED){$('playBtn').textContent='▶';if(autoPlay)next();}
      }
     }
@@ -1127,8 +948,7 @@ function loadCurrent(start){
 }
 function seekBy(sec){
  if(!player || !ready || typeof player.getCurrentTime!=='function')return;
- const cur=Number(player.getCurrentTime()||0);
- const dur=Number(player.getDuration()||0);
+ const cur=Number(player.getCurrentTime()||0), dur=Number(player.getDuration()||0);
  const target=Math.max(0, dur?Math.min(dur-1,cur+sec):cur+sec);
  player.seekTo(target,true);
  $('seekLine').value=Math.floor(target);
@@ -1139,7 +959,6 @@ function prev(){if(!queue.length)return;current=(current-1+queue.length)%queue.l
 
 $('uiLangPa').onclick = () => applyUiLanguage('pa');
 $('uiLangEn').onclick = () => applyUiLanguage('en');
-
 $('loginBtn').onclick=openLoginModal;
 $('closeLoginStep1').onclick=()=>$('loginDialog').close();
 
@@ -1149,173 +968,93 @@ $('emailStepForm').addEventListener('submit',async e=>{
  if(!email)return;
  await requestOtpViaGmail(email);
 });
-
 $('changeEmailBtn').onclick=()=>{
- pendingEmail = '';
- $('otpCodeInput').value = '';
- $('otpErrorMsg').textContent = '';
- $('emailStepError').textContent = '';
- $('otpStepForm').style.display = 'none';
- $('emailStepForm').style.display = 'block';
- $('loginEmailInput').focus();
+ pendingEmail = ''; $('otpCodeInput').value = ''; $('otpErrorMsg').textContent = ''; $('emailStepError').textContent = '';
+ $('otpStepForm').style.display = 'none'; $('emailStepForm').style.display = 'block'; $('loginEmailInput').focus();
 };
-
-$('resendOtpBtn').onclick=async()=>{
- if(!pendingEmail)return;
- await requestOtpViaGmail(pendingEmail);
-};
-
+$('resendOtpBtn').onclick=async()=>{ if(pendingEmail) await requestOtpViaGmail(pendingEmail); };
 $('otpStepForm').addEventListener('submit',async e=>{
  e.preventDefault();
  $('otpErrorMsg').textContent = '';
- if(!pendingEmail){
-  $('otpErrorMsg').textContent = 'Please enter your email and request an OTP first.';
-  return;
- }
+ if(!pendingEmail){ $('otpErrorMsg').textContent = 'Please enter your email and request an OTP first.'; return; }
  const code = ($('otpCodeInput').value || '').trim();
  const verifyBtn = $('verifyOtpBtn');
  if(verifyBtn) verifyBtn.disabled = true;
-
  try{
   const data = await callOtpScript({ action: 'verify_otp', email: pendingEmail, otp: code });
-  if(!data || !data.ok || !data.verified){
-   $('otpErrorMsg').textContent = (data && data.error) || 'Invalid One-Time Password.';
-   return;
-  }
-
+  if(!data || !data.ok || !data.verified){ $('otpErrorMsg').textContent = (data && data.error) || 'Invalid One-Time Password.'; return; }
   session = { email: pendingEmail, otpVerified: true };
   saveSession(session);
   pendingEmail = '';
   $('loginDialog').close();
   syncAuthUI();
-
-  if(isAdmin() && !apiKey){
-   $('apiKey').value = '';
-   $('settings').showModal();
-  }
+  if(isAdmin() && !apiKey){ $('apiKey').value = ''; $('settings').showModal(); }
  }catch(err){
   $('otpErrorMsg').textContent = 'Verification failed: ' + (err.message || 'Network error.');
  }finally{
   if(verifyBtn) verifyBtn.disabled = false;
  }
 });
-
-$('logoutBtn').onclick=()=>{
- session = null;
- saveSession(null);
- pendingEmail = '';
- syncAuthUI();
-};
-
-$('settingsBtn').onclick=()=>{
- if(!isAdmin())return;
- $('apiKey').value=apiKey;
- $('settings').showModal();
-};
+$('logoutBtn').onclick=()=>{ session = null; saveSession(null); pendingEmail = ''; syncAuthUI(); };
+$('settingsBtn').onclick=()=>{ if(isAdmin()){ $('apiKey').value=apiKey; $('settings').showModal(); } };
 $('closeSettings').onclick=()=>$('settings').close();
 $('saveSettings').onclick=()=>{
  if(!isAdmin())return;
  apiKey=$('apiKey').value.trim();
- localStorage.setItem('asmeMusicApiKey',apiKey);
+ safeStorageSet('asmeMusicApiKey',apiKey);
  $('settings').close();
  fetchFeed(true);
 };
-
 $('refreshBtn').onclick=()=>fetchFeed(true);
 $('startBtn').onclick=()=>{
  if(queue.length){loadCurrent(true);return;}
  fetchFeed().then(()=>{setQueue();if(queue.length){current=0;loadCurrent(true)}});
 };
-
 $('searchBtn').onclick=()=>{clearTimeout(searchDebounce);performSearch($('searchBox').value);};
 $('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchDebounce);performSearch($('searchBox').value);}});
 $('searchBox').addEventListener('input',()=>{
  clearTimeout(searchDebounce);
  const val=$('searchBox').value.trim();
- if(!val){
-  activeQuery='';
-  searchResults=[];
-  render();
-  return;
- }
+ if(!val){ activeQuery=''; searchResults=[]; render(); return; }
  searchDebounce=setTimeout(()=>performSearch(val),650);
 });
 $('clearSearchBtn').onclick=()=>{
- clearTimeout(searchDebounce);
- $('searchBox').value='';
- activeQuery='';
- searchResults=[];
- render();
- $('searchBox').focus();
+ clearTimeout(searchDebounce); $('searchBox').value=''; activeQuery=''; searchResults=[]; render(); $('searchBox').focus();
 };
-
-function onFilterChange(){
- queue=[];current=-1;
- if(activeQuery){performSearch(activeQuery);}else{fetchFeed(false);}
-}
+function onFilterChange(){ queue=[];current=-1; if(activeQuery){performSearch(activeQuery);}else{fetchFeed(false);} }
 $('language').onchange = onFilterChange;
 $('stateFilter').onchange = onFilterChange;
 $('countryFilter').onchange = onFilterChange;
-
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
- b.classList.add('active');
- tab=b.dataset.tab;
- activeQuery='';
- searchResults=[];
- $('searchBox').value='';
- render();
+ b.classList.add('active'); tab=b.dataset.tab; activeQuery=''; searchResults=[]; $('searchBox').value=''; render();
 });
 $('nextBtn').onclick=next;$('prevBtn').onclick=prev;
 $('back10Btn').onclick=()=>seekBy(-10);
 $('fwd10Btn').onclick=()=>seekBy(10);
 $('playBtn').onclick=()=>{if(!player){$('startBtn').click();return;}if(player.getPlayerState()===1){player.pauseVideo();$('playBtn').textContent='▶'}else{player.playVideo();$('playBtn').textContent='Ⅱ'}};
 $('autoBtn').onclick=()=>{autoPlay=!autoPlay;$('autoBtn').textContent=(uiLang==='pa'?'ਆਟੋ: ':'Auto: ')+(autoPlay?(uiLang==='pa'?'ਚਾਲੂ':'ON'):(uiLang==='pa'?'ਬੰਦ':'OFF'))};
-
-$('seekLine').addEventListener('input',()=>{
- isScrubbing=true;
- $('curTimeLbl').textContent=fmtSec(Number($('seekLine').value));
-});
+$('seekLine').addEventListener('input',()=>{ isScrubbing=true; $('curTimeLbl').textContent=fmtSec(Number($('seekLine').value)); });
 $('seekLine').addEventListener('change',()=>{
  const target=Number($('seekLine').value);
- if(player && ready && typeof player.seekTo==='function'){
-  player.seekTo(target,true);
- }
+ if(player && ready && typeof player.seekTo==='function') player.seekTo(target,true);
  $('curTimeLbl').textContent=fmtSec(target);
  isScrubbing=false;
 });
-
 if(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length>=10){
  $('waDirectBtn').href='https://wa.me/'+WHATSAPP_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent('Hello ASME Music, I want to enquire / submit a new release.');
  $('waDirectBtn').style.display='inline-block';
 }
-
 $('newReleaseForm').addEventListener('submit',e=>{
  e.preventDefault();
- const title=$('nrTitle').value.trim();
- const artist=$('nrArtist').value.trim();
- const lang=$('nrLang').value;
- const link=$('nrLink').value.trim();
- const notes=$('nrNotes').value.trim();
- const msg=[
-  'New Release Request — ASME Music:',
-  '• Song: '+title,
-  '• Artist: '+artist,
-  '• Language: '+lang,
-  link?'• Link: '+link:'',
-  notes?'• Notes: '+notes:''
- ].filter(Boolean).join('\n');
-
+ const title=$('nrTitle').value.trim(), artist=$('nrArtist').value.trim(), lang=$('nrLang').value, link=$('nrLink').value.trim(), notes=$('nrNotes').value.trim();
+ const msg=['New Release Request — ASME Music:','• Song: '+title,'• Artist: '+artist,'• Language: '+lang,link?'• Link: '+link:'',notes?'• Notes: '+notes:''].filter(Boolean).join('\n');
  if(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length>=10){
   window.open('https://wa.me/'+WHATSAPP_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank','noopener');
   $('nrStatus').textContent='WhatsApp opened with your New Release request.';
  }else{
-  if(navigator.clipboard && navigator.clipboard.writeText){
-   navigator.clipboard.writeText(msg).catch(()=>{});
-  }
-  $('nrStatus').textContent = uiLang==='pa'
-   ? 'ਬੇਨਤੀ ਤਿਆਰ ਅਤੇ ਕਾਪੀ ਹੋ ਗਈ ਹੈ! ਭੇਜਣ ਲਈ ਸੱਜੇ ਪਾਸੇ WhatsApp QR ਕੋਡ ਸਕੈਨ ਕਰੋ।'
-   : 'Request ready & copied! Scan the WhatsApp QR code on the right to send it.';
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(()=>{});
+  $('nrStatus').textContent = uiLang==='pa' ? 'ਬੇਨਤੀ ਤਿਆਰ ਅਤੇ ਕਾਪੀ ਹੋ ਗਈ ਹੈ! ਭੇਜਣ ਲਈ ਸੱਜੇ ਪਾਸੇ WhatsApp QR ਕੋਡ ਸਕੈਨ ਕਰੋ।' : 'Request ready & copied! Scan the WhatsApp QR code on the right to send it.';
  }
 });
 
@@ -1324,8 +1063,27 @@ fetchFeed(false);
 
 function openLead(type){$('leadHeading').textContent=type;$('leadStatus').textContent='';$('leadModal').style.display='block';}
 function closeLead(){$('leadModal').style.display='none';}
-$('leadForm').addEventListener('submit',e=>{e.preventDefault();const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');leads.push({type:$('leadHeading').textContent,name:$('leadName').value,phone:$('leadPhone').value,email:$('leadEmail').value,details:$('leadDetails').value,created:new Date().toISOString()});localStorage.setItem('asmeMusicLeads',JSON.stringify(leads));$('leadStatus').textContent = uiLang==='pa' ? 'ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ ਹੈ।' : 'Saved in this browser demo.';$('leadForm').reset();});
-function openAdmin(){if(!isAdmin())return;const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');$('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.');$('adminModal').style.display='block';}
-function exportLeads(){if(!isAdmin())return;const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');const rows=[['Type','Name','Phone','Email','Details','Created'],...leads.map(x=>[x.type,x.name,x.phone,x.email,x.details,x.created])];const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='asme-music-enquiries.csv';a.click();URL.revokeObjectURL(a.href);}
+$('leadForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const leads=JSON.parse(safeStorageGet('asmeMusicLeads')||'[]');
+ leads.push({type:$('leadHeading').textContent,name:$('leadName').value,phone:$('leadPhone').value,email:$('leadEmail').value,details:$('leadDetails').value,created:new Date().toISOString()});
+ safeStorageSet('asmeMusicLeads',JSON.stringify(leads));
+ $('leadStatus').textContent = uiLang==='pa' ? 'ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ ਹੈ।' : 'Saved in this browser demo.';
+ $('leadForm').reset();
+});
+function openAdmin(){
+ if(!isAdmin())return;
+ const leads=JSON.parse(safeStorageGet('asmeMusicLeads')||'[]');
+ $('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.');
+ $('adminModal').style.display='block';
+}
+function exportLeads(){
+ if(!isAdmin())return;
+ const leads=JSON.parse(safeStorageGet('asmeMusicLeads')||'[]');
+ const rows=[['Type','Name','Phone','Email','Details','Created'],...leads.map(x=>[x.type,x.name,x.phone,x.email,x.details,x.created])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='asme-music-enquiries.csv';a.click();URL.revokeObjectURL(a.href);
+}
 </script>
-</body></html>
+</body>
+</html>
