@@ -12,11 +12,11 @@ header{position:sticky;top:0;z-index:5;background:#0b0b12eF;backdrop-filter:blur
 .nav{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .logo{font-weight:900;letter-spacing:1px;font-size:21px}.logo span{color:var(--accent)}
 button,.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,var(--accent),#ff895d);color:white;font-weight:750;cursor:pointer;transition:.15s}
+button:disabled{opacity:.6;cursor:not-allowed}
 button:active{transform:scale(.98)}
 button.secondary{background:var(--panel2);border:1px solid #ffffff18;color:var(--text)}
 .user-pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid #ffffff22;padding:8px 12px;border-radius:12px;font-size:12px;color:#e4e4f2}
 .badge-admin{background:#22c55e22;color:#6ee7b7;border:1px solid #22c55e55;padding:2px 7px;border-radius:999px;font-weight:700;font-size:11px}
-.otp-box{background:#1d1d2e;border:1px dashed #ff91ae88;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;color:#ffd6e0}
 main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .hero{border-radius:24px;padding:30px;background:linear-gradient(115deg,#35204c,#19223c 60%,#20203a);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;overflow:hidden}
 .hero h1{font-size:clamp(32px,5vw,58px);line-height:1.02;margin:10px 0}.hero p{color:#ded9ed;max-width:560px}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 10px 30px #0008)}
@@ -88,7 +88,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 <div class="tabs"><button class="tab active" data-tab="latest">✨ Latest releases</button><button class="tab" data-tab="top10">🔥 Top 10</button><button class="tab" data-tab="top50">🏆 Top 50</button></div>
 <div class="section-head"><h2 id="sectionTitle">Latest Indian music</h2><small id="updated">Music feed ready</small></div>
-<div id="songGrid" class="grid"><div class="empty">Your music feed will appear here.<br><br>Log in with Email ID and verify OTP to access admin API settings.</div></div>
+<div id="songGrid" class="grid"><div class="empty">Your music feed will appear here.<br><br>Log in with your Email ID using the One-Time Password sent to your Gmail inbox.</div></div>
 
 <!-- New Release Submission + WhatsApp QR Inquiry -->
 <section id="newReleaseSection" class="release-qr-grid">
@@ -174,31 +174,31 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <!-- Email + One-Time Password (OTP) Login Dialog -->
 <dialog id="loginDialog">
  <h2 style="margin-top:0">Login with Email & One-Time Password</h2>
- <p style="color:var(--muted);font-size:14px">Enter your Email ID to send a One-Time Password (OTP), then verify the OTP to sign in. API option appears only when the admin email matches and OTP is verified.</p>
+ <p style="color:var(--muted);font-size:14px">Enter your Email ID to receive a 6-digit One-Time Password directly in your Gmail inbox.</p>
 
  <!-- Step 1: Enter Email -->
  <form id="emailStepForm">
   <label>Email ID</label>
   <input class="field" id="loginEmailInput" type="email" required style="width:100%;margin-top:7px" placeholder="armaaneditormks@gmail.com">
+  <p id="emailStepError" class="meta" style="color:#ff8ba6;min-height:18px;margin:8px 0 0"></p>
   <div class="dialog-actions">
    <button type="button" class="secondary" id="closeLoginStep1">Cancel</button>
-   <button type="submit">Send One-Time Password</button>
+   <button type="submit" id="sendOtpBtn">Send OTP to Email</button>
   </div>
  </form>
 
- <!-- Step 2: Enter One-Time Password -->
+ <!-- Step 2: Verify OTP sent to Email -->
  <form id="otpStepForm" style="display:none">
   <p class="meta" id="otpSentInfo" style="margin-top:0"></p>
-  <label>One-Time Password (6 digits)</label>
+  <label>One-Time Password (6 digits from email)</label>
   <input class="field" id="otpCodeInput" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required style="width:100%;margin-top:7px;letter-spacing:4px;font-weight:700" placeholder="Enter 6-digit OTP">
-  <div id="otpDemoBox" class="otp-box"></div>
   <p id="otpErrorMsg" class="meta" style="color:#ff8ba6;min-height:18px;margin:8px 0 0"></p>
   <div class="dialog-actions" style="justify-content:space-between;flex-wrap:wrap">
    <div style="display:flex;gap:8px">
     <button type="button" class="secondary" id="changeEmailBtn">Change Email</button>
     <button type="button" class="secondary" id="resendOtpBtn">Resend OTP</button>
    </div>
-   <button type="submit">Verify & Login</button>
+   <button type="submit" id="verifyOtpBtn">Verify & Login</button>
   </div>
  </form>
 </dialog>
@@ -216,9 +216,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 const ADMIN_EMAIL = "armaaneditormks@gmail.com";
 const WHATSAPP_NUMBER = "";
 
-// Verified session state (requires email + valid OTP in current session)
+// Deployed Google Apps Script Web App URL for Gmail OTP
+const APPS_SCRIPT_OTP_URL = "https://script.google.com/macros/s/AKfycbwvyZ1eGIrufCWUuls-5VFSfZ0vh6UmZekERcEj2bPwJtjLsTvT4-GVCyjZl7AhFcE/exec";
+
 let session = null; // { email, otpVerified: true }
-let pendingOtp = null; // { email, code, expiresAt }
+let pendingEmail = "";
 let apiKey = localStorage.getItem('asmeMusicApiKey') || '';
 let tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, autoPlay=true, player=null, ready=false, isScrubbing=false, seekTimer=null, searchDebounce=null;
 const CACHE_TTL=6*60*60*1000;
@@ -241,7 +243,7 @@ function syncAuthUI(){
   $('loginBtn').style.display = 'none';
   $('logoutBtn').style.display = 'inline-block';
   $('userStatusBadge').style.display = 'inline-flex';
-  $('userStatusBadge').innerHTML = esc(session.email) + (admin ? ' <span class="badge-admin">ADMIN (OTP VERIFIED)</span>' : '');
+  $('userStatusBadge').innerHTML = esc(session.email) + (admin ? ' <span class="badge-admin">ADMIN</span>' : '');
  }else{
   $('loginBtn').style.display = 'inline-block';
   $('logoutBtn').style.display = 'none';
@@ -261,44 +263,66 @@ function syncAuthUI(){
  }
 }
 
-// Hook point if you later connect EmailJS / backend API to deliver OTP emails
-async function sendOtpViaBackend(email, code){
- return { delivered: false };
-}
-
-function generateSixDigitOtp(){
- const arr = new Uint32Array(1);
- crypto.getRandomValues(arr);
- return String(100000 + (arr[0] % 900000));
-}
-
-async function issueOtpForEmail(email){
- const code = generateSixDigitOtp();
- pendingOtp = {
-  email,
-  code,
-  expiresAt: Date.now() + 5 * 60 * 1000 // valid for 5 minutes
- };
- $('otpCodeInput').value = '';
- $('otpErrorMsg').textContent = '';
- $('otpSentInfo').textContent = 'One-Time Password sent for ' + email + ' (valid for 5 minutes).';
-
- const backendRes = await sendOtpViaBackend(email, code);
- if(backendRes && backendRes.delivered){
-  $('otpDemoBox').textContent = 'OTP has been sent to ' + email + '. Check your inbox/spam folder.';
- }else{
-  // Browser-only demo fallback since no mail backend is attached
-  $('otpDemoBox').innerHTML = '<b>Demo One-Time Password:</b> <span style="font-size:16px;letter-spacing:2px">' + esc(code) + '</span><br><small style="color:var(--muted)">Browser mode: No mail server connected, so OTP is shown here for verification.</small>';
+async function callOtpScript(payload){
+ if(!APPS_SCRIPT_OTP_URL || !APPS_SCRIPT_OTP_URL.startsWith('https://')){
+  return {
+   ok: false,
+   error: 'Google Apps Script Web App URL is not set in APPS_SCRIPT_OTP_URL.'
+  };
  }
+ const res = await fetch(APPS_SCRIPT_OTP_URL, {
+  method: 'POST',
+  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+  body: JSON.stringify(payload)
+ });
+ const data = await res.json();
+ return data;
+}
 
- $('emailStepForm').style.display = 'none';
- $('otpStepForm').style.display = 'block';
- $('otpCodeInput').focus();
+async function requestOtpViaGmail(email){
+ const sendBtn = $('sendOtpBtn');
+ const resendBtn = $('resendOtpBtn');
+ if(sendBtn) sendBtn.disabled = true;
+ if(resendBtn) resendBtn.disabled = true;
+ $('emailStepError').textContent = '';
+ $('otpErrorMsg').textContent = '';
+
+ try{
+  const data = await callOtpScript({ action: 'send_otp', email });
+  if(!data || !data.ok){
+   const msg = (data && data.error) || 'Could not send OTP via Gmail.';
+   if($('otpStepForm').style.display === 'block'){
+    $('otpErrorMsg').textContent = msg;
+   }else{
+    $('emailStepError').textContent = msg;
+   }
+   return;
+  }
+
+  pendingEmail = email;
+  $('otpCodeInput').value = '';
+  $('otpErrorMsg').textContent = '';
+  $('otpSentInfo').textContent = 'OTP sent to ' + email + ' via Gmail. Check your inbox/spam (valid for 5 minutes).';
+  $('emailStepForm').style.display = 'none';
+  $('otpStepForm').style.display = 'block';
+  $('otpCodeInput').focus();
+ }catch(err){
+  const msg = 'Network/Script error: ' + (err.message || 'Unable to reach Google Apps Script.');
+  if($('otpStepForm').style.display === 'block'){
+   $('otpErrorMsg').textContent = msg;
+  }else{
+   $('emailStepError').textContent = msg;
+  }
+ }finally{
+  if(sendBtn) sendBtn.disabled = false;
+  if(resendBtn) resendBtn.disabled = false;
+ }
 }
 
 function openLoginModal(){
- pendingOtp = null;
+ pendingEmail = '';
  $('otpCodeInput').value = '';
+ $('emailStepError').textContent = '';
  $('otpErrorMsg').textContent = '';
  $('emailStepForm').style.display = 'block';
  $('otpStepForm').style.display = 'none';
@@ -396,7 +420,7 @@ async function fetchFeed(forceRefresh=false){
    return;
   }
   if(isAdmin()){$('settings').showModal();}
-  else{$('updated').textContent='Login with admin email & OTP to configure API key';}
+  else{$('updated').textContent='Login with admin email & Gmail OTP to configure API key';}
   return;
  }
  $('updated').textContent='Loading '+($('language').options[$('language').selectedIndex].text)+' songs…';
@@ -635,7 +659,7 @@ function seekBy(sec){
 function next(){if(!queue.length)return;current=(current+1)%queue.length;loadCurrent(true);}
 function prev(){if(!queue.length)return;current=(current-1+queue.length)%queue.length;loadCurrent(true);}
 
-// Email + OTP Login / Logout handlers
+// Email + Gmail OTP Login / Logout handlers
 $('loginBtn').onclick=openLoginModal;
 $('closeLoginStep1').onclick=()=>$('loginDialog').close();
 
@@ -643,56 +667,61 @@ $('emailStepForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const email = ($('loginEmailInput').value || '').trim().toLowerCase();
  if(!email)return;
- await issueOtpForEmail(email);
+ await requestOtpViaGmail(email);
 });
 
 $('changeEmailBtn').onclick=()=>{
- pendingOtp = null;
+ pendingEmail = '';
  $('otpCodeInput').value = '';
  $('otpErrorMsg').textContent = '';
+ $('emailStepError').textContent = '';
  $('otpStepForm').style.display = 'none';
  $('emailStepForm').style.display = 'block';
  $('loginEmailInput').focus();
 };
 
 $('resendOtpBtn').onclick=async()=>{
- if(!pendingOtp || !pendingOtp.email)return;
- await issueOtpForEmail(pendingOtp.email);
+ if(!pendingEmail)return;
+ await requestOtpViaGmail(pendingEmail);
 };
 
-$('otpStepForm').addEventListener('submit',e=>{
+$('otpStepForm').addEventListener('submit',async e=>{
  e.preventDefault();
  $('otpErrorMsg').textContent = '';
- if(!pendingOtp || !pendingOtp.code){
-  $('otpErrorMsg').textContent = 'Please request a One-Time Password first.';
+ if(!pendingEmail){
+  $('otpErrorMsg').textContent = 'Please enter your email and request an OTP first.';
   return;
  }
- if(Date.now() > pendingOtp.expiresAt){
-  $('otpErrorMsg').textContent = 'OTP expired. Click Resend OTP.';
-  return;
- }
- const entered = ($('otpCodeInput').value || '').trim();
- if(entered !== pendingOtp.code){
-  $('otpErrorMsg').textContent = 'Invalid One-Time Password. Please try again.';
-  return;
- }
+ const code = ($('otpCodeInput').value || '').trim();
+ const verifyBtn = $('verifyOtpBtn');
+ if(verifyBtn) verifyBtn.disabled = true;
 
- // OTP verified -> complete login for this email
- session = { email: pendingOtp.email, otpVerified: true };
- pendingOtp = null;
- $('loginDialog').close();
- syncAuthUI();
+ try{
+  const data = await callOtpScript({ action: 'verify_otp', email: pendingEmail, otp: code });
+  if(!data || !data.ok || !data.verified){
+   $('otpErrorMsg').textContent = (data && data.error) || 'Invalid One-Time Password.';
+   return;
+  }
 
- // Only if this verified email matches ADMIN_EMAIL, open API setup if no key exists yet
- if(isAdmin() && !apiKey){
-  $('apiKey').value = '';
-  $('settings').showModal();
+  session = { email: pendingEmail, otpVerified: true };
+  pendingEmail = '';
+  $('loginDialog').close();
+  syncAuthUI();
+
+  if(isAdmin() && !apiKey){
+   $('apiKey').value = '';
+   $('settings').showModal();
+  }
+ }catch(err){
+  $('otpErrorMsg').textContent = 'Verification failed: ' + (err.message || 'Network error.');
+ }finally{
+  if(verifyBtn) verifyBtn.disabled = false;
  }
 });
 
 $('logoutBtn').onclick=()=>{
  session = null;
- pendingOtp = null;
+ pendingEmail = '';
  syncAuthUI();
 };
 
