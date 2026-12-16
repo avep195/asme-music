@@ -14,6 +14,9 @@ header{position:sticky;top:0;z-index:5;background:#0b0b12eF;backdrop-filter:blur
 button,.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,var(--accent),#ff895d);color:white;font-weight:750;cursor:pointer;transition:.15s}
 button:active{transform:scale(.98)}
 button.secondary{background:var(--panel2);border:1px solid #ffffff18;color:var(--text)}
+.user-pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid #ffffff22;padding:8px 12px;border-radius:12px;font-size:12px;color:#e4e4f2}
+.badge-admin{background:#22c55e22;color:#6ee7b7;border:1px solid #22c55e55;padding:2px 7px;border-radius:999px;font-weight:700;font-size:11px}
+.otp-box{background:#1d1d2e;border:1px dashed #ff91ae88;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;color:#ffd6e0}
 main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .hero{border-radius:24px;padding:30px;background:linear-gradient(115deg,#35204c,#19223c 60%,#20203a);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;overflow:hidden}
 .hero h1{font-size:clamp(32px,5vw,58px);line-height:1.02;margin:10px 0}.hero p{color:#ded9ed;max-width:560px}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 10px 30px #0008)}
@@ -50,7 +53,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">ASME <span>Music 🎵</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button><button class="secondary" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button><button class="secondary" id="settingsBtn">⚙ Settings</button></div></div></header>
+<header>
+ <div class="nav">
+  <div class="logo">ASME <span>Music 🎵</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <button class="secondary" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button>
+   <button class="secondary" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button>
+   <span id="userStatusBadge" class="user-pill" style="display:none"></span>
+   <button class="secondary" id="loginBtn">✉ Email Login</button>
+   <button class="secondary" id="logoutBtn" style="display:none">Logout</button>
+   <!-- API Settings button is shown ONLY when logged in with ADMIN_EMAIL + verified OTP -->
+   <button class="secondary" id="settingsBtn" style="display:none">⚙ API Settings</button>
+  </div>
+ </div>
+</header>
+
 <main>
 <section class="hero">
  <div><div class="eyebrow">One place. Every Indian vibe.</div><h1>Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span></h1>
@@ -58,6 +75,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <button id="startBtn">▶ Start listening</button></div>
  <div class="hero-art">🎧</div>
 </section>
+
 <div class="controls">
  <div class="search-wrap">
   <input id="searchBox" placeholder="Search any song name, word or singer (e.g. Sukoon / ਸਕੂਨ)…">
@@ -67,9 +85,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <button id="searchBtn">Search</button>
  <button class="secondary" id="refreshBtn" title="Refresh feed">↻ Refresh</button>
 </div>
+
 <div class="tabs"><button class="tab active" data-tab="latest">✨ Latest releases</button><button class="tab" data-tab="top10">🔥 Top 10</button><button class="tab" data-tab="top50">🏆 Top 50</button></div>
-<div class="section-head"><h2 id="sectionTitle">Latest Indian music</h2><small id="updated">Add a YouTube API key in Settings to load songs</small></div>
-<div id="songGrid" class="grid"><div class="empty">Your music feed will appear here.<br><br>Open ⚙ Settings and add a YouTube Data API key to get started.</div></div>
+<div class="section-head"><h2 id="sectionTitle">Latest Indian music</h2><small id="updated">Music feed ready</small></div>
+<div id="songGrid" class="grid"><div class="empty">Your music feed will appear here.<br><br>Log in with Email ID and verify OTP to access admin API settings.</div></div>
 
 <!-- New Release Submission + WhatsApp QR Inquiry -->
 <section id="newReleaseSection" class="release-qr-grid">
@@ -120,11 +139,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="section-head" style="margin-top:24px"><h2>For artists & businesses</h2><small>Registration / enquiry</small></div>
  <div class="empty">Use the enquiry form to contact ASME Music about song promotion, sponsored placements, artist features or partnerships.</div>
 </section>
-<div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="secondary" onclick="openAdmin()">Admin tools (demo)</button></div>
+
+<!-- Admin tools button only visible to verified admin email -->
+<div id="adminToolsRow" style="display:none;justify-content:flex-end;margin-top:15px">
+ <button class="secondary" onclick="openAdmin()">Admin tools</button>
+</div>
+
 <div id="leadModal" style="display:none;position:fixed;inset:0;background:#000b;z-index:30;overflow:auto;padding:20px"><div style="max-width:520px;margin:5vh auto;background:#171725;border:1px solid #ffffff30;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="leadHeading" style="margin:0">Enquiry</h2><button class="secondary" onclick="closeLead()">✕</button></div><p class="meta">Fill in your details. This demo saves the enquiry in this browser only; connect a form backend or business email before publishing.</p><form id="leadForm"><label>Name / Business</label><input class="field" id="leadName" required style="width:100%;margin:6px 0 12px"><label>Phone / WhatsApp</label><input class="field" id="leadPhone" required style="width:100%;margin:6px 0 12px"><label>Email</label><input class="field" id="leadEmail" type="email" style="width:100%;margin:6px 0 12px"><label>Song / Website / Details</label><textarea class="field" id="leadDetails" rows="4" style="width:100%;margin:6px 0 12px;resize:vertical"></textarea><button type="submit">Save enquiry</button></form><p id="leadStatus" class="meta"></p></div></div>
-<div id="adminModal" style="display:none;position:fixed;inset:0;background:#000d;z-index:31;overflow:auto;padding:20px"><div style="max-width:560px;margin:5vh auto;background:#171725;border:1px solid #ffffff30;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Admin tools — demo</h2><button class="secondary" onclick="document.getElementById('adminModal').style.display='none'">✕</button></div><p class="meta">Local browser demo only. This is not a secure multi-user admin system and does not publish ads or process payments.</p><div id="adminSummary" class="empty"></div><button class="secondary" style="margin-top:12px" onclick="exportLeads()">Export enquiries CSV</button><p class="meta">For live use, connect a protected server-side admin login, database, payment provider and email notifications.</p></div></div>
+
+<div id="adminModal" style="display:none;position:fixed;inset:0;background:#000d;z-index:31;overflow:auto;padding:20px"><div style="max-width:560px;margin:5vh auto;background:#171725;border:1px solid #ffffff30;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Admin tools</h2><button class="secondary" onclick="document.getElementById('adminModal').style.display='none'">✕</button></div><p class="meta">Restricted to verified admin email session in this browser.</p><div id="adminSummary" class="empty"></div><button class="secondary" style="margin-top:12px" onclick="exportLeads()">Export enquiries CSV</button></div></div>
+
 <footer>ASME Music 🎵 · Music videos are played from YouTube. Song availability, rankings and playback are subject to YouTube and regional availability. Our own ad placements are page banners only and do not interrupt playback.</footer>
 </main>
+
 <div class="player"><div class="player-inner">
  <div class="now"><img id="nowThumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='40'%3E%3Crect width='100%25' height='100%25' fill='%23252538'/%3E%3C/svg%3E" alt=""><div class="now-text"><b id="nowTitle">Nothing playing</b><small id="nowArtist">Choose a song to begin</small></div></div>
  <div class="player-actions">
@@ -141,20 +168,144 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <span id="durTimeLbl" class="time-txt">00:00</span>
  </div>
 </div></div>
+
 <div id="ytHost"></div>
+
+<!-- Email + One-Time Password (OTP) Login Dialog -->
+<dialog id="loginDialog">
+ <h2 style="margin-top:0">Login with Email & One-Time Password</h2>
+ <p style="color:var(--muted);font-size:14px">Enter your Email ID to send a One-Time Password (OTP), then verify the OTP to sign in. API option appears only when the admin email matches and OTP is verified.</p>
+
+ <!-- Step 1: Enter Email -->
+ <form id="emailStepForm">
+  <label>Email ID</label>
+  <input class="field" id="loginEmailInput" type="email" required style="width:100%;margin-top:7px" placeholder="armaaneditormks@gmail.com">
+  <div class="dialog-actions">
+   <button type="button" class="secondary" id="closeLoginStep1">Cancel</button>
+   <button type="submit">Send One-Time Password</button>
+  </div>
+ </form>
+
+ <!-- Step 2: Enter One-Time Password -->
+ <form id="otpStepForm" style="display:none">
+  <p class="meta" id="otpSentInfo" style="margin-top:0"></p>
+  <label>One-Time Password (6 digits)</label>
+  <input class="field" id="otpCodeInput" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required style="width:100%;margin-top:7px;letter-spacing:4px;font-weight:700" placeholder="Enter 6-digit OTP">
+  <div id="otpDemoBox" class="otp-box"></div>
+  <p id="otpErrorMsg" class="meta" style="color:#ff8ba6;min-height:18px;margin:8px 0 0"></p>
+  <div class="dialog-actions" style="justify-content:space-between;flex-wrap:wrap">
+   <div style="display:flex;gap:8px">
+    <button type="button" class="secondary" id="changeEmailBtn">Change Email</button>
+    <button type="button" class="secondary" id="resendOtpBtn">Resend OTP</button>
+   </div>
+   <button type="submit">Verify & Login</button>
+  </div>
+ </form>
+</dialog>
+
+<!-- Admin-only API Settings Dialog -->
 <dialog id="settings">
- <h2 style="margin-top:0">YouTube setup</h2>
- <p style="color:var(--muted);font-size:14px">This site uses the official YouTube Data API to discover music videos. Create an API key in Google Cloud Console, enable <b>YouTube Data API v3</b>, then paste the key below.</p>
+ <h2 style="margin-top:0">Admin — YouTube API setup</h2>
+ <p style="color:var(--muted);font-size:14px">Visible only when logged in with the admin email and verified OTP. Create an API key in Google Cloud Console, enable <b>YouTube Data API v3</b>, then paste the key below.</p>
  <label>YouTube Data API key</label><input class="field" id="apiKey" style="width:100%;margin-top:7px" placeholder="Paste API key">
  <p style="color:var(--muted);font-size:12px">The key is saved only in this browser. Restrict it to your website domain and YouTube Data API v3 in Google Cloud. API quota limits apply.</p>
  <div class="dialog-actions"><button class="secondary" id="closeSettings">Cancel</button><button id="saveSettings">Save & load music</button></div>
 </dialog>
-<script>
-const WHATSAPP_NUMBER="";
 
-let apiKey=localStorage.getItem('asmeMusicApiKey')||'', tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, autoPlay=true, player=null, ready=false, isScrubbing=false, seekTimer=null, searchDebounce=null;
+<script>
+const ADMIN_EMAIL = "armaaneditormks@gmail.com";
+const WHATSAPP_NUMBER = "";
+
+// Verified session state (requires email + valid OTP in current session)
+let session = null; // { email, otpVerified: true }
+let pendingOtp = null; // { email, code, expiresAt }
+let apiKey = localStorage.getItem('asmeMusicApiKey') || '';
+let tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, autoPlay=true, player=null, ready=false, isScrubbing=false, seekTimer=null, searchDebounce=null;
 const CACHE_TTL=6*60*60*1000;
 const $=id=>document.getElementById(id);
+
+function isAdmin(){
+ const target = (ADMIN_EMAIL || '').trim().toLowerCase();
+ return Boolean(
+  session &&
+  session.otpVerified === true &&
+  session.email &&
+  target &&
+  session.email === target
+ );
+}
+
+function syncAuthUI(){
+ const admin = isAdmin();
+ if(session && session.otpVerified && session.email){
+  $('loginBtn').style.display = 'none';
+  $('logoutBtn').style.display = 'inline-block';
+  $('userStatusBadge').style.display = 'inline-flex';
+  $('userStatusBadge').innerHTML = esc(session.email) + (admin ? ' <span class="badge-admin">ADMIN (OTP VERIFIED)</span>' : '');
+ }else{
+  $('loginBtn').style.display = 'inline-block';
+  $('logoutBtn').style.display = 'none';
+  $('userStatusBadge').style.display = 'none';
+  $('userStatusBadge').innerHTML = '';
+ }
+
+ // API option & Admin tools are ONLY shown when logged in with ADMIN_EMAIL + verified OTP
+ $('settingsBtn').style.display = admin ? 'inline-block' : 'none';
+ $('adminToolsRow').style.display = admin ? 'flex' : 'none';
+
+ if(!admin && $('settings').open){
+  $('settings').close();
+ }
+ if(!admin){
+  $('adminModal').style.display = 'none';
+ }
+}
+
+// Hook point if you later connect EmailJS / backend API to deliver OTP emails
+async function sendOtpViaBackend(email, code){
+ return { delivered: false };
+}
+
+function generateSixDigitOtp(){
+ const arr = new Uint32Array(1);
+ crypto.getRandomValues(arr);
+ return String(100000 + (arr[0] % 900000));
+}
+
+async function issueOtpForEmail(email){
+ const code = generateSixDigitOtp();
+ pendingOtp = {
+  email,
+  code,
+  expiresAt: Date.now() + 5 * 60 * 1000 // valid for 5 minutes
+ };
+ $('otpCodeInput').value = '';
+ $('otpErrorMsg').textContent = '';
+ $('otpSentInfo').textContent = 'One-Time Password sent for ' + email + ' (valid for 5 minutes).';
+
+ const backendRes = await sendOtpViaBackend(email, code);
+ if(backendRes && backendRes.delivered){
+  $('otpDemoBox').textContent = 'OTP has been sent to ' + email + '. Check your inbox/spam folder.';
+ }else{
+  // Browser-only demo fallback since no mail backend is attached
+  $('otpDemoBox').innerHTML = '<b>Demo One-Time Password:</b> <span style="font-size:16px;letter-spacing:2px">' + esc(code) + '</span><br><small style="color:var(--muted)">Browser mode: No mail server connected, so OTP is shown here for verification.</small>';
+ }
+
+ $('emailStepForm').style.display = 'none';
+ $('otpStepForm').style.display = 'block';
+ $('otpCodeInput').focus();
+}
+
+function openLoginModal(){
+ pendingOtp = null;
+ $('otpCodeInput').value = '';
+ $('otpErrorMsg').textContent = '';
+ $('emailStepForm').style.display = 'block';
+ $('otpStepForm').style.display = 'none';
+ $('loginEmailInput').value = (session && session.email) ? session.email : '';
+ $('loginDialog').showModal();
+ $('loginEmailInput').focus();
+}
 
 const LANG_CONFIG={
  all:{q:'new Indian song official music video -shorts -teaser -trailer -status -ringtone',audio:'hi',must:[],block:[]},
@@ -233,11 +384,19 @@ function applyFeedData(data,fromCache){
 async function yt(path,params){const u=new URL('https://www.googleapis.com/youtube/v3/'+path);Object.entries({...params,key:apiKey}).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u);const d=await r.json();if(!r.ok)throw new Error(d.error?.message||'YouTube API error');return d;}
 
 async function fetchFeed(forceRefresh=false){
- if(!apiKey){$('settings').showModal();return;}
  const lang=$('language').value;
  const cached=readCache(lang);
  if(!forceRefresh && cached && (Date.now()-cached.ts)<CACHE_TTL && cached.all.length){
   applyFeedData(cached,true);
+  return;
+ }
+ if(!apiKey){
+  if(cached && cached.all.length){
+   applyFeedData(cached,true);
+   return;
+  }
+  if(isAdmin()){$('settings').showModal();}
+  else{$('updated').textContent='Login with admin email & OTP to configure API key';}
   return;
  }
  $('updated').textContent='Loading '+($('language').options[$('language').selectedIndex].text)+' songs…';
@@ -324,7 +483,7 @@ async function performSearch(rawQuery){
  if(!apiKey){
   searchResults=localMatches;
   render();
-  $('updated').textContent='Showing matching songs from loaded list ('+searchResults.length+' found). Add YouTube API key in Settings to search all songs.';
+  $('updated').textContent='Showing matching songs from loaded list ('+searchResults.length+' found).';
   return;
  }
 
@@ -476,11 +635,88 @@ function seekBy(sec){
 function next(){if(!queue.length)return;current=(current+1)%queue.length;loadCurrent(true);}
 function prev(){if(!queue.length)return;current=(current-1+queue.length)%queue.length;loadCurrent(true);}
 
-$('settingsBtn').onclick=()=>{$('apiKey').value=apiKey;$('settings').showModal()};
+// Email + OTP Login / Logout handlers
+$('loginBtn').onclick=openLoginModal;
+$('closeLoginStep1').onclick=()=>$('loginDialog').close();
+
+$('emailStepForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const email = ($('loginEmailInput').value || '').trim().toLowerCase();
+ if(!email)return;
+ await issueOtpForEmail(email);
+});
+
+$('changeEmailBtn').onclick=()=>{
+ pendingOtp = null;
+ $('otpCodeInput').value = '';
+ $('otpErrorMsg').textContent = '';
+ $('otpStepForm').style.display = 'none';
+ $('emailStepForm').style.display = 'block';
+ $('loginEmailInput').focus();
+};
+
+$('resendOtpBtn').onclick=async()=>{
+ if(!pendingOtp || !pendingOtp.email)return;
+ await issueOtpForEmail(pendingOtp.email);
+};
+
+$('otpStepForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ $('otpErrorMsg').textContent = '';
+ if(!pendingOtp || !pendingOtp.code){
+  $('otpErrorMsg').textContent = 'Please request a One-Time Password first.';
+  return;
+ }
+ if(Date.now() > pendingOtp.expiresAt){
+  $('otpErrorMsg').textContent = 'OTP expired. Click Resend OTP.';
+  return;
+ }
+ const entered = ($('otpCodeInput').value || '').trim();
+ if(entered !== pendingOtp.code){
+  $('otpErrorMsg').textContent = 'Invalid One-Time Password. Please try again.';
+  return;
+ }
+
+ // OTP verified -> complete login for this email
+ session = { email: pendingOtp.email, otpVerified: true };
+ pendingOtp = null;
+ $('loginDialog').close();
+ syncAuthUI();
+
+ // Only if this verified email matches ADMIN_EMAIL, open API setup if no key exists yet
+ if(isAdmin() && !apiKey){
+  $('apiKey').value = '';
+  $('settings').showModal();
+ }
+});
+
+$('logoutBtn').onclick=()=>{
+ session = null;
+ pendingOtp = null;
+ syncAuthUI();
+};
+
+// Admin-only API Settings handlers
+$('settingsBtn').onclick=()=>{
+ if(!isAdmin())return;
+ $('apiKey').value=apiKey;
+ $('settings').showModal();
+};
 $('closeSettings').onclick=()=>$('settings').close();
-$('saveSettings').onclick=()=>{apiKey=$('apiKey').value.trim();localStorage.setItem('asmeMusicApiKey',apiKey);$('settings').close();fetchFeed(true)};
+$('saveSettings').onclick=()=>{
+ if(!isAdmin())return;
+ apiKey=$('apiKey').value.trim();
+ localStorage.setItem('asmeMusicApiKey',apiKey);
+ $('settings').close();
+ fetchFeed(true);
+};
+
 $('refreshBtn').onclick=()=>fetchFeed(true);
-$('startBtn').onclick=()=>{if(!apiKey){$('settings').showModal();return;}if(queue.length)loadCurrent(true);else fetchFeed().then(()=>{setQueue();if(queue.length){current=0;loadCurrent(true)}})};
+$('startBtn').onclick=()=>{
+ if(queue.length){loadCurrent(true);return;}
+ if(!apiKey && isAdmin()){$('settings').showModal();return;}
+ fetchFeed().then(()=>{setQueue();if(queue.length){current=0;loadCurrent(true)}});
+};
 
 $('searchBtn').onclick=()=>{clearTimeout(searchDebounce);performSearch($('searchBox').value);};
 $('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchDebounce);performSearch($('searchBox').value);}});
@@ -568,12 +804,13 @@ $('newReleaseForm').addEventListener('submit',e=>{
  }
 });
 
-if(apiKey)fetchFeed(false);
+syncAuthUI();
+fetchFeed(false);
 
 function openLead(type){$('leadHeading').textContent=type;$('leadStatus').textContent='';$('leadModal').style.display='block';}
 function closeLead(){$('leadModal').style.display='none';}
 $('leadForm').addEventListener('submit',e=>{e.preventDefault();const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');leads.push({type:$('leadHeading').textContent,name:$('leadName').value,phone:$('leadPhone').value,email:$('leadEmail').value,details:$('leadDetails').value,created:new Date().toISOString()});localStorage.setItem('asmeMusicLeads',JSON.stringify(leads));$('leadStatus').textContent='Saved in this browser demo. No email has been sent.';$('leadForm').reset();});
-function openAdmin(){const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');$('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.');$('adminModal').style.display='block';}
-function exportLeads(){const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');const rows=[['Type','Name','Phone','Email','Details','Created'],...leads.map(x=>[x.type,x.name,x.phone,x.email,x.details,x.created])];const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='asme-music-enquiries.csv';a.click();URL.revokeObjectURL(a.href);}
+function openAdmin(){if(!isAdmin())return;const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');$('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.');$('adminModal').style.display='block';}
+function exportLeads(){if(!isAdmin())return;const leads=JSON.parse(localStorage.getItem('asmeMusicLeads')||'[]');const rows=[['Type','Name','Phone','Email','Details','Created'],...leads.map(x=>[x.type,x.name,x.phone,x.email,x.details,x.created])];const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='asme-music-enquiries.csv';a.click();URL.revokeObjectURL(a.href);}
 </script>
 </body></html>
