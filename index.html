@@ -38,7 +38,10 @@ main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .release-card{background:var(--panel);border:1px solid #ffffff14;border-radius:18px;padding:20px}
 .release-form{display:grid;gap:10px;margin-top:12px}
 .qr-card{background:var(--panel);border:1px solid #ffffff14;border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.qr-card img{width:190px;height:190px;object-fit:contain;background:#fff;padding:8px;border-radius:12px}
+.qr-card img{width:210px;height:210px;object-fit:contain;background:#0f0f1a;padding:6px;border-radius:14px;border:1px solid #ffffff1a}
+.donate-banner{background:linear-gradient(120deg,#29193b,#182038 65%,#221c33);border:1px solid #ff91ae44;border-radius:20px;padding:22px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;margin-top:18px}
+.donate-qr-box{background:var(--panel);border:1px solid #ffffff1a;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.donate-qr-box img{width:200px;height:200px;object-fit:contain;border-radius:12px;background:#0f0f1a;padding:6px}
 .player{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#11111df5;border-top:1px solid #ffffff20;backdrop-filter:blur(15px);padding:10px 18px}
 .player-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
 .now{display:flex;align-items:center;gap:12px;min-width:0}.now img{width:64px;height:40px;object-fit:cover;border-radius:7px;background:#252538}.now-text{min-width:0}.now-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now-text small{color:var(--muted)}
@@ -49,7 +52,7 @@ input[type="range"]#seekLine{flex:1;height:6px;accent-color:var(--accent);backgr
 iframe{width:100%;max-width:0;height:0;border:0;position:absolute}
 dialog{background:#171725;color:var(--text);border:1px solid #ffffff25;border-radius:18px;max-width:520px;width:calc(100% - 30px);padding:24px}dialog::backdrop{background:#000b}.dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:650px){.hero{grid-template-columns:1fr;padding:23px}.hero-art{display:none}.nav{padding:13px 16px}main{padding:18px 15px 180px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.song-info{padding:9px}.player-inner{grid-template-columns:1fr}.player-actions{justify-content:space-between}.player-actions button{padding:8px 10px}.player-actions .label{display:none}}
+@media(max-width:700px){.donate-banner{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:23px}.hero-art{display:none}.nav{padding:13px 16px}main{padding:18px 15px 180px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.song-info{padding:9px}.player-inner{grid-template-columns:1fr}.player-actions{justify-content:space-between}.player-actions button{padding:8px 10px}.player-actions .label{display:none}}
 </style>
 </head>
 <body>
@@ -58,6 +61,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <div class="logo">ASME <span>Music 🎵</span></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
    <button class="secondary" onclick="document.getElementById('newReleaseSection').scrollIntoView({behavior:'smooth'})">New Release</button>
+   <button class="secondary" onclick="document.getElementById('donateSection').scrollIntoView({behavior:'smooth'})">💝 Donate</button>
    <button class="secondary" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">Earn with us</button>
    <span id="userStatusBadge" class="user-pill" style="display:none"></span>
    <button class="secondary" id="loginBtn">✉ Email Login</button>
@@ -88,6 +92,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="tabs"><button class="tab active" data-tab="latest">✨ Latest releases</button><button class="tab" data-tab="top10">🔥 Top 10</button><button class="tab" data-tab="top50">🏆 Top 50</button></div>
 <div class="section-head"><h2 id="sectionTitle">Latest Indian music</h2><small id="updated">Music feed ready</small></div>
 <div id="songGrid" class="grid"><div class="empty">Loading music feed…</div></div>
+
+<!-- Optional Donation QR Section -->
+<section id="donateSection" class="donate-banner">
+ <div>
+  <div class="eyebrow">Optional Support · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ</div>
+  <h2 style="margin:8px 0;font-size:26px">💝 Support ASME Music (Donate)</h2>
+  <p style="color:#e3def2;line-height:1.55;margin:0 0 10px">
+   ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।
+  </p>
+  <p class="meta" style="margin:0">
+   If anyone wants to donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation to use the platform.
+  </p>
+ </div>
+ <div class="donate-qr-box">
+  <img src="donate-qr.png" alt="ASME Music Donate QR Code" onerror="this.onerror=null;this.src='whatsapp-qr.png';">
+  <span class="meta" style="margin:0">Scan with UPI / Camera to Donate</span>
+ </div>
+</section>
 
 <!-- New Release Submission + WhatsApp QR Inquiry -->
 <section id="newReleaseSection" class="release-qr-grid">
@@ -148,7 +170,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 <div id="adminModal" style="display:none;position:fixed;inset:0;background:#000d;z-index:31;overflow:auto;padding:20px"><div style="max-width:560px;margin:5vh auto;background:#171725;border:1px solid #ffffff30;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Admin tools</h2><button class="secondary" onclick="document.getElementById('adminModal').style.display='none'">✕</button></div><p class="meta">Restricted to verified admin email session in this browser.</p><div id="adminSummary" class="empty"></div><button class="secondary" style="margin-top:12px" onclick="exportLeads()">Export enquiries CSV</button></div></div>
 
-<footer>ASME Music 🎵 · Music videos are played from YouTube. Song availability, rankings and playback are subject to YouTube and regional availability. Our own ad placements are page banners only and do not interrupt playback.</footer>
+<footer>ASME Music 🎵 · Music videos are played from YouTube. Song availability, rankings and playback are subject to YouTube and regional availability. Donations are completely optional with no requirement.</footer>
 </main>
 
 <div class="player"><div class="player-inner">
@@ -561,7 +583,6 @@ async function performSearch(rawQuery){
  $('updated').textContent='Searching YouTube for "'+q+'"…';
 
  try{
-  // Query directly with the user's typed song/artist name so exact song titles show up reliably
   const queryText = lang !== 'all'
    ? (q + ' ' + lang + ' song -shorts -status')
    : (q + ' song -shorts -status');
@@ -569,7 +590,7 @@ async function performSearch(rawQuery){
   const collectedIds = [];
   const seenIds = new Set();
   let pageToken = '';
-  const maxPages = 3; // Fetches up to ~150 search results across pages instead of stopping at 50
+  const maxPages = 3;
 
   for(let page = 0; page < maxPages; page++){
    const params = {
