@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10101a">
-<title>ASME Music 🎵 — Indian Music Hub</title>
+<title>ASME Music 🎵 — State, Country & Global Music Hub</title>
 <style>
 :root{--bg:#0b0b12;--panel:#151521;--panel2:#1c1c2b;--text:#f7f7fb;--muted:#a5a5b8;--accent:#ff4d78;--accent2:#8d6bff;--ok:#22c55e}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#34204b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
@@ -26,7 +26,7 @@ main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .eyebrow{color:#ffb2c4;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;align-items:center}
 .controls input,.controls select,.field{background:var(--panel);color:var(--text);border:1px solid #ffffff20;border-radius:11px;padding:12px}
-.search-wrap{position:relative;flex:1;min-width:200px;display:flex;align-items:center}
+.search-wrap{position:relative;flex:1;min-width:220px;display:flex;align-items:center}
 .search-wrap input{width:100%;padding-right:36px}
 .clear-x{position:absolute;right:8px;background:transparent;border:0;color:var(--muted);padding:4px 8px;font-size:15px}
 .clear-x:hover{color:var(--text)}
@@ -81,9 +81,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <main>
 <section class="hero">
  <div>
-  <div class="eyebrow" id="heroEyebrow">ਇੱਕ ਥਾਂ। ਹਰ ਭਾਰਤੀ ਰੰਗ।</div>
+  <div class="eyebrow" id="heroEyebrow">ਸਟੇਟ ਵਾਈਜ਼ · ਕੰਟਰੀ ਵਾਈਜ਼ · ਹਰ ਭਾਸ਼ਾ</div>
   <h1 id="heroTitle">ਬੀਟ ਮਹਿਸੂਸ ਕਰੋ।<br><span style="color:#ff91ae">ਆਪਣਾ ਮੂਡ ਚਲਾਓ।</span></h1>
-  <p id="heroDesc">ਪੂਰੇ ਭਾਰਤ ਵਿੱਚੋਂ ਨਵੇਂ ਗਾਣੇ ਅਤੇ ਮਸ਼ਹੂਰ ਮਿਊਜ਼ਿਕ ਵੀਡੀਓ ਖੋਜੋ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਇੰਗਲਿਸ਼, ਤਾਮਿਲ, ਤੇਲਗੂ ਅਤੇ ਹੋਰ।</p>
+  <p id="heroDesc">ਭਾਰਤ ਦੇ ਹਰ ਸਟੇਟ, ਹਰ ਭਾਸ਼ਾ ਅਤੇ ਦੁਨੀਆ ਦੇ ਕਿਸੇ ਵੀ ਦੇਸ਼ ਦੇ ਗਾਣੇ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਇੰਗਲਿਸ਼, ਬੰਗਾਲੀ, ਮਲਿਆਲਮ, ਤਾਮਿਲ, ਤੇਲਗੂ, ਚਾਈਨੀਜ਼ ਜਾਂ ਕੋਈ ਵੀ — ਇੱਕ ਥਾਂ ਸਰਚ ਅਤੇ ਪਲੇ ਕਰੋ।</p>
   <button id="startBtn">▶ ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ</button>
  </div>
  <div class="hero-art">🎧</div>
@@ -91,22 +91,53 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 <div class="controls">
  <div class="search-wrap">
-  <input id="searchBox" placeholder="ਕੋਈ ਵੀ ਗਾਣਾ, ਸ਼ਬਦ ਜਾਂ ਸਿੰਗਰ ਸਰਚ ਕਰੋ (ਜਿਵੇਂ Cheema / Sukoon)…">
+  <input id="searchBox" placeholder="ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…">
   <button type="button" class="clear-x" id="clearSearchBtn" title="Clear search" aria-label="Clear search">✕</button>
  </div>
- <select id="language">
-  <option value="all" data-pa="ਸਾਰੀਆਂ ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ" data-en="All Indian languages">ਸਾਰੀਆਂ ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ</option>
+
+ <!-- State / Region Filter -->
+ <select id="stateFilter" title="Select State / Region">
+  <option value="all" data-pa="ਸਾਰੇ ਸਟੇਟ / ਖੇਤਰ" data-en="All States / Regions">ਸਾਰੇ ਸਟੇਟ / ਖੇਤਰ</option>
+  <option value="Punjab" data-pa="ਪੰਜਾਬ (Punjab)" data-en="Punjab">ਪੰਜਾਬ (Punjab)</option>
+  <option value="Haryana" data-pa="ਹਰਿਆਣਾ (Haryana)" data-en="Haryana">ਹਰਿਆਣਾ (Haryana)</option>
+  <option value="West Bengal" data-pa="ਪੱਛਮੀ ਬੰਗਾਲ (West Bengal)" data-en="West Bengal">ਪੱਛਮੀ ਬੰਗਾਲ (West Bengal)</option>
+  <option value="Kerala" data-pa="ਕੇਰਲਾ (Kerala)" data-en="Kerala">ਕੇਰਲਾ (Kerala)</option>
+  <option value="Tamil Nadu" data-pa="ਤਾਮਿਲਨਾਡੂ (Tamil Nadu)" data-en="Tamil Nadu">ਤਾਮਿਲਨਾਡੂ (Tamil Nadu)</option>
+  <option value="Andhra & Telangana" data-pa="ਆਂਧਰਾ / ਤੇਲੰਗਾਨਾ (AP & TS)" data-en="Andhra & Telangana">ਆਂਧਰਾ / ਤੇਲੰਗਾਨਾ (AP & TS)</option>
+  <option value="Karnataka" data-pa="ਕਰਨਾਟਕ (Karnataka)" data-en="Karnataka">ਕਰਨਾਟਕ (Karnataka)</option>
+  <option value="Maharashtra" data-pa="ਮਹਾਰਾਸ਼ਟਰ (Maharashtra)" data-en="Maharashtra">ਮਹਾਰਾਸ਼ਟਰ (Maharashtra)</option>
+  <option value="North India (Hindi)" data-pa="ਉੱਤਰ ਭਾਰਤ / ਹਿੰਦੀ ਖੇਤਰ" data-en="North India (Hindi)">ਉੱਤਰ ਭਾਰਤ / ਹਿੰਦੀ ਖੇਤਰ</option>
+ </select>
+
+ <!-- Country Filter -->
+ <select id="countryFilter" title="Select Country">
+  <option value="IN" data-pa="ਭਾਰਤ (India)" data-en="India">ਭਾਰਤ (India)</option>
+  <option value="GLOBAL" data-pa="ਦੁਨੀਆ ਭਰ (Worldwide / Any)" data-en="Worldwide / Any">ਦੁਨੀਆ ਭਰ (Worldwide / Any)</option>
+  <option value="US" data-pa="ਅਮਰੀਕਾ (USA)" data-en="USA">ਅਮਰੀਕਾ (USA)</option>
+  <option value="GB" data-pa="ਯੂਕੇ (UK)" data-en="UK">ਯੂਕੇ (UK)</option>
+  <option value="CA" data-pa="ਕੈਨੇਡਾ (Canada)" data-en="Canada">ਕੈਨੇਡਾ (Canada)</option>
+  <option value="KR" data-pa="ਸਾਊਥ ਕੋਰੀਆ (South Korea)" data-en="South Korea">ਸਾਊਥ ਕੋਰੀਆ (South Korea)</option>
+  <option value="CN" data-pa="ਚੀਨ / ਹਾਂਗਕਾਂਗ (China / HK)" data-en="China / HK">ਚੀਨ / ਹਾਂਗਕਾਂਗ (China / HK)</option>
+  <option value="AE" data-pa="ਯੂਏਈ (UAE)" data-en="UAE">ਯੂਏਈ (UAE)</option>
+ </select>
+
+ <!-- Song Language Filter -->
+ <select id="language" title="Select Song Language">
+  <option value="all" data-pa="ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ (Any Language)" data-en="Any Language">ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ (Any Language)</option>
   <option value="Punjabi" data-pa="ਪੰਜਾਬੀ" data-en="Punjabi">ਪੰਜਾਬੀ</option>
   <option value="Hindi" data-pa="ਹਿੰਦੀ" data-en="Hindi">ਹਿੰਦੀ</option>
   <option value="English" data-pa="ਇੰਗਲਿਸ਼ (English)" data-en="English">ਇੰਗਲਿਸ਼ (English)</option>
-  <option value="Tamil" data-pa="ਤਾਮਿਲ" data-en="Tamil">ਤਾਮਿਲ</option>
-  <option value="Telugu" data-pa="ਤੇਲਗੂ" data-en="Telugu">ਤੇਲਗੂ</option>
-  <option value="Malayalam" data-pa="ਮਲਿਆਲਮ" data-en="Malayalam">ਮਲਿਆਲਮ</option>
-  <option value="Kannada" data-pa="ਕੰਨੜ" data-en="Kannada">ਕੰਨੜ</option>
-  <option value="Bengali" data-pa="ਬੰਗਾਲੀ" data-en="Bengali">ਬੰਗਾਲੀ</option>
-  <option value="Marathi" data-pa="ਮਰਾਠੀ" data-en="Marathi">ਮਰਾਠੀ</option>
-  <option value="Haryanvi" data-pa="ਹਰਿਆਣਵੀ" data-en="Haryanvi">ਹਰਿਆਣਵੀ</option>
+  <option value="Bengali" data-pa="ਬੰਗਾਲੀ (Bengali)" data-en="Bengali">ਬੰਗਾਲੀ (Bengali)</option>
+  <option value="Malayalam" data-pa="ਮਲਿਆਲਮ (Malayalam)" data-en="Malayalam">ਮਲਿਆਲਮ (Malayalam)</option>
+  <option value="Tamil" data-pa="ਤਾਮਿਲ (Tamil)" data-en="Tamil">ਤਾਮਿਲ (Tamil)</option>
+  <option value="Telugu" data-pa="ਤੇਲਗੂ (Telugu)" data-en="Telugu">ਤੇਲਗੂ (Telugu)</option>
+  <option value="Kannada" data-pa="ਕੰਨੜ (Kannada)" data-en="Kannada">ਕੰਨੜ (Kannada)</option>
+  <option value="Marathi" data-pa="ਮਰਾਠੀ (Marathi)" data-en="Marathi">ਮਰਾਠੀ (Marathi)</option>
+  <option value="Haryanvi" data-pa="ਹਰਿਆਣਵੀ (Haryanvi)" data-en="Haryanvi">ਹਰਿਆਣਵੀ (Haryanvi)</option>
+  <option value="Chinese" data-pa="ਚਾਈਨੀਜ਼ (Chinese)" data-en="Chinese">ਚਾਈਨੀਜ਼ (Chinese)</option>
+  <option value="Korean" data-pa="ਕੋਰੀਅਨ (Korean)" data-en="Korean">ਕੋਰੀਅਨ (Korean)</option>
  </select>
+
  <button id="searchBtn">ਸਰਚ</button>
  <button class="secondary" id="refreshBtn" title="Refresh feed">↻ ਰਿਫ੍ਰੈਸ਼</button>
 </div>
@@ -114,9 +145,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="tabs">
  <button class="tab active" data-tab="latest" id="tabLatest">✨ ਨਵੇਂ ਰਿਲੀਜ਼</button>
  <button class="tab" data-tab="top10" id="tabTop10">🔥 ਟਾਪ 10</button>
- <button class="tab" data-tab="top50" id="tabTop50">🏆 ਟਾਪ 50</button>
+ <button class="tab" data-tab="top20" id="tabTop20">🏆 ਟਾਪ 20</button>
 </div>
-<div class="section-head"><h2 id="sectionTitle">ਨਵਾਂ ਭਾਰਤੀ ਸੰਗੀਤ</h2><small id="updated">ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ</small></div>
+<div class="section-head"><h2 id="sectionTitle">ਨਵੇਂ ਗਾਣੇ</h2><small id="updated">ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ</small></div>
 <div id="songGrid" class="grid"><div class="empty" id="initialEmptyMsg">ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</div></div>
 
 <!-- Optional Donation QR Section -->
@@ -150,10 +181,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <option value="Punjabi">Punjabi</option>
     <option value="Hindi">Hindi</option>
     <option value="English">English</option>
+    <option value="Bengali">Bengali</option>
+    <option value="Malayalam">Malayalam</option>
     <option value="Tamil">Tamil</option>
     <option value="Telugu">Telugu</option>
+    <option value="Kannada">Kannada</option>
+    <option value="Marathi">Marathi</option>
     <option value="Haryanvi">Haryanvi</option>
-    <option value="Other Indian">Other Indian</option>
+    <option value="Other / Global">Other / Global</option>
    </select>
    <input class="field" id="nrLink" type="url" placeholder="YouTube / Audio Link (https://...)">
    <textarea class="field" id="nrNotes" rows="2" placeholder="ਰਿਲੀਜ਼ ਤਾਰੀਖ, ਪ੍ਰਮੋਸ਼ਨ ਨੋਟ ਜਾਂ ਸੰਪਰਕ ਜਾਣਕਾਰੀ..."></textarea>
@@ -273,16 +308,16 @@ const I18N = {
   loginBtn: "✉ ਈਮੇਲ ਲੌਗਇਨ",
   logoutBtn: "ਲੌਗਆਊਟ",
   settingsBtn: "⚙ API ਸੈਟਿੰਗਜ਼",
-  heroEyebrow: "ਇੱਕ ਥਾਂ। ਹਰ ਭਾਰਤੀ ਰੰਗ।",
+  heroEyebrow: "ਸਟੇਟ ਵਾਈਜ਼ · ਕੰਟਰੀ ਵਾਈਜ਼ · ਹਰ ਭਾਸ਼ਾ",
   heroTitle: 'ਬੀਟ ਮਹਿਸੂਸ ਕਰੋ।<br><span style="color:#ff91ae">ਆਪਣਾ ਮੂਡ ਚਲਾਓ।</span>',
-  heroDesc: "ਪੂਰੇ ਭਾਰਤ ਵਿੱਚੋਂ ਨਵੇਂ ਗਾਣੇ ਅਤੇ ਮਸ਼ਹੂਰ ਮਿਊਜ਼ਿਕ ਵੀਡੀਓ ਖੋਜੋ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਇੰਗਲਿਸ਼, ਤਾਮਿਲ, ਤੇਲਗੂ ਅਤੇ ਹੋਰ।",
+  heroDesc: "ਭਾਰਤ ਦੇ ਹਰ ਸਟੇਟ, ਹਰ ਭਾਸ਼ਾ ਅਤੇ ਦੁਨੀਆ ਦੇ ਕਿਸੇ ਵੀ ਦੇਸ਼ ਦੇ ਗਾਣੇ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਇੰਗਲਿਸ਼, ਬੰਗਾਲੀ, ਮਲਿਆਲਮ, ਤਾਮਿਲ, ਤੇਲਗੂ, ਚਾਈਨੀਜ਼ ਜਾਂ ਕੋਈ ਵੀ — ਇੱਕ ਥਾਂ ਸਰਚ ਅਤੇ ਪਲੇ ਕਰੋ।",
   startBtn: "▶ ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ",
-  searchPlaceholder: "ਕੋਈ ਵੀ ਗਾਣਾ, ਸ਼ਬਦ ਜਾਂ ਸਿੰਗਰ ਸਰਚ ਕਰੋ (ਜਿਵੇਂ Cheema / Sukoon)…",
+  searchPlaceholder: "ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…",
   searchBtn: "ਸਰਚ",
   refreshBtn: "↻ ਰਿਫ੍ਰੈਸ਼",
   tabLatest: "✨ ਨਵੇਂ ਰਿਲੀਜ਼",
   tabTop10: "🔥 ਟਾਪ 10",
-  tabTop50: "🏆 ਟਾਪ 50",
+  tabTop20: "🏆 ਟਾਪ 20",
   feedReady: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ",
   loadingFeed: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…",
   noMatchingSongs: "ਕੋਈ ਮੈਚਿੰਗ ਗਾਣਾ ਨਹੀਂ ਮਿਲਿਆ।",
@@ -368,16 +403,16 @@ const I18N = {
   loginBtn: "✉ Email Login",
   logoutBtn: "Logout",
   settingsBtn: "⚙ API Settings",
-  heroEyebrow: "One place. Every vibe.",
+  heroEyebrow: "State-wise · Country-wise · Any Language",
   heroTitle: 'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
-  heroDesc: "Discover fresh releases and popular music videos — English, Punjabi, Hindi, Tamil, Telugu, and more.",
+  heroDesc: "Search and play songs from any Indian state, any country worldwide, and any language — English, Punjabi, Hindi, Bengali, Malayalam, Tamil, Telugu, Chinese, or more.",
   startBtn: "▶ Start listening",
-  searchPlaceholder: "Search any song name, word or singer (e.g. Cheema / Sukoon)…",
+  searchPlaceholder: "Search any song, artist or language (English, Bengali, Malayalam, Chinese, Cheema)…",
   searchBtn: "Search",
   refreshBtn: "↻ Refresh",
   tabLatest: "✨ Latest releases",
   tabTop10: "🔥 Top 10",
-  tabTop50: "🏆 Top 50",
+  tabTop20: "🏆 Top 20",
   feedReady: "Music feed ready",
   loadingFeed: "Loading music feed…",
   noMatchingSongs: "No matching songs found.",
@@ -458,6 +493,35 @@ const I18N = {
  }
 };
 
+const STATE_CONFIG = {
+ all: { queryHint: '', audio: '', defaultLang: '' },
+ Punjab: { queryHint: 'Punjabi song', audio: 'pa', defaultLang: 'Punjabi' },
+ Haryana: { queryHint: 'Haryanvi song', audio: 'hi', defaultLang: 'Haryanvi' },
+ 'West Bengal': { queryHint: 'Bengali song', audio: 'bn', defaultLang: 'Bengali' },
+ Kerala: { queryHint: 'Malayalam song', audio: 'ml', defaultLang: 'Malayalam' },
+ 'Tamil Nadu': { queryHint: 'Tamil song', audio: 'ta', defaultLang: 'Tamil' },
+ 'Andhra & Telangana': { queryHint: 'Telugu song', audio: 'te', defaultLang: 'Telugu' },
+ Karnataka: { queryHint: 'Kannada song', audio: 'kn', defaultLang: 'Kannada' },
+ Maharashtra: { queryHint: 'Marathi song', audio: 'mr', defaultLang: 'Marathi' },
+ 'North India (Hindi)': { queryHint: 'Hindi song', audio: 'hi', defaultLang: 'Hindi' }
+};
+
+const LANG_AUDIO_MAP = {
+ all: '',
+ Punjabi: 'pa',
+ Hindi: 'hi',
+ English: 'en',
+ Bengali: 'bn',
+ Malayalam: 'ml',
+ Tamil: 'ta',
+ Telugu: 'te',
+ Kannada: 'kn',
+ Marathi: 'mr',
+ Haryanvi: 'hi',
+ Chinese: 'zh',
+ Korean: 'ko'
+};
+
 let uiLang = (localStorage.getItem(UI_LANG_STORAGE_KEY) === 'en') ? 'en' : 'pa';
 
 function loadSavedSession(){
@@ -508,7 +572,7 @@ function applyUiLanguage(lang){
  const textIds = [
   'navNewRelease','navDonate','navEarn','loginBtn','logoutBtn','settingsBtn',
   'heroEyebrow','heroDesc','startBtn','searchBtn','refreshBtn',
-  'tabLatest','tabTop10','tabTop50',
+  'tabLatest','tabTop10','tabTop20',
   'donateEyebrow','donateHeading','donateDescPa','donateDescEn','donateQrHint',
   'nrEyebrow','nrHeading','nrDesc','nrSubmitBtn',
   'waEyebrow','waHeading','waDesc','waOpenChatBtn',
@@ -538,7 +602,7 @@ function applyUiLanguage(lang){
  if($('otpCodeInput')) $('otpCodeInput').placeholder = t.otpCodeInput;
  if($('apiKey')) $('apiKey').placeholder = t.apiKey;
 
- document.querySelectorAll('#language option').forEach(opt=>{
+ document.querySelectorAll('#language option, #stateFilter option, #countryFilter option').forEach(opt=>{
   const label = opt.getAttribute(uiLang === 'en' ? 'data-en' : 'data-pa');
   if(label) opt.textContent = label;
  });
@@ -647,21 +711,7 @@ function openLoginModal(){
  $('loginEmailInput').focus();
 }
 
-const LANG_CONFIG={
- all:{q:'new song official music video -shorts -teaser -trailer -status -ringtone',audio:'en',must:[],block:[]},
- Punjabi:{q:'new Punjabi song official music video -shorts -teaser -trailer -status',audio:'pa',must:['punjabi','sidhu','karan aujla','diljit','ap dhillon','shubh','ammy virk','gippy','parmish','babbu maan','gurdas','nimrat','sunanda','jassie','harrdy','b praak','jaani','navaan','prem dhillon','arjan','jordan sandhu','kulwinder','mankirt','ranjit bawa','tarsem jassar','sartaj','ਸੌਂਗ','ਗੀਤ','ਪੰਜਾਬੀ'],block:['bhojpuri','tamil song','telugu song','malayalam song','kannada song','marathi song','haryanvi song']},
- Hindi:{q:'new Hindi song Bollywood official music video -shorts -teaser -trailer -status',audio:'hi',must:['hindi','bollywood','arijit','jubin','shreya','neha kakkar','atif','vishal','pritam','tanishk','badshah','yo yo','t-series','zee music','sony music india','tips official','saregama','गाना','गीत','हिंदी'],block:['punjabi song','bhojpuri','tamil song','telugu song','malayalam song','kannada song','haryanvi song']},
- English:{q:'top English songs official music video -shorts -status',audio:'en',must:[],block:['punjabi song','hindi song','bhojpuri','tamil song','telugu song','malayalam song','kannada song','marathi song','haryanvi song']},
- Tamil:{q:'new Tamil song official music video -shorts -teaser -trailer -status',audio:'ta',must:['tamil','anirudh','ar rahman','yuvan','gv prakash','sid sriram','vijay','dhanush','kollywood','பாடல்','தமிழ்'],block:['telugu song','malayalam song','kannada song','hindi song','punjabi song']},
- Telugu:{q:'new Telugu song official music video -shorts -teaser -trailer -status',audio:'te',must:['telugu','tollywood','thaman','devi sri prasad','dsp','sid sriram','mahesh babu','allu arjun','prabhas','పాట','తెలుగు'],block:['tamil song','malayalam song','kannada song','hindi song','punjabi song']},
- Malayalam:{q:'new Malayalam song official music video -shorts -teaser -trailer -status',audio:'ml',must:['malayalam','mollywood','vineeth','sushin','hesham','mohanlal','mammootty','dulquer','ഗാനം','മലയാളം'],block:['tamil song','telugu song','kannada song','hindi song','punjabi song']},
- Kannada:{q:'new Kannada song official music video -shorts -teaser -trailer -status',audio:'kn',must:['kannada','sandalwood','arjun janya','vijay prakash','yash','sudeep','darshan','ಹಾಡು','ಕನ್ನಡ'],block:['tamil song','telugu song','malayalam song','hindi song','punjabi song']},
- Bengali:{q:'new Bengali song Bangla official music video -shorts -teaser -trailer -status',audio:'bn',must:['bengali','bangla','svf','windows','anupam roy','arijit','গান','বাংলা'],block:['hindi song','punjabi song','bhojpuri','tamil song']},
- Marathi:{q:'new Marathi song official music video -shorts -teaser -trailer -status',audio:'mr',must:['marathi','ajay atul','zingaat','sairat','गाणे','मराठी'],block:['hindi song','punjabi song','bhojpuri','tamil song']},
- Haryanvi:{q:'new Haryanvi song official music video -shorts -teaser -trailer -status',audio:'hi',must:['haryanvi','sapna choudhary','masoom sharma','renuka panwar','khasa aala chahar','gulzaar chhaniwala','dhanda nyoliwala','हरियाणवी'],block:['punjabi song','bhojpuri','tamil song','telugu song']}
-};
-
-const NON_SONG_WORDS=['#shorts','shorts','status','whatsapp status','ringtone','teaser','trailer','dialogue','interview','podcast','vlog','reaction','behind the scenes','making of','tutorial','lesson','karaoke','instrumental only','8d audio','slowed','reverb','lofi flip'];
+const NON_SONG_WORDS=['#shorts','shorts','whatsapp status','ringtone','teaser','trailer','dialogue','interview','podcast','vlog','reaction','behind the scenes','making of','tutorial','lesson'];
 
 function parseDurationSec(iso){
  const m=String(iso||'').match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
@@ -677,60 +727,47 @@ function fmtSec(sec){
  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
 
-function isValidSong(v,lang,strictLang=true,isSearchMode=false){
+function isValidSong(v, isSearchMode=false){
  const title=(v.snippet?.title||'').toLowerCase();
- const desc=(v.snippet?.description||'').toLowerCase();
- const channel=(v.snippet?.channelTitle||'').toLowerCase();
  const tags=(v.snippet?.tags||[]).join(' ').toLowerCase();
- const combined=title+' '+channel+' '+tags+' '+desc.slice(0,300);
  const dur=parseDurationSec(v.contentDetails?.duration);
-
- if(dur && (dur<45 || dur>1200))return false;
+ if(dur && (dur<35 || dur>1800))return false;
  if(!isSearchMode && NON_SONG_WORDS.some(w=>title.includes(w)||tags.includes(w)))return false;
- if(isSearchMode && (title.includes('#shorts') || title.includes('whatsapp status')))return false;
-
- // English songs on YouTube often lack defaultAudioLanguage or explicit "english" tags,
- // so only block explicit other-language song tags/titles while allowing English tracks.
- if(lang === 'English'){
-  const cfg=LANG_CONFIG.English;
-  if(cfg.block.some(b=>title.includes(b)||tags.includes(b)))return false;
-  return true;
- }
-
- if(strictLang && lang!=='all'){
-  const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
-  const audioLang=(v.snippet?.defaultAudioLanguage||v.snippet?.defaultLanguage||'').toLowerCase();
-  if(cfg.block.some(b=>title.includes(b)||tags.includes(b)))return false;
-  const audioMatch=audioLang && audioLang.startsWith(cfg.audio);
-  const keywordMatch=cfg.must.some(k=>combined.includes(k));
-  if(!audioMatch && !keywordMatch)return false;
- }
+ if(title.includes('#shorts') || title.includes('whatsapp status'))return false;
  return true;
 }
 
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function formatViews(n){n=Number(n)||0;return n>=1e7?(n/1e7).toFixed(1)+'Cr views':n>=1e5?(n/1e5).toFixed(1)+'L views':n.toLocaleString()+' views';}
-function cacheKey(lang){return 'asmeMusicCacheV2_'+lang;}
-function searchCacheKey(lang,q){return 'asmeMusicSearchV1_'+lang+'_'+q.toLowerCase();}
 
-function readSearchCache(lang,q){
+function getFilterSignature(){
+ const st = ($('stateFilter') && $('stateFilter').value) || 'all';
+ const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
+ const la = ($('language') && $('language').value) || 'all';
+ return st + '__' + co + '__' + la;
+}
+
+function cacheKey(){return 'asmeMusicCacheV3_' + getFilterSignature();}
+function searchCacheKey(q){return 'asmeMusicSearchV2_' + getFilterSignature() + '_' + q.toLowerCase();}
+
+function readSearchCache(q){
  try{
-  const raw=localStorage.getItem(searchCacheKey(lang,q));
+  const raw=localStorage.getItem(searchCacheKey(q));
   if(!raw)return null;
   const parsed=JSON.parse(raw);
   return Array.isArray(parsed && parsed.items)?parsed.items:null;
  }catch(e){return null;}
 }
 
-function writeSearchCache(lang,q,items){
+function writeSearchCache(q,items){
  try{
-  localStorage.setItem(searchCacheKey(lang,q),JSON.stringify({items,ts:Date.now()}));
+  localStorage.setItem(searchCacheKey(q),JSON.stringify({items,ts:Date.now()}));
  }catch(e){}
 }
 
-function readCache(lang,allowExpired=false){
+function readCache(allowExpired=false){
  try{
-  const raw=localStorage.getItem(cacheKey(lang));
+  const raw=localStorage.getItem(cacheKey());
   if(!raw)return null;
   const data=JSON.parse(raw);
   if(!data || !Array.isArray(data.all) || !data.all.length)return null;
@@ -739,8 +776,8 @@ function readCache(lang,allowExpired=false){
  }catch(e){return null;}
 }
 
-function writeCache(lang,payload){
- try{localStorage.setItem(cacheKey(lang),JSON.stringify({...payload,ts:Date.now()}));}catch(e){}
+function writeCache(payload){
+ try{localStorage.setItem(cacheKey(),JSON.stringify({...payload,ts:Date.now()}));}catch(e){}
 }
 
 function applyFeedData(data,fromCache){
@@ -757,22 +794,43 @@ function applyFeedData(data,fromCache){
 
 async function yt(path,params){
  const u=new URL('https://www.googleapis.com/youtube/v3/'+path);
- Object.entries({...params,key:apiKey}).forEach(([k,v])=>u.searchParams.set(k,v));
+ Object.entries({...params,key:apiKey}).forEach(([k,v])=>{
+  if(v !== undefined && v !== null && String(v) !== '') u.searchParams.set(k,v);
+ });
  const r=await fetch(u);
  const d=await r.json();
  if(!r.ok)throw new Error(d.error?.message||'YouTube API error');
  return d;
 }
 
+function buildFeedQuery(){
+ const st = ($('stateFilter') && $('stateFilter').value) || 'all';
+ const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
+ const la = ($('language') && $('language').value) || 'all';
+ const parts = [];
+
+ if(la !== 'all') parts.push(la + ' song');
+ if(st !== 'all' && STATE_CONFIG[st] && STATE_CONFIG[st].queryHint){
+  if(la === 'all') parts.push(STATE_CONFIG[st].queryHint);
+ }
+ if(!parts.length){
+  if(co === 'KR') parts.push('K-pop Korean song');
+  else if(co === 'CN') parts.push('Chinese song');
+  else if(co === 'US' || co === 'GB' || co === 'CA') parts.push('top English songs');
+  else parts.push('popular songs official music video');
+ }
+ parts.push('-shorts -status');
+ return parts.join(' ');
+}
+
 async function fetchFeed(forceRefresh=false){
- const lang=$('language').value;
- const freshCached=readCache(lang,false);
+ const freshCached=readCache(false);
  if(!forceRefresh && freshCached){
   applyFeedData(freshCached,true);
   return;
  }
 
- const anyCached=readCache(lang,true);
+ const anyCached=readCache(true);
 
  if(!apiKey){
   if(anyCached){
@@ -788,34 +846,38 @@ async function fetchFeed(forceRefresh=false){
 
  $('updated').textContent = uiLang==='pa' ? 'ਗਾਣੇ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…' : 'Loading songs…';
  try{
-  const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
+  const st = ($('stateFilter') && $('stateFilter').value) || 'all';
+  const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
+  const la = ($('language') && $('language').value) || 'all';
+  const audioLang = LANG_AUDIO_MAP[la] || (STATE_CONFIG[st] && STATE_CONFIG[st].audio) || '';
+  const regionCode = co === 'GLOBAL' ? '' : co;
+  const q = buildFeedQuery();
+
   const baseParams={
    part:'snippet',
    type:'video',
    videoCategoryId:'10',
-   regionCode: lang==='English' ? 'US' : 'IN',
-   relevanceLanguage:cfg.audio,
-   maxResults:'50',
-   q:cfg.q
+   regionCode,
+   relevanceLanguage: audioLang,
+   maxResults:'20',
+   q
   };
-  if(lang !== 'English'){
-   baseParams.publishedAfter = new Date(Date.now()-120*24*60*60*1000).toISOString();
-  }
+
   const [latestRes, topLatestRes]=await Promise.all([
    yt('search',{...baseParams,order:'date'}),
    yt('search',{...baseParams,order:'viewCount'})
   ]);
   const ids=[...new Set([...(latestRes.items||[]),...(topLatestRes.items||[])].map(x=>x.id&&x.id.videoId).filter(Boolean))];
-  if(!ids.length)throw new Error('No songs found for this language. Try Refresh.');
+  if(!ids.length)throw new Error('No songs found for this selection. Try Refresh.');
 
   const items=[];
-  for(let i=0;i<ids.length;i+=50){
-   const chunk=ids.slice(i,i+50);
+  for(let i=0;i<ids.length;i+=20){
+   const chunk=ids.slice(i,i+20);
    const details=await yt('videos',{part:'snippet,statistics,contentDetails',id:chunk.join(',')});
    items.push(...(details.items||[]));
   }
 
-  let valid=items.filter(v=>isValidSong(v,lang,true,false)).map(v=>({
+  let valid=items.filter(v=>isValidSong(v,false)).map(v=>({
    id:v.id,
    title:v.snippet.title,
    channel:v.snippet.channelTitle,
@@ -824,18 +886,7 @@ async function fetchFeed(forceRefresh=false){
    thumb:v.snippet.thumbnails.medium?.url||v.snippet.thumbnails.default?.url||''
   }));
 
-  if(!valid.length){
-   valid=items.filter(v=>isValidSong(v,lang,false,false)).map(v=>({
-    id:v.id,
-    title:v.snippet.title,
-    channel:v.snippet.channelTitle,
-    date:v.snippet.publishedAt,
-    views:Number((v.statistics&&v.statistics.viewCount)||0),
-    thumb:v.snippet.thumbnails.medium?.url||v.snippet.thumbnails.default?.url||''
-   }));
-  }
-
-  if(!valid.length)throw new Error('No full songs matched after filtering Shorts. Click Refresh.');
+  if(!valid.length)throw new Error('No songs matched after filtering Shorts. Click Refresh.');
 
   const latestIds=new Set((latestRes.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean));
   const latestSongs=[...valid].filter(x=>latestIds.has(x.id)).sort((a,b)=>new Date(b.date)-new Date(a.date));
@@ -843,7 +894,7 @@ async function fetchFeed(forceRefresh=false){
   const topSongs=[...valid].sort((a,b)=>b.views-a.views);
 
   const payload={all:valid,latestSongs:finalLatest,topSongs,ts:Date.now()};
-  writeCache(lang,payload);
+  writeCache(payload);
   applyFeedData(payload,false);
  }catch(e){
   if(anyCached){
@@ -878,9 +929,8 @@ async function performSearch(rawQuery){
   return;
  }
 
- const lang=$('language').value;
  const localMatches=getLocalMatches(q);
- const cachedSearch=readSearchCache(lang,q) || [];
+ const cachedSearch=readSearchCache(q) || [];
 
  if(!apiKey){
   const merged=new Map();
@@ -893,34 +943,43 @@ async function performSearch(rawQuery){
   return;
  }
 
- const cfg=LANG_CONFIG[lang]||LANG_CONFIG.all;
+ const st = ($('stateFilter') && $('stateFilter').value) || 'all';
+ const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
+ const la = ($('language') && $('language').value) || 'all';
+ const audioLang = LANG_AUDIO_MAP[la] || '';
+ const regionCode = co === 'GLOBAL' ? '' : co;
+
  $('updated').textContent = uiLang==='pa' ? '"'+q+'" ਲਈ ਸਰਚ ਹੋ ਰਿਹਾ ਹੈ…' : 'Searching YouTube for "'+q+'"…';
 
  try{
-  const queryText = (lang !== 'all' && lang !== 'English')
-   ? (q + ' ' + lang + ' song -shorts -status')
-   : (q + ' -shorts -status');
+  const queryParts = [q];
+  if(la !== 'all' && !q.toLowerCase().includes(la.toLowerCase())){
+   queryParts.push(la);
+  }else if(st !== 'all' && STATE_CONFIG[st] && STATE_CONFIG[st].defaultLang && !q.toLowerCase().includes(STATE_CONFIG[st].defaultLang.toLowerCase())){
+   queryParts.push(STATE_CONFIG[st].defaultLang);
+  }
+  queryParts.push('song -shorts -status');
 
   const res = await yt('search',{
    part: 'snippet',
    type: 'video',
    videoCategoryId: '10',
-   regionCode: lang==='English' ? 'US' : 'IN',
-   relevanceLanguage: cfg.audio,
-   maxResults: '50',
-   q: queryText
+   regionCode,
+   relevanceLanguage: audioLang,
+   maxResults: '20',
+   q: queryParts.join(' ')
   });
 
   const ids=[...new Set((res.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean))];
   let fetched=[];
   if(ids.length){
    const details=[];
-   for(let i=0;i<ids.length;i+=50){
-    const chunk=ids.slice(i,i+50);
+   for(let i=0;i<ids.length;i+=20){
+    const chunk=ids.slice(i,i+20);
     const det=await yt('videos',{part:'snippet,statistics,contentDetails',id:chunk.join(',')});
     details.push(...(det.items||[]));
    }
-   fetched=details.filter(v=>isValidSong(v,lang,false,true)).map(v=>({
+   fetched=details.filter(v=>isValidSong(v,true)).map(v=>({
     id:v.id,
     title:v.snippet.title,
     channel:v.snippet.channelTitle,
@@ -938,7 +997,7 @@ async function performSearch(rawQuery){
   });
   searchResults=Array.from(combinedMap.values());
   if(searchResults.length){
-   writeSearchCache(lang,q,searchResults);
+   writeSearchCache(q,searchResults);
   }
   render();
   $('updated').textContent = uiLang==='pa'
@@ -967,27 +1026,35 @@ function currentList(){
  return tab==='latest'?(window.latestSongs||[]):(window.topSongs||[]);
 }
 
+function getSelectedLabel(selectId, fallbackPa, fallbackEn){
+ const sel = $(selectId);
+ const opt = sel && sel.options[sel.selectedIndex];
+ if(!opt) return uiLang==='en' ? fallbackEn : fallbackPa;
+ return opt.getAttribute(uiLang==='en' ? 'data-en' : 'data-pa') || (uiLang==='en' ? fallbackEn : fallbackPa);
+}
+
 function render(){
  const list=currentList();
  const t=I18N[uiLang];
- const selectedOpt=$('language') && $('language').options[$('language').selectedIndex];
- const langLabel = selectedOpt
-  ? (uiLang==='en' ? (selectedOpt.getAttribute('data-en') || 'Indian') : (selectedOpt.getAttribute('data-pa') || 'ਭਾਰਤੀ'))
-  : (uiLang==='en' ? 'Indian' : 'ਭਾਰਤੀ');
+ const langLabel = getSelectedLabel('language', 'ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ', 'Any Language');
+ const stateVal = ($('stateFilter') && $('stateFilter').value) || 'all';
+ const stateLabel = getSelectedLabel('stateFilter', 'ਸਾਰੇ ਸਟੇਟ', 'All States');
+ const countryLabel = getSelectedLabel('countryFilter', 'ਭਾਰਤ', 'India');
 
  if(activeQuery){
   $('sectionTitle').textContent = uiLang==='pa'
    ? '"'+activeQuery+'" ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਗਾਣੇ ('+list.length+')'
    : 'Songs matching "'+activeQuery+'" ('+list.length+')';
  }else{
+  const scope = stateVal !== 'all' ? (stateLabel + ' · ' + langLabel) : (countryLabel + ' · ' + langLabel);
   if(uiLang==='pa'){
-   $('sectionTitle').textContent = tab==='latest' ? 'ਨਵੇਂ '+langLabel+' ਗਾਣੇ' : tab==='top10' ? 'ਟਾਪ 10 ਨਵੇਂ '+langLabel+' ਗਾਣੇ' : 'ਟਾਪ 50 ਨਵੇਂ '+langLabel+' ਗਾਣੇ';
+   $('sectionTitle').textContent = tab==='latest' ? 'ਨਵੇਂ ਗਾਣੇ ('+scope+')' : tab==='top10' ? 'ਟਾਪ 10 ਗਾਣੇ ('+scope+')' : 'ਟਾਪ 20 ਗਾਣੇ ('+scope+')';
   }else{
-   $('sectionTitle').textContent = tab==='latest' ? 'Latest '+langLabel+' songs' : tab==='top10' ? 'Top 10 new '+langLabel+' songs' : 'Top 50 new '+langLabel+' songs';
+   $('sectionTitle').textContent = tab==='latest' ? 'Latest songs ('+scope+')' : tab==='top10' ? 'Top 10 songs ('+scope+')' : 'Top 20 songs ('+scope+')';
   }
  }
 
- const shown=activeQuery?list:(tab==='top10'?list.slice(0,10):tab==='top50'?list.slice(0,50):list);
+ const shown=activeQuery?list:(tab==='top10'?list.slice(0,10):tab==='top20'?list.slice(0,20):list);
  $('songGrid').innerHTML=shown.length?shown.map((s,i)=>`<article class="song" data-id="${esc(s.id)}"><img class="thumb" src="${esc(s.thumb)}" loading="lazy"><div class="song-info"><div class="song-title">${(!activeQuery && tab!=='latest')?'<span class="rank">#'+(i+1)+'</span>':''}${esc(s.title)}</div><div class="meta">${esc(s.channel)} · ${formatViews(s.views)}</div></div></article>`).join(''):'<div class="empty">'+esc(t.noMatchingSongs)+'</div>';
  document.querySelectorAll('.song[data-id]').forEach(el=>el.addEventListener('click',()=>playSong(el.dataset.id)));
 }
@@ -997,7 +1064,7 @@ function setQueue(){
   queue=[...(searchResults||[])];
   return;
  }
- queue=currentList().slice(0,tab==='top10'?10:50);
+ queue=currentList().slice(0,tab==='top10'?10:20);
 }
 
 function playSong(id){
@@ -1182,10 +1249,14 @@ $('clearSearchBtn').onclick=()=>{
  $('searchBox').focus();
 };
 
-$('language').onchange=()=>{
+function onFilterChange(){
  queue=[];current=-1;
  if(activeQuery){performSearch(activeQuery);}else{fetchFeed(false);}
-};
+}
+$('language').onchange = onFilterChange;
+$('stateFilter').onchange = onFilterChange;
+$('countryFilter').onchange = onFilterChange;
+
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
  b.classList.add('active');
