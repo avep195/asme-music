@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10101a">
-<title>ASME Music 🎵 — State, Country & Global Music Hub</title>
+<title>ASME Music 🎵 — Country & Global Music Hub</title>
 <style>
 :root{--bg:#0b0b12;--panel:#151521;--panel2:#1c1c2b;--text:#f7f7fb;--muted:#a5a5b8;--accent:#ff4d78;--accent2:#8d6bff;--ok:#22c55e}
 *{box-sizing:border-box}
@@ -18,16 +18,17 @@ button,.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-grad
 button:disabled{opacity:.6;cursor:not-allowed}
 button:active{transform:scale(.98)}
 button.secondary{background:var(--panel2);border:1px solid #ffffff18;color:var(--text)}
-.lang-box{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid #ffffff24;border-radius:12px;padding:3px 8px 3px 10px}
-.lang-icon{font-size:15px;line-height:1;display:inline-flex;align-items:center;user-select:none}
-.lang-toggle{display:inline-flex;gap:2px}
-.lang-toggle button{padding:6px 10px;border-radius:9px;font-size:12px;background:transparent;border:0;color:var(--muted);font-weight:700}
+.lang-box{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel2);border:1px solid #ffffff20;border-radius:12px;padding:6px 8px 6px 12px}
+.lang-label-wrap{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--text)}
+.lang-icon{font-size:16px;line-height:1;display:inline-flex;align-items:center;user-select:none}
+.lang-toggle{display:inline-flex;background:#12121d;border:1px solid #ffffff1a;border-radius:10px;padding:2px;gap:2px}
+.lang-toggle button{padding:6px 10px;border-radius:8px;font-size:12px;background:transparent;border:0;color:var(--muted);font-weight:700}
 .lang-toggle button.active{background:linear-gradient(110deg,var(--accent),#ff895d);color:#fff}
 .user-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:1px solid #ffffff22;padding:10px 12px;border-radius:12px;font-size:12px;color:#e4e4f2;word-break:break-all}
 .badge-admin{background:#22c55e22;color:#6ee7b7;border:1px solid #22c55e55;padding:2px 7px;border-radius:999px;font-weight:700;font-size:11px;white-space:nowrap}
 
 /* Menu Drawer / Dropdown */
-.menu-panel{display:none;position:fixed;top:68px;right:22px;width:min(320px,calc(100vw - 28px));background:#151522;border:1px solid #ffffff26;border-radius:18px;padding:14px;box-shadow:0 18px 45px #000b;z-index:25;flex-direction:column;gap:8px}
+.menu-panel{display:none;position:fixed;top:68px;right:22px;width:min(330px,calc(100vw - 28px));background:#151522;border:1px solid #ffffff26;border-radius:18px;padding:14px;box-shadow:0 18px 45px #000b;z-index:25;flex-direction:column;gap:8px}
 .menu-panel.open{display:flex}
 .menu-item{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;background:var(--panel2);border:1px solid #ffffff14;color:var(--text);padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700}
 .menu-item:hover{border-color:#ff4d7877;background:#222236}
@@ -150,13 +151,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="nav">
   <div class="logo">ASME <span>Music 🎵</span></div>
   <div class="header-right">
-   <div class="lang-box" role="group" aria-label="Language Switcher">
-    <span class="lang-icon" title="Language / ਭਾਸ਼ਾ" aria-hidden="true">🌐</span>
-    <div class="lang-toggle">
-     <button type="button" id="uiLangPa" class="active">ਪੰਜਾਬੀ</button>
-     <button type="button" id="uiLangEn">English</button>
-    </div>
-   </div>
    <button type="button" id="navDonateBtn" onclick="document.getElementById('donateSection').scrollIntoView({behavior:'smooth'})">💝 ਡੋਨੇਟ</button>
    <button type="button" class="secondary" id="menuToggleBtn" aria-expanded="false" aria-controls="menuPanel">☰ ਮੀਨੂ</button>
   </div>
@@ -164,6 +158,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </header>
 
 <nav id="menuPanel" class="menu-panel" aria-label="Main Menu">
+ <div class="lang-box" role="group" aria-label="Language Switcher">
+  <span class="lang-label-wrap"><span class="lang-icon" aria-hidden="true">🌐</span><span id="langBoxLabel">ਭਾਸ਼ਾ / Language</span></span>
+  <div class="lang-toggle">
+   <button type="button" id="uiLangPa" class="active">ਪੰਜਾਬੀ</button>
+   <button type="button" id="uiLangEn">English</button>
+  </div>
+ </div>
  <span id="userStatusBadge" class="user-pill" style="display:none"></span>
  <button type="button" class="menu-item" id="navNewReleaseBtn">🎶 ਨਵਾਂ ਰਿਲੀਜ਼</button>
  <button type="button" class="menu-item" id="navEarnBtn">💸 ਸਾਡੇ ਨਾਲ ਕਮਾਈ ਕਰੋ</button>
@@ -177,9 +178,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <main>
 <section class="hero">
  <div>
-  <div class="eyebrow" id="heroEyebrow">ਸਟੇਟ ਵਾਈਜ਼ · ਕੰਟਰੀ ਵਾਈਜ਼ · ਹਰ ਭਾਸ਼ਾ</div>
+  <div class="eyebrow" id="heroEyebrow">ਕੰਟਰੀ ਵਾਈਜ਼ · ਹਰ ਭਾਸ਼ਾ</div>
   <h1 id="heroTitle">ਬੀਟ ਮਹਿਸੂਸ ਕਰੋ।<br><span style="color:#ff91ae">ਆਪਣਾ ਮੂਡ ਚਲਾਓ।</span></h1>
-  <p id="heroDesc">ਭਾਰਤ ਦੇ ਹਰ ਸਟੇਟ, ਹਰ ਭਾਸ਼ਾ ਅਤੇ ਦੁਨੀਆ ਦੇ ਕਿਸੇ ਵੀ ਦੇਸ਼ ਦੇ ਗਾਣੇ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਇੰਗਲਿਸ਼, ਬੰਗਾਲੀ, ਮਲਿਆਲਮ, ਤਾਮਿਲ, ਤੇਲਗੂ, ਚਾਈਨੀਜ਼ ਜਾਂ ਕੋਈ ਵੀ — ਇੱਕ ਥਾਂ ਸਰਚ ਅਤੇ ਪਲੇ ਕਰੋ।</p>
+  <p id="heroDesc">ਭਾਰਤ ਅਤੇ ਦੁਨੀਆ ਦੇ ਕਿਸੇ ਵੀ ਦੇਸ਼ ਦੇ ਅਤੇ ਹਰ ਭਾਸ਼ਾ ਦੇ ਗਾਣੇ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਇੰਗਲਿਸ਼, ਬੰਗਾਲੀ, ਮਲਿਆਲਮ, ਤਾਮਿਲ, ਤੇਲਗੂ, ਚਾਈਨੀਜ਼ ਜਾਂ ਕੋਈ ਵੀ — ਇੱਕ ਥਾਂ ਸਰਚ ਅਤੇ ਪਲੇ ਕਰੋ।</p>
   <button id="startBtn">▶ ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ</button>
  </div>
  <div class="hero-art">🎧</div>
@@ -204,8 +205,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
  <select id="language" title="Select Song Language">
   <option value="all" data-pa="ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ (Any Language)" data-en="Any Language">ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ (Any Language)</option>
-  <option value="Punjabi" data-pa="ਪੰਜਾਬੀ" data-en="Punjabi">ਪੰਜਾਬੀ</option>
-  <option value="Hindi" data-pa="ਹਿੰਦੀ" data-en="Hindi">ਹਿੰਦੀ</option>
+  <option value="Punjabi" data-pa="ਪੰਜਾਬੀ (Punjabi)" data-en="Punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+  <option value="Hindi" data-pa="ਹਿੰਦੀ (Hindi)" data-en="Hindi">ਹਿੰਦੀ (Hindi)</option>
   <option value="English" data-pa="ਇੰਗਲਿਸ਼ (English)" data-en="English">ਇੰਗਲਿਸ਼ (English)</option>
   <option value="Bengali" data-pa="ਬੰਗਾਲੀ (Bengali)" data-en="Bengali">ਬੰਗਾਲੀ (Bengali)</option>
   <option value="Malayalam" data-pa="ਮਲਿਆਲਮ (Malayalam)" data-en="Malayalam">ਮਲਿਆਲਮ (Malayalam)</option>
@@ -234,11 +235,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div>
   <div class="eyebrow" id="donateEyebrow">ਵਿਕਲਪਿਕ ਸਹਿਯੋਗ · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ</div>
   <h2 id="donateHeading" style="margin:8px 0;font-size:26px">💝 ASME Music ਨੂੰ ਸਪੋਰਟ ਕਰੋ (ਡੋਨੇਟ)</h2>
-  <p id="donateDescPa" style="color:#e3def2;line-height:1.55;margin:0 0 10px">
+  <p id="donateDesc" style="color:#e3def2;line-height:1.55;margin:0">
    ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।
-  </p>
-  <p id="donateDescEn" class="meta" style="margin:0">
-   If anyone wants to donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.
   </p>
  </div>
  <div class="donate-qr-box">
@@ -375,6 +373,7 @@ const MAX_SONG_SEC = 900; // 15 minutes
 
 const I18N = {
  pa: {
+  langBoxLabel: "ਭਾਸ਼ਾ / Language",
   menuToggleBtn: "☰ ਮੀਨੂ",
   navNewRelease: "🎶 ਨਵਾਂ ਰਿਲੀਜ਼", navDonate: "💝 ਡੋਨੇਟ", navEarn: "💸 ਸਾਡੇ ਨਾਲ ਕਮਾਈ ਕਰੋ",
   loginBtn: "✉ ਈਮੇਲ ਲੌਗਇਨ", logoutBtn: "ਲੌਗਆਊਟ", settingsBtn: "⚙ API ਸੈਟਿੰਗਜ਼",
@@ -387,8 +386,7 @@ const I18N = {
   tabLatest: "✨ ਨਵੇਂ ਰਿਲੀਜ਼", tabTop10: "🔥 ਟਾਪ 10", tabTop20: "🏆 ਟਾਪ 20",
   feedReady: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ", loadingFeed: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…", noMatchingSongs: "ਕੋਈ ਮੈਚਿੰਗ ਗਾਣਾ ਨਹੀਂ ਮਿਲਿਆ।",
   donateEyebrow: "ਵਿਕਲਪਿਕ ਸਹਿਯੋਗ · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ", donateHeading: "💝 ASME Music ਨੂੰ ਸਪੋਰਟ ਕਰੋ (ਡੋਨੇਟ)",
-  donateDescPa: "ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
-  donateDescEn: "ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
+  donateDesc: "ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
   donateQrHint: "UPI ਜਾਂ ਕੈਮਰੇ ਨਾਲ ਸਕੈਨ ਕਰਕੇ ਡੋਨੇਟ ਕਰੋ",
   nrEyebrow: "ਕਲਾਕਾਰ ਅਤੇ ਲੇਬਲ ਡੈਸਕ", nrHeading: "🎶 ਨਵਾਂ ਰਿਲੀਜ਼ / ਗਾਣਾ ਭੇਜੋ",
   nrDesc: "ਕੀ ਤੁਸੀਂ ਆਪਣਾ ਗਾਣਾ ASME Music 'ਤੇ ਲਿਆਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਹੇਠਾਂ ਵੇਰਵੇ ਭਰੋ ਅਤੇ WhatsApp ਸੁਨੇਹਾ ਤਿਆਰ ਕਰੋ।",
@@ -427,6 +425,7 @@ const I18N = {
   settingsNote: "ਇਹ key ਸਿਰਫ਼ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਰਹਿੰਦੀ ਹੈ।", closeSettings: "ਰੱਦ ਕਰੋ", saveSettings: "ਸੇਵ ਅਤੇ ਗਾਣੇ ਲੋਡ ਕਰੋ"
  },
  en: {
+  langBoxLabel: "Language",
   menuToggleBtn: "☰ Menu",
   navNewRelease: "🎶 New Release", navDonate: "💝 Donate", navEarn: "💸 Earn with us",
   loginBtn: "✉ Email Login", logoutBtn: "Logout", settingsBtn: "⚙ API Settings",
@@ -439,8 +438,7 @@ const I18N = {
   tabLatest: "✨ Latest releases", tabTop10: "🔥 Top 10", tabTop20: "🏆 Top 20",
   feedReady: "Music feed ready", loadingFeed: "Loading music feed…", noMatchingSongs: "No matching songs found.",
   donateEyebrow: "Optional Support · No Requirement", donateHeading: "💝 Support ASME Music (Donate)",
-  donateDescPa: "If anyone wants to donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
-  donateDescEn: "If anyone wants to donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
+  donateDesc: "If anyone wants to donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
   donateQrHint: "Scan with UPI or Camera to Donate",
   nrEyebrow: "Artist & Label Desk", nrHeading: "🎶 New Release / Submit Song",
   nrDesc: "Want to feature or release a song on ASME Music? Fill in the details below to prepare your WhatsApp request message.",
@@ -548,10 +546,10 @@ function applyUiLanguage(lang){
 
   const t = I18N[uiLang];
   const textIds = [
-   'menuToggleBtn','navNewRelease','navDonate','navEarn','loginBtn','logoutBtn','settingsBtn',
+   'langBoxLabel','menuToggleBtn','navNewRelease','navDonate','navEarn','loginBtn','logoutBtn','settingsBtn',
    'heroEyebrow','heroDesc','startBtn','searchBtn','refreshBtn',
    'tabLatest','tabTop10','tabTop20',
-   'donateEyebrow','donateHeading','donateDescPa','donateQrHint',
+   'donateEyebrow','donateHeading','donateDesc','donateQrHint',
    'nrEyebrow','nrHeading','nrDesc','nrSubmitBtn',
    'waEyebrow','waHeading','waDesc','waOpenChatBtn',
    'earnHeading','earnSub',
@@ -567,8 +565,6 @@ function applyUiLanguage(lang){
   ];
   textIds.forEach(id=>{ if($(id) && t[id] !== undefined) $(id).textContent = t[id]; });
 
-  if($('donateDescEn')) $('donateDescEn').style.display = (uiLang === 'en') ? 'none' : 'block';
-  if($('donateDescEn') && t.donateDescEn !== undefined) $('donateDescEn').textContent = t.donateDescEn;
   if($('heroTitle')) $('heroTitle').innerHTML = t.heroTitle;
   if($('adPromiseBox')) $('adPromiseBox').innerHTML = t.adPromiseBox;
   if($('settingsDesc')) $('settingsDesc').innerHTML = t.settingsDesc;
