@@ -232,7 +232,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div id="musicSessionView">
  <div class="controls">
   <div class="search-wrap">
-   <input id="searchBox" placeholder="ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…">
+   <input id="searchBox" value="ਨਿਊ ਸੌਂਗ" placeholder="ਨਿਊ ਸੌਂਗ ਜਾਂ ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਸਰਚ ਕਰੋ…">
    <button type="button" class="clear-x" id="clearSearchBtn" title="Clear search" aria-label="Clear search">✕</button>
   </div>
 
@@ -269,7 +269,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
  <div class="tabs">
   <button class="tab active" data-tab="latest" id="tabLatest">✨ ਨਵੇਂ ਗਾਣੇ</button>
-  <button class="tab" data-tab="newsong" id="tabNewSong">🔥 New Song</button>
   <button class="tab" data-tab="top50" id="tabTop50">🏆 ਟਾਪ 50</button>
  </div>
  <div class="section-head"><h2 id="sectionTitle">ਨਵੇਂ ਗਾਣੇ</h2><small id="updated">ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ</small></div>
@@ -430,9 +429,10 @@ const I18N = {
   yt50Desc: "ਕੋਈ ਸਰਚ ਸ਼ਬਦ ਜਾਂ YouTube Channel ID (UC...) ਭਰੋ ਅਤੇ ਸਿੱਧਾ ਇੱਥੇ 50 ਤੱਕ ਲੇਟੈਸਟ ਵੀਡੀਓਜ਼ ਲੋਡ ਕਰਕੇ ਚਲਾਓ।",
   yt50QueryInput: "ਸਰਚ ਸ਼ਬਦ (ਜਿਵੇਂ Punjabi song, drama) ਜਾਂ Channel ID (UC...) ਭਰੋ",
   yt50LoadBtn: "ਲੇਟੈਸਟ 50 ਲੋਡ ਕਰੋ",
-  searchPlaceholder: "ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…",
+  defaultSearchValue: "ਨਿਊ ਸੌਂਗ",
+  searchPlaceholder: "ਨਿਊ ਸੌਂਗ ਜਾਂ ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਸਰਚ ਕਰੋ…",
   searchBtn: "ਸਰਚ", refreshBtn: "↻ ਰਿਫ੍ਰੈਸ਼",
-  tabLatest: "✨ ਨਵੇਂ ਗਾਣੇ", tabNewSong: "🔥 New Song", tabTop50: "🏆 ਟਾਪ 50",
+  tabLatest: "✨ ਨਵੇਂ ਗਾਣੇ", tabTop50: "🏆 ਟਾਪ 50",
   feedReady: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ", loadingFeed: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…", noMatchingSongs: "ਕੋਈ ਮੈਚਿੰਗ ਗਾਣਾ ਨਹੀਂ ਮਿਲਿਆ।",
   donateEyebrow: "ਵਿਕਲਪਿਕ ਸਹਿਯੋਗ · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ", donateHeading: "💝 ASME Music ਨੂੰ ਸਪੋਰਟ ਕਰੋ (Donate)",
   donateDesc: "ਅਗਰ ਕੋਈ Donate ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
@@ -471,9 +471,10 @@ const I18N = {
   yt50Desc: "Enter a search query or YouTube Channel ID (UC...) to load and play up to 50 latest videos right here.",
   yt50QueryInput: "Search topic (e.g. Punjabi song, drama) or Channel ID (UC...)",
   yt50LoadBtn: "Load Latest 50",
-  searchPlaceholder: "Search any song, artist or language (English, Bengali, Malayalam, Chinese, Cheema)…",
+  defaultSearchValue: "ਨਿਊ ਸੌਂਗ",
+  searchPlaceholder: "Search ਨਿਊ ਸੌਂਗ or any song, artist…",
   searchBtn: "Search", refreshBtn: "↻ Refresh",
-  tabLatest: "✨ Latest releases", tabNewSong: "🔥 New Song", tabTop50: "🏆 Top 50",
+  tabLatest: "✨ Latest releases", tabTop50: "🏆 Top 50",
   feedReady: "Music feed ready", loadingFeed: "Loading music feed…", noMatchingSongs: "No matching songs found.",
   donateEyebrow: "Optional Support · No Requirement", donateHeading: "💝 Support ASME Music (Donate)",
   donateDesc: "If anyone wants to Donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
@@ -540,12 +541,16 @@ function saveSession(sess){
 let session = loadSavedSession();
 let pendingEmail = "";
 let apiKey = safeStorageGet('asmeMusicApiKey') || '';
-let tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, currentPlayingId='', autoPlay=true, player=null, ready=false, isScrubbing=false, seekTimer=null, searchDebounce=null;
+let tab='latest', songs=[], searchResults=[], activeQuery='', queue=[], current=-1, currentPlayingId='', autoPlay=true, player=null, ready=false, isScrubbing=false, seekTimer=null;
 window.latestSongs = [];
-window.newTrendingSongs = [];
 window.topSongs = [];
 const CACHE_TTL=6*60*60*1000;
 const $=id=>document.getElementById(id);
+
+function isNewSongTrigger(q){
+ const cleaned = String(q || '').trim().toLowerCase();
+ return !cleaned || cleaned === 'ਨਿਊ ਸੌਂਗ' || cleaned === 'new song' || cleaned === 'new songs';
+}
 
 function setMainSession(mode){
  activeSessionTab = (mode === 'video') ? 'video' : 'music';
@@ -728,7 +733,7 @@ function applyUiLanguage(lang){
    'videoHubTitle','videoHubSub','vTabAll','vTabBanners','vTabSeries','vTabSports','videoItemsHeading',
    'yt50Eyebrow','yt50Heading','yt50Desc','yt50LoadBtn',
    'searchBtn','refreshBtn',
-   'tabLatest','tabNewSong','tabTop50',
+   'tabLatest','tabTop50',
    'donateEyebrow','donateHeading','donateDesc','donateQrHint',
    'adminToolsBtn','adminModalTitle','adminModalSub','footerText',
    'loginDialogTitle','loginDialogDesc','lblLoginEmail','closeLoginStep1','sendOtpBtn',
@@ -969,29 +974,11 @@ function writeCache(payload){
  safeStorageSet(cacheKey(),JSON.stringify({...payload,ts:Date.now()}));
 }
 
-function buildTrendingNewSongs(pool){
- const now = Date.now();
- const withTrend = [...(pool || [])].map(s => {
-  const pubTs = new Date(s.date || 0).getTime() || 0;
-  const ageDays = pubTs ? Math.max(0.2, (now - pubTs) / 86400000) : 30;
-  const views = Number(s.views || 0);
-  // Boosts recent releases with high views/velocity
-  const recencyBoost = ageDays <= 14 ? 3.0 : ageDays <= 45 ? 1.8 : ageDays <= 120 ? 1.1 : 0.6;
-  const trendScore = (views * recencyBoost) + ((s.offScore || 0) * 500000);
-  return { ...s, trendScore, ageDays };
- });
- return withTrend
-  .sort((a, b) => (b.trendScore - a.trendScore) || (b.views - a.views))
-  .slice(0, TARGET_MAX_SONGS);
-}
-
 function applyFeedData(data,fromCache){
  const rawAll = data.all || [];
  const all = rawAll.filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec))).slice(0, TARGET_MAX_SONGS);
  songs = all;
  window.latestSongs = ((data.latestSongs && data.latestSongs.length) ? data.latestSongs : all)
-  .filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec))).slice(0, TARGET_MAX_SONGS);
- window.newTrendingSongs = ((data.newTrendingSongs && data.newTrendingSongs.length) ? data.newTrendingSongs : buildTrendingNewSongs(all))
   .filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec))).slice(0, TARGET_MAX_SONGS);
  window.topSongs = ((data.topSongs && data.topSongs.length) ? data.topSongs : all)
   .filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec))).slice(0, TARGET_MAX_SONGS);
@@ -1088,10 +1075,9 @@ async function fetchFeed(forceRefresh=false){
    .filter(x=>latestIds.has(x.id))
    .sort((a,b)=>(b.offScore - a.offScore) || (new Date(b.date) - new Date(a.date)));
   const finalLatest=(latestSongs.length>=8?latestSongs:[...valid].sort((a,b)=>(b.offScore - a.offScore) || (new Date(b.date) - new Date(a.date)))).slice(0, TARGET_MAX_SONGS);
-  const newTrendingSongs=buildTrendingNewSongs(valid);
   const topSongs=[...valid].sort((a,b)=>(b.views - a.views) || (b.offScore - a.offScore)).slice(0, TARGET_MAX_SONGS);
 
-  const payload={all:valid,latestSongs:finalLatest,newTrendingSongs,topSongs,ts:Date.now()};
+  const payload={all:valid,latestSongs:finalLatest,topSongs,ts:Date.now()};
   writeCache(payload);
   applyFeedData(payload,false);
  }catch(e){
@@ -1108,11 +1094,7 @@ async function fetchFeed(forceRefresh=false){
 
 async function expandFeedWithMoreSongs(){
  if(isFetchingMorePage || !apiKey || activeQuery) return;
- const pool = tab === 'latest'
-  ? (window.latestSongs || [])
-  : tab === 'newsong'
-  ? (window.newTrendingSongs || [])
-  : (window.topSongs || []);
+ const pool = tab === 'latest' ? (window.latestSongs || []) : (window.topSongs || []);
  if(pool.length >= TARGET_MAX_SONGS) return;
  isFetchingMorePage = true;
  $('scrollStatus').textContent = uiLang === 'pa' ? 'ਹੋਰ ਗਾਣੇ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…' : 'Loading more songs…';
@@ -1153,16 +1135,12 @@ async function expandFeedWithMoreSongs(){
      songs.push(s);
     }
    });
-   const sortedNewTrend = buildTrendingNewSongs([...(window.newTrendingSongs || []), ...extraSongs]);
-   window.newTrendingSongs = sortedNewTrend;
    if(tab === 'latest') window.latestSongs = pool.slice(0, TARGET_MAX_SONGS);
-   else if(tab === 'newsong') window.newTrendingSongs = sortedNewTrend;
    else window.topSongs = pool.sort((a,b)=>(b.views - a.views) || (b.offScore - a.offScore)).slice(0, TARGET_MAX_SONGS);
    const cached = readCache(true) || {};
    writeCache({
     all: songs.slice(0, TARGET_MAX_SONGS),
     latestSongs: (window.latestSongs || []).slice(0, TARGET_MAX_SONGS),
-    newTrendingSongs: (window.newTrendingSongs || []).slice(0, TARGET_MAX_SONGS),
     topSongs: (window.topSongs || []).slice(0, TARGET_MAX_SONGS),
     ts: cached.ts || Date.now()
    });
@@ -1176,23 +1154,35 @@ async function expandFeedWithMoreSongs(){
 
 function getLocalMatches(q){
  const lower=(q||'').trim().toLowerCase();
- const pool=[...(window.latestSongs||[]),...(window.newTrendingSongs||[]),...(window.topSongs||[]),...songs];
+ const pool=[...(window.latestSongs||[]),...(window.topSongs||[]),...songs];
  const seen=new Set();
  const unique=pool.filter(s=>{
   if(!s||!s.id||seen.has(s.id))return false;
   if(hasBlockedToken(s.title) || hasBlockedChannel(s.channel) || !isValidDuration(Number(s.durationSec)))return false;
   seen.add(s.id); return true;
  });
- if(!lower)return unique;
+ if(!lower || isNewSongTrigger(lower))return unique;
  return unique.filter(s=>(s.title+' '+s.channel).toLowerCase().includes(lower));
 }
 
 async function performSearch(rawQuery){
  const q=(rawQuery||'').trim();
- activeQuery=q;
  visibleCount=SCROLL_STEP;
- if(!q){ searchResults=[]; render(); return; }
 
+ if(isNewSongTrigger(q)){
+  activeQuery='';
+  searchResults=[];
+  tab='latest';
+  document.querySelectorAll('#musicSessionView .tab').forEach(x=>x.classList.toggle('active', x.dataset.tab==='latest'));
+  await fetchFeed(false);
+  render();
+  $('updated').textContent = uiLang==='pa'
+   ? 'ਨਵੇਂ ਗਾਣੇ ਸ਼ੋਅ ਹੋ ਰਹੇ ਹਨ (' + (window.latestSongs||[]).length + ')'
+   : 'Showing new songs (' + (window.latestSongs||[]).length + ')';
+  return;
+ }
+
+ activeQuery=q;
  const localMatches=getLocalMatches(q);
  const cachedSearch=(readSearchCache(q) || []).filter(s=>!hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec)));
 
@@ -1264,7 +1254,6 @@ async function performSearch(rawQuery){
 
 function currentList(){
  if(activeQuery)return (searchResults||[]).slice(0, TARGET_MAX_SONGS);
- if(tab==='newsong') return (window.newTrendingSongs||[]).slice(0, TARGET_MAX_SONGS);
  return (tab==='latest'?(window.latestSongs||[]):(window.topSongs||[])).slice(0, TARGET_MAX_SONGS);
 }
 function getSelectedLabel(selectId, fallbackPa, fallbackEn){
@@ -1289,8 +1278,8 @@ function render(){
  }else{
   const scope = countryLabel + ' · ' + langLabel;
   $('sectionTitle').textContent = uiLang==='pa'
-   ? (tab==='latest' ? 'ਨਵੇਂ ਗਾਣੇ ('+scope+')' : tab==='newsong' ? 'New Song · ਸਭ ਤੋਂ ਵੱਧ ਟਰੈਂਡਿੰਗ ('+scope+')' : 'ਟਾਪ 50 ਗਾਣੇ ('+scope+')')
-   : (tab==='latest' ? 'Latest songs ('+scope+')' : tab==='newsong' ? 'New Song · Top Trending ('+scope+')' : 'Top 50 songs ('+scope+')');
+   ? (tab==='latest' ? 'ਨਵੇਂ ਗਾਣੇ ('+scope+')' : 'ਟਾਪ 50 ਗਾਣੇ ('+scope+')')
+   : (tab==='latest' ? 'Latest songs ('+scope+')' : 'Top 50 songs ('+scope+')');
  }
 
  const shown=list.slice(0, Math.min(visibleCount, list.length, TARGET_MAX_SONGS));
@@ -1500,23 +1489,19 @@ $('startBtn').onclick=()=>{
  if(queue.length){loadCurrent(true);return;}
  fetchFeed().then(()=>{setQueue();if(queue.length){current=0;loadCurrent(true)}});
 };
-$('searchBtn').onclick=()=>{clearTimeout(searchDebounce);performSearch($('searchBox').value);};
-$('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchDebounce);performSearch($('searchBox').value);}});
-$('searchBox').addEventListener('input',()=>{
- clearTimeout(searchDebounce);
- const val=$('searchBox').value.trim();
- if(!val){ activeQuery=''; searchResults=[]; visibleCount=SCROLL_STEP; render(); return; }
- searchDebounce=setTimeout(()=>performSearch(val),650);
+$('searchBtn').onclick=()=>performSearch($('searchBox').value);
+$('searchBox').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){ e.preventDefault(); performSearch($('searchBox').value); }
 });
 $('clearSearchBtn').onclick=()=>{
- clearTimeout(searchDebounce); $('searchBox').value=''; activeQuery=''; searchResults=[]; visibleCount=SCROLL_STEP; render(); $('searchBox').focus();
+ $('searchBox').value=''; activeQuery=''; searchResults=[]; visibleCount=SCROLL_STEP; render(); $('searchBox').focus();
 };
 function onFilterChange(){ queue=[];current=-1; visibleCount=SCROLL_STEP; if(activeQuery){performSearch(activeQuery);}else{fetchFeed(false);} }
 $('language').onchange = onFilterChange;
 $('countryFilter').onchange = onFilterChange;
 document.querySelectorAll('#musicSessionView .tab').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#musicSessionView .tab').forEach(x=>x.classList.remove('active'));
- b.classList.add('active'); tab=b.dataset.tab; activeQuery=''; searchResults=[]; visibleCount=SCROLL_STEP; $('searchBox').value=''; render();
+ b.classList.add('active'); tab=b.dataset.tab; activeQuery=''; searchResults=[]; visibleCount=SCROLL_STEP; render();
 });
 $('nextBtn').onclick=next;$('prevBtn').onclick=prev;
 $('back10Btn').onclick=()=>seekBy(-10);
@@ -1535,6 +1520,7 @@ $('seekLine').addEventListener('change',()=>{
 });
 
 applyUiLanguage(uiLang);
+$('searchBox').value = I18N[uiLang].defaultSearchValue;
 setMainSession('music');
 renderYt50Grid();
 fetchFeed(false);
