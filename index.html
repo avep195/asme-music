@@ -18,8 +18,10 @@ button,.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-grad
 button:disabled{opacity:.6;cursor:not-allowed}
 button:active{transform:scale(.98)}
 button.secondary{background:var(--panel2);border:1px solid #ffffff18;color:var(--text)}
-.lang-toggle{display:inline-flex;background:var(--panel2);border:1px solid #ffffff24;border-radius:12px;padding:3px;gap:2px}
-.lang-toggle button{padding:7px 11px;border-radius:9px;font-size:12px;background:transparent;border:0;color:var(--muted);font-weight:700}
+.lang-box{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid #ffffff24;border-radius:12px;padding:3px 8px 3px 10px}
+.lang-icon{font-size:15px;line-height:1;display:inline-flex;align-items:center;user-select:none}
+.lang-toggle{display:inline-flex;gap:2px}
+.lang-toggle button{padding:6px 10px;border-radius:9px;font-size:12px;background:transparent;border:0;color:var(--muted);font-weight:700}
 .lang-toggle button.active{background:linear-gradient(110deg,var(--accent),#ff895d);color:#fff}
 .user-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:1px solid #ffffff22;padding:10px 12px;border-radius:12px;font-size:12px;color:#e4e4f2;word-break:break-all}
 .badge-admin{background:#22c55e22;color:#6ee7b7;border:1px solid #22c55e55;padding:2px 7px;border-radius:999px;font-weight:700;font-size:11px;white-space:nowrap}
@@ -148,11 +150,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="nav">
   <div class="logo">ASME <span>Music 🎵</span></div>
   <div class="header-right">
-   <div class="lang-toggle" role="group" aria-label="Language Switcher">
-    <button type="button" id="uiLangPa" class="active">ਪੰਜਾਬੀ</button>
-    <button type="button" id="uiLangEn">English</button>
+   <div class="lang-box" role="group" aria-label="Language Switcher">
+    <span class="lang-icon" title="Language / ਭਾਸ਼ਾ" aria-hidden="true">🌐</span>
+    <div class="lang-toggle">
+     <button type="button" id="uiLangPa" class="active">ਪੰਜਾਬੀ</button>
+     <button type="button" id="uiLangEn">English</button>
+    </div>
    </div>
-   <button id="navDonateBtn" onclick="document.getElementById('donateSection').scrollIntoView({behavior:'smooth'})">💝 ਡੋਨੇਟ</button>
+   <button type="button" id="navDonateBtn" onclick="document.getElementById('donateSection').scrollIntoView({behavior:'smooth'})">💝 ਡੋਨੇਟ</button>
    <button type="button" class="secondary" id="menuToggleBtn" aria-expanded="false" aria-controls="menuPanel">☰ ਮੀਨੂ</button>
   </div>
  </div>
@@ -185,19 +190,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <input id="searchBox" placeholder="ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…">
   <button type="button" class="clear-x" id="clearSearchBtn" title="Clear search" aria-label="Clear search">✕</button>
  </div>
-
- <select id="stateFilter" title="Select State / Region">
-  <option value="all" data-pa="ਸਾਰੇ ਸਟੇਟ / ਖੇਤਰ" data-en="All States / Regions">ਸਾਰੇ ਸਟੇਟ / ਖੇਤਰ</option>
-  <option value="Punjab" data-pa="ਪੰਜਾਬ (Punjab)" data-en="Punjab">ਪੰਜਾਬ (Punjab)</option>
-  <option value="Haryana" data-pa="ਹਰਿਆਣਾ (Haryana)" data-en="Haryana">ਹਰਿਆਣਾ (Haryana)</option>
-  <option value="West Bengal" data-pa="ਪੱਛਮੀ ਬੰਗਾਲ (West Bengal)" data-en="West Bengal">ਪੱਛਮੀ ਬੰਗਾਲ (West Bengal)</option>
-  <option value="Kerala" data-pa="ਕੇਰਲਾ (Kerala)" data-en="Kerala">ਕੇਰਲਾ (Kerala)</option>
-  <option value="Tamil Nadu" data-pa="ਤਾਮਿਲਨਾਡੂ (Tamil Nadu)" data-en="Tamil Nadu">ਤਾਮਿਲਨਾਡੂ (Tamil Nadu)</option>
-  <option value="Andhra & Telangana" data-pa="ਆਂਧਰਾ / ਤੇਲੰਗਾਨਾ (AP & TS)" data-en="Andhra & Telangana">ਆਂਧਰਾ / ਤੇਲੰਗਾਨਾ (AP & TS)</option>
-  <option value="Karnataka" data-pa="ਕਰਨਾਟਕ (Karnataka)" data-en="Karnataka">ਕਰਨਾਟਕ (Karnataka)</option>
-  <option value="Maharashtra" data-pa="ਮਹਾਰਾਸ਼ਟਰ (Maharashtra)" data-en="Maharashtra">ਮਹਾਰਾਸ਼ਟਰ (Maharashtra)</option>
-  <option value="North India (Hindi)" data-pa="ਉੱਤਰ ਭਾਰਤ / ਹਿੰਦੀ ਖੇਤਰ" data-en="North India (Hindi)">ਉੱਤਰ ਭਾਰਤ / ਹਿੰਦੀ ਖੇਤਰ</option>
- </select>
 
  <select id="countryFilter" title="Select Country">
   <option value="IN" data-pa="ਭਾਰਤ (India)" data-en="India">ਭਾਰਤ (India)</option>
@@ -386,9 +378,9 @@ const I18N = {
   menuToggleBtn: "☰ ਮੀਨੂ",
   navNewRelease: "🎶 ਨਵਾਂ ਰਿਲੀਜ਼", navDonate: "💝 ਡੋਨੇਟ", navEarn: "💸 ਸਾਡੇ ਨਾਲ ਕਮਾਈ ਕਰੋ",
   loginBtn: "✉ ਈਮੇਲ ਲੌਗਇਨ", logoutBtn: "ਲੌਗਆਊਟ", settingsBtn: "⚙ API ਸੈਟਿੰਗਜ਼",
-  heroEyebrow: "ਸਟੇਟ ਵਾਈਜ਼ · ਕੰਟਰੀ ਵਾਈਜ਼ · ਹਰ ਭਾਸ਼ਾ",
+  heroEyebrow: "ਕੰਟਰੀ ਵਾਈਜ਼ · ਹਰ ਭਾਸ਼ਾ",
   heroTitle: 'ਬੀਟ ਮਹਿਸੂਸ ਕਰੋ।<br><span style="color:#ff91ae">ਆਪਣਾ ਮੂਡ ਚਲਾਓ।</span>',
-  heroDesc: "ਭਾਰਤ ਦੇ ਹਰ ਸਟੇਟ, ਹਰ ਭਾਸ਼ਾ ਅਤੇ ਦੁਨੀਆ ਦੇ ਕਿਸੇ ਵੀ ਦੇਸ਼ ਦੇ ਗਾਣੇ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਇੰਗਲਿਸ਼, ਬੰਗਾਲੀ, ਮਲਿਆਲਮ, ਤਾਮਿਲ, ਤੇਲਗੂ, ਚਾਈਨੀਜ਼ ਜਾਂ ਕੋਈ ਵੀ — ਇੱਕ ਥਾਂ ਸਰਚ ਅਤੇ ਪਲੇ ਕਰੋ।",
+  heroDesc: "ਭਾਰਤ ਅਤੇ ਦੁਨੀਆ ਦੇ ਕਿਸੇ ਵੀ ਦੇਸ਼ ਦੇ ਅਤੇ ਹਰ ਭਾਸ਼ਾ ਦੇ ਗਾਣੇ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਇੰਗਲਿਸ਼, ਬੰਗਾਲੀ, ਮਲਿਆਲਮ, ਤਾਮਿਲ, ਤੇਲਗੂ, ਚਾਈਨੀਜ਼ ਜਾਂ ਕੋਈ ਵੀ — ਇੱਕ ਥਾਂ ਸਰਚ ਅਤੇ ਪਲੇ ਕਰੋ।",
   startBtn: "▶ ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ",
   searchPlaceholder: "ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…",
   searchBtn: "ਸਰਚ", refreshBtn: "↻ ਰਿਫ੍ਰੈਸ਼",
@@ -396,7 +388,7 @@ const I18N = {
   feedReady: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ", loadingFeed: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…", noMatchingSongs: "ਕੋਈ ਮੈਚਿੰਗ ਗਾਣਾ ਨਹੀਂ ਮਿਲਿਆ।",
   donateEyebrow: "ਵਿਕਲਪਿਕ ਸਹਿਯੋਗ · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ", donateHeading: "💝 ASME Music ਨੂੰ ਸਪੋਰਟ ਕਰੋ (ਡੋਨੇਟ)",
   donateDescPa: "ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
-  donateDescEn: "If anyone wants to donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
+  donateDescEn: "ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
   donateQrHint: "UPI ਜਾਂ ਕੈਮਰੇ ਨਾਲ ਸਕੈਨ ਕਰਕੇ ਡੋਨੇਟ ਕਰੋ",
   nrEyebrow: "ਕਲਾਕਾਰ ਅਤੇ ਲੇਬਲ ਡੈਸਕ", nrHeading: "🎶 ਨਵਾਂ ਰਿਲੀਜ਼ / ਗਾਣਾ ਭੇਜੋ",
   nrDesc: "ਕੀ ਤੁਸੀਂ ਆਪਣਾ ਗਾਣਾ ASME Music 'ਤੇ ਲਿਆਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਹੇਠਾਂ ਵੇਰਵੇ ਭਰੋ ਅਤੇ WhatsApp ਸੁਨੇਹਾ ਤਿਆਰ ਕਰੋ।",
@@ -438,16 +430,16 @@ const I18N = {
   menuToggleBtn: "☰ Menu",
   navNewRelease: "🎶 New Release", navDonate: "💝 Donate", navEarn: "💸 Earn with us",
   loginBtn: "✉ Email Login", logoutBtn: "Logout", settingsBtn: "⚙ API Settings",
-  heroEyebrow: "State-wise · Country-wise · Any Language",
+  heroEyebrow: "Country-wise · Any Language",
   heroTitle: 'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
-  heroDesc: "Search and play songs from any Indian state, any country worldwide, and any language — English, Punjabi, Hindi, Bengali, Malayalam, Tamil, Telugu, Chinese, or more.",
+  heroDesc: "Search and play songs from any country worldwide and in any language — English, Punjabi, Hindi, Bengali, Malayalam, Tamil, Telugu, Chinese, or more.",
   startBtn: "▶ Start listening",
   searchPlaceholder: "Search any song, artist or language (English, Bengali, Malayalam, Chinese, Cheema)…",
   searchBtn: "Search", refreshBtn: "↻ Refresh",
   tabLatest: "✨ Latest releases", tabTop10: "🔥 Top 10", tabTop20: "🏆 Top 20",
   feedReady: "Music feed ready", loadingFeed: "Loading music feed…", noMatchingSongs: "No matching songs found.",
   donateEyebrow: "Optional Support · No Requirement", donateHeading: "💝 Support ASME Music (Donate)",
-  donateDescPa: "ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
+  donateDescPa: "If anyone wants to donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
   donateDescEn: "If anyone wants to donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
   donateQrHint: "Scan with UPI or Camera to Donate",
   nrEyebrow: "Artist & Label Desk", nrHeading: "🎶 New Release / Submit Song",
@@ -486,19 +478,6 @@ const I18N = {
   lblApiKey: "YouTube Data API key", apiKey: "Paste API key",
   settingsNote: "The key is saved only in this browser.", closeSettings: "Cancel", saveSettings: "Save & load music"
  }
-};
-
-const STATE_CONFIG = {
- all: { queryHint: '', audio: '', defaultLang: '' },
- Punjab: { queryHint: 'Punjabi song', audio: 'pa', defaultLang: 'Punjabi' },
- Haryana: { queryHint: 'Haryanvi song', audio: 'hi', defaultLang: 'Haryanvi' },
- 'West Bengal': { queryHint: 'Bengali song', audio: 'bn', defaultLang: 'Bengali' },
- Kerala: { queryHint: 'Malayalam song', audio: 'ml', defaultLang: 'Malayalam' },
- 'Tamil Nadu': { queryHint: 'Tamil song', audio: 'ta', defaultLang: 'Tamil' },
- 'Andhra & Telangana': { queryHint: 'Telugu song', audio: 'te', defaultLang: 'Telugu' },
- Karnataka: { queryHint: 'Kannada song', audio: 'kn', defaultLang: 'Kannada' },
- Maharashtra: { queryHint: 'Marathi song', audio: 'mr', defaultLang: 'Marathi' },
- 'North India (Hindi)': { queryHint: 'Hindi song', audio: 'hi', defaultLang: 'Hindi' }
 };
 
 const LANG_AUDIO_MAP = {
@@ -572,7 +551,7 @@ function applyUiLanguage(lang){
    'menuToggleBtn','navNewRelease','navDonate','navEarn','loginBtn','logoutBtn','settingsBtn',
    'heroEyebrow','heroDesc','startBtn','searchBtn','refreshBtn',
    'tabLatest','tabTop10','tabTop20',
-   'donateEyebrow','donateHeading','donateDescPa','donateDescEn','donateQrHint',
+   'donateEyebrow','donateHeading','donateDescPa','donateQrHint',
    'nrEyebrow','nrHeading','nrDesc','nrSubmitBtn',
    'waEyebrow','waHeading','waDesc','waOpenChatBtn',
    'earnHeading','earnSub',
@@ -588,6 +567,8 @@ function applyUiLanguage(lang){
   ];
   textIds.forEach(id=>{ if($(id) && t[id] !== undefined) $(id).textContent = t[id]; });
 
+  if($('donateDescEn')) $('donateDescEn').style.display = (uiLang === 'en') ? 'none' : 'block';
+  if($('donateDescEn') && t.donateDescEn !== undefined) $('donateDescEn').textContent = t.donateDescEn;
   if($('heroTitle')) $('heroTitle').innerHTML = t.heroTitle;
   if($('adPromiseBox')) $('adPromiseBox').innerHTML = t.adPromiseBox;
   if($('settingsDesc')) $('settingsDesc').innerHTML = t.settingsDesc;
@@ -599,7 +580,7 @@ function applyUiLanguage(lang){
   if($('otpCodeInput')) $('otpCodeInput').placeholder = t.otpCodeInput;
   if($('apiKey')) $('apiKey').placeholder = t.apiKey;
 
-  document.querySelectorAll('#language option, #stateFilter option, #countryFilter option').forEach(opt=>{
+  document.querySelectorAll('#language option, #countryFilter option').forEach(opt=>{
    const label = opt.getAttribute(uiLang === 'en' ? 'data-en' : 'data-pa');
    if(label) opt.textContent = label;
   });
@@ -743,10 +724,9 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function formatViews(n){n=Number(n)||0;return n>=1e7?(n/1e7).toFixed(1)+'Cr views':n>=1e5?(n/1e5).toFixed(1)+'L views':n.toLocaleString()+' views';}
 
 function getFilterSignature(){
- const st = ($('stateFilter') && $('stateFilter').value) || 'all';
  const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
  const la = ($('language') && $('language').value) || 'all';
- return st + '__' + co + '__' + la;
+ return co + '__' + la;
 }
 function cacheKey(){return 'asmeMusicCacheV5_' + getFilterSignature();}
 function searchCacheKey(q){return 'asmeMusicSearchV4_' + getFilterSignature() + '_' + q.toLowerCase();}
@@ -803,12 +783,10 @@ async function yt(path,params){
 }
 
 function buildFeedQuery(){
- const st = ($('stateFilter') && $('stateFilter').value) || 'all';
  const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
  const la = ($('language') && $('language').value) || 'all';
  const parts = [];
  if(la !== 'all') parts.push(la + ' song');
- else if(st !== 'all' && STATE_CONFIG[st] && STATE_CONFIG[st].queryHint) parts.push(STATE_CONFIG[st].queryHint);
  if(!parts.length){
   if(co === 'KR') parts.push('K-pop Korean song');
   else if(co === 'CN') parts.push('Chinese song');
@@ -835,10 +813,9 @@ async function fetchFeed(forceRefresh=false){
   }
 
   $('updated').textContent = uiLang==='pa' ? 'ਗਾਣੇ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…' : 'Loading songs…';
-  const st = ($('stateFilter') && $('stateFilter').value) || 'all';
   const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
   const la = ($('language') && $('language').value) || 'all';
-  const audioLang = LANG_AUDIO_MAP[la] || (STATE_CONFIG[st] && STATE_CONFIG[st].audio) || '';
+  const audioLang = LANG_AUDIO_MAP[la] || '';
   const regionCode = co === 'GLOBAL' ? '' : co;
   const q = buildFeedQuery();
 
@@ -923,7 +900,6 @@ async function performSearch(rawQuery){
   return;
  }
 
- const st = ($('stateFilter') && $('stateFilter').value) || 'all';
  const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
  const la = ($('language') && $('language').value) || 'all';
  const audioLang = LANG_AUDIO_MAP[la] || '';
@@ -933,7 +909,6 @@ async function performSearch(rawQuery){
  try{
   const queryParts = [q];
   if(la !== 'all' && !q.toLowerCase().includes(la.toLowerCase())) queryParts.push(la);
-  else if(st !== 'all' && STATE_CONFIG[st] && STATE_CONFIG[st].defaultLang && !q.toLowerCase().includes(STATE_CONFIG[st].defaultLang.toLowerCase())) queryParts.push(STATE_CONFIG[st].defaultLang);
   queryParts.push('song -shorts -status -ringtone -teaser -trailer');
 
   const res = await yt('search',{
@@ -999,14 +974,12 @@ function render(){
  const list=currentList();
  const t=I18N[uiLang];
  const langLabel = getSelectedLabel('language', 'ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ', 'Any Language');
- const stateVal = ($('stateFilter') && $('stateFilter').value) || 'all';
- const stateLabel = getSelectedLabel('stateFilter', 'ਸਾਰੇ ਸਟੇਟ', 'All States');
  const countryLabel = getSelectedLabel('countryFilter', 'ਭਾਰਤ', 'India');
 
  if(activeQuery){
   $('sectionTitle').textContent = uiLang==='pa' ? '"'+activeQuery+'" ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਗਾਣੇ ('+list.length+')' : 'Songs matching "'+activeQuery+'" ('+list.length+')';
  }else{
-  const scope = stateVal !== 'all' ? (stateLabel + ' · ' + langLabel) : (countryLabel + ' · ' + langLabel);
+  const scope = countryLabel + ' · ' + langLabel;
   $('sectionTitle').textContent = uiLang==='pa'
    ? (tab==='latest' ? 'ਨਵੇਂ ਗਾਣੇ ('+scope+')' : tab==='top10' ? 'ਟਾਪ 10 ਗਾਣੇ ('+scope+')' : 'ਟਾਪ 20 ਗਾਣੇ ('+scope+')')
    : (tab==='latest' ? 'Latest songs ('+scope+')' : tab==='top10' ? 'Top 10 songs ('+scope+')' : 'Top 20 songs ('+scope+')');
@@ -1188,7 +1161,6 @@ $('clearSearchBtn').onclick=()=>{
 };
 function onFilterChange(){ queue=[];current=-1; if(activeQuery){performSearch(activeQuery);}else{fetchFeed(false);} }
 $('language').onchange = onFilterChange;
-$('stateFilter').onchange = onFilterChange;
 $('countryFilter').onchange = onFilterChange;
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
