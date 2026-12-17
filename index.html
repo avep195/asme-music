@@ -40,6 +40,14 @@ main{max-width:1200px;margin:auto;padding:24px 22px 185px}
 .hero p{color:#ded9ed;max-width:560px}
 .hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 10px 30px #0008)}
 .eyebrow{color:#ffb2c4;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+
+/* Primary Session Switcher: Music vs Video */
+.session-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 6px}
+.session-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:18px;background:var(--panel);border:1px solid #ffffff18;color:var(--text);text-align:left}
+.session-card.active{background:linear-gradient(115deg,#481d44,#1d2342);border-color:#ff4d7899;box-shadow:0 10px 28px #ff4d7826}
+.session-card b{display:block;font-size:17px}
+.session-card small{color:var(--muted);font-size:12px}
+
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;align-items:center}
 .controls input,.controls select,.field{background:var(--panel);color:var(--text);border:1px solid #ffffff20;border-radius:11px;padding:12px}
 .search-wrap{position:relative;flex:1;min-width:220px;display:flex;align-items:center}
@@ -56,6 +64,16 @@ main{max-width:1200px;margin:auto;padding:24px 22px 185px}
 .song{background:var(--panel);border:1px solid #ffffff0d;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s}
 .song:hover{transform:translateY(-3px);border-color:#ff4d7866}
 .song.playing{border-color:#ff4d78;box-shadow:0 0 24px #ff4d7833}
+
+/* Video Catalog Cards */
+.video-banner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
+.v-banner{background:linear-gradient(125deg,#2a1844,#16203a);border:1px solid #ffffff1a;border-radius:18px;padding:20px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.v-banner:hover{transform:translateY(-3px);border-color:#ff4d7888}
+.v-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+.v-card{background:var(--panel);border:1px solid #ffffff12;border-radius:16px;padding:16px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.v-card:hover{transform:translateY(-3px);border-color:#ff4d7877}
+.v-tag{display:inline-block;font-size:11px;font-weight:800;color:#ffb2c4;background:#ff4d7822;border:1px solid #ff4d7844;padding:3px 8px;border-radius:999px;width:fit-content}
+.v-open{font-size:12px;font-weight:800;color:#ff91ae}
 
 /* Musical Effect Cover */
 .fx-cover{position:relative;width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;background:linear-gradient(135deg,#2a1647,#111d3a)}
@@ -122,7 +140,7 @@ main{max-width:1200px;margin:auto;padding:24px 22px 185px}
 .time-txt{font-size:12px;color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
 input[type="range"]#seekLine{flex:1;height:6px;accent-color:var(--accent);background:#ffffff24;border-radius:999px;cursor:pointer;padding:0;border:0}
 
-/* Audio / Video Host (Hidden in Audio Mode, Visible Floating Box in Video Mode) */
+/* Audio / Video Host */
 #ytHost{position:fixed;right:18px;bottom:112px;width:0;height:0;opacity:0;pointer-events:none;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px #000c;border:1px solid #ffffff26;background:#0b0b12;z-index:12;transition:width .25s ease,height .25s ease,opacity .2s ease}
 #ytHost.video-mode{width:min(340px,calc(100vw - 32px));height:192px;opacity:1;pointer-events:auto}
 #ytHost iframe{width:100%;height:100%;border:0;display:block}
@@ -132,6 +150,7 @@ dialog::backdrop{background:#000b}
 .dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:700px){
+  .session-switcher{grid-template-columns:1fr}
   .donate-banner{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr;padding:23px}
   .hero-art{display:none}
@@ -186,50 +205,90 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="hero-art">🎧</div>
 </section>
 
-<div class="controls">
- <div class="search-wrap">
-  <input id="searchBox" placeholder="ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…">
-  <button type="button" class="clear-x" id="clearSearchBtn" title="Clear search" aria-label="Clear search">✕</button>
+<!-- Two Main Sessions: Music & Video -->
+<div class="session-switcher" role="tablist" aria-label="Main Sessions">
+ <button type="button" class="session-card active" id="sessionMusicBtn">
+  <div>
+   <b id="sessMusicTitle">🎵 Music Session</b>
+   <small id="sessMusicSub">Songs player, filters & auto queue</small>
+  </div>
+  <span>▶</span>
+ </button>
+ <button type="button" class="session-card" id="sessionVideoBtn">
+  <div>
+   <b id="sessVideoTitle">🎬 Video Session</b>
+   <small id="sessVideoSub">Banners, series, drama & sports channels</small>
+  </div>
+  <span>↗</span>
+ </button>
+</div>
+
+<!-- MUSIC SESSION -->
+<div id="musicSessionView">
+ <div class="controls">
+  <div class="search-wrap">
+   <input id="searchBox" placeholder="ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…">
+   <button type="button" class="clear-x" id="clearSearchBtn" title="Clear search" aria-label="Clear search">✕</button>
+  </div>
+
+  <select id="countryFilter" title="Select Country">
+   <option value="IN" data-pa="ਭਾਰਤ (India)" data-en="India">ਭਾਰਤ (India)</option>
+   <option value="GLOBAL" data-pa="ਦੁਨੀਆ ਭਰ (Worldwide / Any)" data-en="Worldwide / Any">ਦੁਨੀਆ ਭਰ (Worldwide / Any)</option>
+   <option value="US" data-pa="ਅਮਰੀਕਾ (USA)" data-en="USA">ਅਮਰੀਕਾ (USA)</option>
+   <option value="GB" data-pa="ਯੂਕੇ (UK)" data-en="UK">ਯੂਕੇ (UK)</option>
+   <option value="CA" data-pa="ਕੈਨੇਡਾ (Canada)" data-en="Canada">ਕੈਨੇਡਾ (Canada)</option>
+   <option value="KR" data-pa="ਸਾਊਥ ਕੋਰੀਆ (South Korea)" data-en="South Korea">ਸਾਊਥ ਕੋਰੀਆ (South Korea)</option>
+   <option value="CN" data-pa="ਚੀਨ / ਹਾਂਗਕਾਂਗ (China / HK)" data-en="China / HK">ਚੀਨ / ਹਾਂਗਕਾਂਗ (China / HK)</option>
+   <option value="AE" data-pa="ਯੂਏਈ (UAE)" data-en="UAE">ਯੂਏਈ (UAE)</option>
+  </select>
+
+  <select id="language" title="Select Song Language">
+   <option value="all" data-pa="ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ (Any Language)" data-en="Any Language">ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ (Any Language)</option>
+   <option value="Punjabi" data-pa="ਪੰਜਾਬੀ (Punjabi)" data-en="Punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+   <option value="Hindi" data-pa="ਹਿੰਦੀ (Hindi)" data-en="Hindi">ਹਿੰਦੀ (Hindi)</option>
+   <option value="English" data-pa="ਇੰਗਲਿਸ਼ (English)" data-en="English">ਇੰਗਲਿਸ਼ (English)</option>
+   <option value="Bengali" data-pa="ਬੰਗਾਲੀ (Bengali)" data-en="Bengali">ਬੰਗਾਲੀ (Bengali)</option>
+   <option value="Malayalam" data-pa="ਮਲਿਆਲਮ (Malayalam)" data-en="Malayalam">ਮਲਿਆਲਮ (Malayalam)</option>
+   <option value="Tamil" data-pa="ਤਾਮਿਲ (Tamil)" data-en="Tamil">ਤਾਮਿਲ (Tamil)</option>
+   <option value="Telugu" data-pa="ਤੇਲਗੂ (Telugu)" data-en="Telugu">ਤੇਲਗੂ (Telugu)</option>
+   <option value="Kannada" data-pa="ਕੰਨੜ (Kannada)" data-en="Kannada">ਕੰਨੜ (Kannada)</option>
+   <option value="Marathi" data-pa="ਮਰਾਠੀ (Marathi)" data-en="Marathi">ਮਰਾਠੀ (Marathi)</option>
+   <option value="Haryanvi" data-pa="ਹਰਿਆਣਵੀ (Haryanvi)" data-en="Haryanvi">ਹਰਿਆਣਵੀ (Haryanvi)</option>
+   <option value="Chinese" data-pa="ਚਾਈਨੀਜ਼ (Chinese)" data-en="Chinese">ਚਾਈਨੀਜ਼ (Chinese)</option>
+   <option value="Korean" data-pa="ਕੋਰੀਅਨ (Korean)" data-en="Korean">ਕੋਰੀਅਨ (Korean)</option>
+  </select>
+
+  <button id="searchBtn">ਸਰਚ</button>
+  <button class="secondary" id="refreshBtn" title="Refresh feed">↻ ਰਿਫ੍ਰੈਸ਼</button>
  </div>
 
- <select id="countryFilter" title="Select Country">
-  <option value="IN" data-pa="ਭਾਰਤ (India)" data-en="India">ਭਾਰਤ (India)</option>
-  <option value="GLOBAL" data-pa="ਦੁਨੀਆ ਭਰ (Worldwide / Any)" data-en="Worldwide / Any">ਦੁਨੀਆ ਭਰ (Worldwide / Any)</option>
-  <option value="US" data-pa="ਅਮਰੀਕਾ (USA)" data-en="USA">ਅਮਰੀਕਾ (USA)</option>
-  <option value="GB" data-pa="ਯੂਕੇ (UK)" data-en="UK">ਯੂਕੇ (UK)</option>
-  <option value="CA" data-pa="ਕੈਨੇਡਾ (Canada)" data-en="Canada">ਕੈਨੇਡਾ (Canada)</option>
-  <option value="KR" data-pa="ਸਾਊਥ ਕੋਰੀਆ (South Korea)" data-en="South Korea">ਸਾਊਥ ਕੋਰੀਆ (South Korea)</option>
-  <option value="CN" data-pa="ਚੀਨ / ਹਾਂਗਕਾਂਗ (China / HK)" data-en="China / HK">ਚੀਨ / ਹਾਂਗਕਾਂਗ (China / HK)</option>
-  <option value="AE" data-pa="ਯੂਏਈ (UAE)" data-en="UAE">ਯੂਏਈ (UAE)</option>
- </select>
-
- <select id="language" title="Select Song Language">
-  <option value="all" data-pa="ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ (Any Language)" data-en="Any Language">ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ (Any Language)</option>
-  <option value="Punjabi" data-pa="ਪੰਜਾਬੀ (Punjabi)" data-en="Punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
-  <option value="Hindi" data-pa="ਹਿੰਦੀ (Hindi)" data-en="Hindi">ਹਿੰਦੀ (Hindi)</option>
-  <option value="English" data-pa="ਇੰਗਲਿਸ਼ (English)" data-en="English">ਇੰਗਲਿਸ਼ (English)</option>
-  <option value="Bengali" data-pa="ਬੰਗਾਲੀ (Bengali)" data-en="Bengali">ਬੰਗਾਲੀ (Bengali)</option>
-  <option value="Malayalam" data-pa="ਮਲਿਆਲਮ (Malayalam)" data-en="Malayalam">ਮਲਿਆਲਮ (Malayalam)</option>
-  <option value="Tamil" data-pa="ਤਾਮਿਲ (Tamil)" data-en="Tamil">ਤਾਮਿਲ (Tamil)</option>
-  <option value="Telugu" data-pa="ਤੇਲਗੂ (Telugu)" data-en="Telugu">ਤੇਲਗੂ (Telugu)</option>
-  <option value="Kannada" data-pa="ਕੰਨੜ (Kannada)" data-en="Kannada">ਕੰਨੜ (Kannada)</option>
-  <option value="Marathi" data-pa="ਮਰਾਠੀ (Marathi)" data-en="Marathi">ਮਰਾਠੀ (Marathi)</option>
-  <option value="Haryanvi" data-pa="ਹਰਿਆਣਵੀ (Haryanvi)" data-en="Haryanvi">ਹਰਿਆਣਵੀ (Haryanvi)</option>
-  <option value="Chinese" data-pa="ਚਾਈਨੀਜ਼ (Chinese)" data-en="Chinese">ਚਾਈਨੀਜ਼ (Chinese)</option>
-  <option value="Korean" data-pa="ਕੋਰੀਅਨ (Korean)" data-en="Korean">ਕੋਰੀਅਨ (Korean)</option>
- </select>
-
- <button id="searchBtn">ਸਰਚ</button>
- <button class="secondary" id="refreshBtn" title="Refresh feed">↻ ਰਿਫ੍ਰੈਸ਼</button>
+ <div class="tabs">
+  <button class="tab active" data-tab="latest" id="tabLatest">✨ ਨਵੇਂ ਗਾਣੇ</button>
+  <button class="tab" data-tab="top10" id="tabTop10">🔥 ਟਾਪ 10</button>
+  <button class="tab" data-tab="top20" id="tabTop20">🏆 ਟਾਪ 20</button>
+ </div>
+ <div class="section-head"><h2 id="sectionTitle">ਨਵੇਂ ਗਾਣੇ</h2><small id="updated">ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ</small></div>
+ <div id="songGrid" class="grid"><div class="empty" id="initialEmptyMsg">ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</div></div>
 </div>
 
-<div class="tabs">
- <button class="tab active" data-tab="latest" id="tabLatest">✨ ਨਵੇਂ ਗਾਣੇ</button>
- <button class="tab" data-tab="top10" id="tabTop10">🔥 ਟਾਪ 10</button>
- <button class="tab" data-tab="top20" id="tabTop20">🏆 ਟਾਪ 20</button>
+<!-- VIDEO SESSION -->
+<div id="videoSessionView" style="display:none">
+ <div class="section-head">
+  <h2 id="videoHubTitle">🎬 Video Catalog & Channels</h2>
+  <small id="videoHubSub">Click any banner, series, drama or sports card to open its video link</small>
+ </div>
+
+ <div class="tabs" id="videoCatTabs">
+  <button type="button" class="tab active" data-vcat="all" id="vTabAll">All</button>
+  <button type="button" class="tab" data-vcat="banners" id="vTabBanners">Featured Banners</button>
+  <button type="button" class="tab" data-vcat="series" id="vTabSeries">Series & Drama</button>
+  <button type="button" class="tab" data-vcat="sports" id="vTabSports">Sports Channels</button>
+ </div>
+
+ <div class="video-banner-grid" id="videoBannerGrid"></div>
+ <div class="section-head"><h2 id="videoItemsHeading">Video Catalog</h2><small id="videoItemsCount"></small></div>
+ <div class="v-grid" id="videoItemsGrid"></div>
 </div>
-<div class="section-head"><h2 id="sectionTitle">ਨਵੇਂ ਗਾਣੇ</h2><small id="updated">ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ</small></div>
-<div id="songGrid" class="grid"><div class="empty" id="initialEmptyMsg">ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</div></div>
 
 <section id="donateSection" class="donate-banner">
  <div>
@@ -318,6 +377,17 @@ const MEDIA_MODE_STORAGE_KEY = "asmeMusicMediaMode";
 const MIN_SONG_SEC = 135;
 const MAX_SONG_SEC = 420;
 
+// Video Catalog links (you can edit any URL here)
+const VIDEO_CATALOG = [
+ { cat: 'banners', badge: 'Banner', title: 'Official Music & Cinema Spotlight', desc: 'Curated official trailers, films & visual picks', url: 'https://www.youtube.com/results?search_query=official+movie+trailer+music+video' },
+ { cat: 'banners', badge: 'Banner', title: 'Prasar Bharati WAVES Hub', desc: 'Indian shows, regional films & broadcast catalog', url: 'https://wavesindia.org/' },
+ { cat: 'series', badge: 'Series & Drama', title: 'MX Player Shows & Series', desc: 'Drama, series & entertainment catalog', url: 'https://www.mxplayer.in/' },
+ { cat: 'series', badge: 'Series & Drama', title: 'Sony LIV Shows & Drama', desc: 'Series, drama & entertainment shows', url: 'https://www.sonyliv.com/' },
+ { cat: 'series', badge: 'Series & Drama', title: 'Official Drama & Series Clips', desc: 'Search official drama & series channels', url: 'https://www.youtube.com/results?search_query=official+drama+series+episode' },
+ { cat: 'sports', badge: 'Sports Channel', title: 'Sony LIV Sports', desc: 'Live & on-demand sports coverage', url: 'https://www.sonyliv.com/sports' },
+ { cat: 'sports', badge: 'Sports Channel', title: 'Official Sports Highlights', desc: 'Cricket, football & global sports channels', url: 'https://www.youtube.com/results?search_query=official+sports+highlights' }
+];
+
 const I18N = {
  pa: {
   langBoxLabel: "ਭਾਸ਼ਾ / Language",
@@ -328,6 +398,12 @@ const I18N = {
   heroTitle: 'ਬੀਟ ਮਹਿਸੂਸ ਕਰੋ।<br><span style="color:#ff91ae">ਆਪਣਾ ਮੂਡ ਚਲਾਓ।</span>',
   heroDesc: "ਭਾਰਤ ਅਤੇ ਦੁਨੀਆ ਦੇ ਕਿਸੇ ਵੀ ਦੇਸ਼ ਦੇ ਅਤੇ ਹਰ ਭਾਸ਼ਾ ਦੇ ਗਾਣੇ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਇੰਗਲਿਸ਼, ਬੰਗਾਲੀ, ਮਲਿਆਲਮ, ਤਾਮਿਲ, ਤੇਲਗੂ, ਚਾਈਨੀਜ਼ ਜਾਂ ਕੋਈ ਵੀ — ਇੱਕ ਥਾਂ ਸਰਚ ਅਤੇ ਪਲੇ ਕਰੋ।",
   startBtn: "▶ ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ",
+  sessMusicTitle: "🎵 ਮਿਊਜ਼ਿਕ ਸੈਸ਼ਨ", sessMusicSub: "ਮਿਊਜ਼ਿਕ ਪਲੇਅਰ, ਫਿਲਟਰ ਅਤੇ ਆਟੋ ਪਲੇ",
+  sessVideoTitle: "🎬 ਵੀਡੀਓ ਸੈਸ਼ਨ", sessVideoSub: "ਬੈਨਰ, ਸੀਰੀਜ਼, ਡਰਾਮਾ ਅਤੇ ਸਪੋਰਟਸ ਚੈਨਲ",
+  videoHubTitle: "🎬 ਵੀਡੀਓ ਕੈਟਾਲਾਗ ਅਤੇ ਚੈਨਲ",
+  videoHubSub: "ਕਿਸੇ ਵੀ ਬੈਨਰ, ਸੀਰੀਜ਼, ਡਰਾਮਾ ਜਾਂ ਸਪੋਰਟਸ ਕਾਰਡ 'ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਲਿੰਕ ਖੋਲ੍ਹੋ",
+  vTabAll: "ਸਭ", vTabBanners: "ਬੈਨਰ", vTabSeries: "ਸੀਰੀਜ਼ ਅਤੇ ਡਰਾਮਾ", vTabSports: "ਸਪੋਰਟਸ ਚੈਨਲ",
+  videoItemsHeading: "ਵੀਡੀਓ ਕੈਟਾਲਾਗ",
   searchPlaceholder: "ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…",
   searchBtn: "ਸਰਚ", refreshBtn: "↻ ਰਿਫ੍ਰੈਸ਼",
   tabLatest: "✨ ਨਵੇਂ ਗਾਣੇ", tabTop10: "🔥 ਟਾਪ 10", tabTop20: "🏆 ਟਾਪ 20",
@@ -358,6 +434,12 @@ const I18N = {
   heroTitle: 'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
   heroDesc: "Search and play songs from any country worldwide and in any language — English, Punjabi, Hindi, Bengali, Malayalam, Tamil, Telugu, Chinese, or more.",
   startBtn: "▶ Start listening",
+  sessMusicTitle: "🎵 Music Session", sessMusicSub: "Music player, filters & auto queue",
+  sessVideoTitle: "🎬 Video Session", sessVideoSub: "Banners, series, drama & sports channels",
+  videoHubTitle: "🎬 Video Catalog & Channels",
+  videoHubSub: "Click any banner, series, drama or sports card to open its link",
+  vTabAll: "All", vTabBanners: "Banners", vTabSeries: "Series & Drama", vTabSports: "Sports Channels",
+  videoItemsHeading: "Video Catalog",
   searchPlaceholder: "Search any song, artist or language (English, Bengali, Malayalam, Chinese, Cheema)…",
   searchBtn: "Search", refreshBtn: "↻ Refresh",
   tabLatest: "✨ Latest releases", tabTop10: "🔥 Top 10", tabTop20: "🏆 Top 20",
@@ -398,6 +480,8 @@ function safeStorageRemove(key){
 
 let uiLang = (safeStorageGet(UI_LANG_STORAGE_KEY) === 'en') ? 'en' : 'pa';
 let mediaMode = (safeStorageGet(MEDIA_MODE_STORAGE_KEY) === 'video') ? 'video' : 'audio';
+let activeSessionTab = 'music'; // 'music' | 'video'
+let activeVideoCat = 'all';
 
 function loadSavedSession(){
  try{
@@ -427,6 +511,53 @@ window.latestSongs = [];
 window.topSongs = [];
 const CACHE_TTL=6*60*60*1000;
 const $=id=>document.getElementById(id);
+
+function setMainSession(mode){
+ activeSessionTab = (mode === 'video') ? 'video' : 'music';
+ const isVideo = activeSessionTab === 'video';
+ $('sessionMusicBtn').classList.toggle('active', !isVideo);
+ $('sessionVideoBtn').classList.toggle('active', isVideo);
+ $('musicSessionView').style.display = isVideo ? 'none' : 'block';
+ $('videoSessionView').style.display = isVideo ? 'block' : 'none';
+ if(isVideo) renderVideoCatalog();
+}
+
+function renderVideoCatalog(){
+ const banners = VIDEO_CATALOG.filter(item => item.cat === 'banners');
+ $('videoBannerGrid').innerHTML = banners.map(b => `
+  <article class="v-banner" data-url="${esc(b.url)}">
+   <span class="v-tag">${esc(b.badge)}</span>
+   <div>
+    <h3 style="margin:0 0 6px;font-size:18px">${esc(b.title)}</h3>
+    <p class="meta" style="margin:0">${esc(b.desc)}</p>
+   </div>
+   <span class="v-open">${uiLang === 'pa' ? 'ਖੋਲ੍ਹੋ ↗' : 'Open Link ↗'}</span>
+  </article>
+ `).join('');
+
+ const filtered = activeVideoCat === 'all'
+  ? VIDEO_CATALOG.filter(item => item.cat !== 'banners')
+  : VIDEO_CATALOG.filter(item => item.cat === activeVideoCat);
+
+ $('videoItemsCount').textContent = filtered.length + (uiLang === 'pa' ? ' ਆਈਟਮਾਂ' : ' items');
+ $('videoItemsGrid').innerHTML = filtered.map(item => `
+  <article class="v-card" data-url="${esc(item.url)}">
+   <span class="v-tag">${esc(item.badge)}</span>
+   <div>
+    <h3 style="margin:0 0 6px;font-size:16px">${esc(item.title)}</h3>
+    <p class="meta" style="margin:0">${esc(item.desc)}</p>
+   </div>
+   <span class="v-open">${uiLang === 'pa' ? 'ਵੀਡੀਓ / ਲਿੰਕ ਖੋਲ੍ਹੋ ↗' : 'Open Video / Link ↗'}</span>
+  </article>
+ `).join('');
+
+ document.querySelectorAll('#videoSessionView [data-url]').forEach(el => {
+  el.addEventListener('click', () => {
+   const targetUrl = el.getAttribute('data-url');
+   if(targetUrl) window.open(targetUrl, '_blank', 'noopener,noreferrer');
+  });
+ });
+}
 
 function syncMediaModeUI(){
  const isVideo = mediaMode === 'video';
@@ -462,7 +593,10 @@ function applyUiLanguage(lang){
   const t = I18N[uiLang];
   const textIds = [
    'langBoxLabel','menuToggleBtn','navDonate','loginBtn','logoutBtn','settingsBtn',
-   'heroEyebrow','heroDesc','startBtn','searchBtn','refreshBtn',
+   'heroEyebrow','heroDesc','startBtn',
+   'sessMusicTitle','sessMusicSub','sessVideoTitle','sessVideoSub',
+   'videoHubTitle','videoHubSub','vTabAll','vTabBanners','vTabSeries','vTabSports','videoItemsHeading',
+   'searchBtn','refreshBtn',
    'tabLatest','tabTop10','tabTop20',
    'donateEyebrow','donateHeading','donateDesc','donateQrHint',
    'adminToolsBtn','adminModalTitle','adminModalSub','footerText',
@@ -489,6 +623,7 @@ function applyUiLanguage(lang){
   }
   $('autoBtn').textContent = (uiLang === 'pa' ? 'ਆਟੋ: ' : 'Auto: ') + (autoPlay ? (uiLang === 'pa' ? 'ਚਾਲੂ' : 'ON') : (uiLang === 'pa' ? 'ਬੰਦ' : 'OFF'));
   syncMediaModeUI();
+  renderVideoCatalog();
 
   syncAuthUI();
   render();
@@ -1026,6 +1161,17 @@ function seekBy(sec){
 function next(){if(!queue.length)return;current=(current+1)%queue.length;loadCurrent(true);}
 function prev(){if(!queue.length)return;current=(current-1+queue.length)%queue.length;loadCurrent(true);}
 
+$('sessionMusicBtn').onclick = () => setMainSession('music');
+$('sessionVideoBtn').onclick = () => setMainSession('video');
+document.querySelectorAll('#videoCatTabs .tab').forEach(btn => {
+ btn.onclick = () => {
+  document.querySelectorAll('#videoCatTabs .tab').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  activeVideoCat = btn.dataset.vcat || 'all';
+  renderVideoCatalog();
+ };
+});
+
 $('menuToggleBtn').onclick = toggleMenu;
 document.addEventListener('click', e => {
  if(!$('menuPanel').contains(e.target) && e.target !== $('menuToggleBtn')) closeMenu();
@@ -1088,6 +1234,7 @@ $('saveSettings').onclick=()=>{
 };
 $('refreshBtn').onclick=()=>fetchFeed(true);
 $('startBtn').onclick=()=>{
+ setMainSession('music');
  if(queue.length){loadCurrent(true);return;}
  fetchFeed().then(()=>{setQueue();if(queue.length){current=0;loadCurrent(true)}});
 };
@@ -1105,8 +1252,8 @@ $('clearSearchBtn').onclick=()=>{
 function onFilterChange(){ queue=[];current=-1; if(activeQuery){performSearch(activeQuery);}else{fetchFeed(false);} }
 $('language').onchange = onFilterChange;
 $('countryFilter').onchange = onFilterChange;
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('#musicSessionView .tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#musicSessionView .tab').forEach(x=>x.classList.remove('active'));
  b.classList.add('active'); tab=b.dataset.tab; activeQuery=''; searchResults=[]; $('searchBox').value=''; render();
 });
 $('nextBtn').onclick=next;$('prevBtn').onclick=prev;
@@ -1126,6 +1273,7 @@ $('seekLine').addEventListener('change',()=>{
 });
 
 applyUiLanguage(uiLang);
+setMainSession('music');
 fetchFeed(false);
 
 function openAdmin(){
