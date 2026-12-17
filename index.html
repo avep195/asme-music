@@ -65,6 +65,8 @@ main{max-width:1200px;margin:auto;padding:24px 22px 185px}
 .song:hover{transform:translateY(-3px);border-color:#ff4d7866}
 .song.playing{border-color:#ff4d78;box-shadow:0 0 24px #ff4d7833}
 
+.scroll-more-box{margin-top:16px;text-align:center;color:var(--muted);font-size:13px}
+
 /* Video Catalog Cards */
 .video-banner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
 .v-banner{background:linear-gradient(125deg,#2a1844,#16203a);border:1px solid #ffffff1a;border-radius:18px;padding:20px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
@@ -74,6 +76,9 @@ main{max-width:1200px;margin:auto;padding:24px 22px 185px}
 .v-card:hover{transform:translateY(-3px);border-color:#ff4d7877}
 .v-tag{display:inline-block;font-size:11px;font-weight:800;color:#ffb2c4;background:#ff4d7822;border:1px solid #ff4d7844;padding:3px 8px;border-radius:999px;width:fit-content}
 .v-open{font-size:12px;font-weight:800;color:#ff91ae}
+.yt50-box{background:var(--panel);border:1px solid #ffffff16;border-radius:18px;padding:20px;margin-top:26px}
+.yt50-controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.yt50-controls input{flex:1;min-width:200px}
 
 /* Musical Effect Cover */
 .fx-cover{position:relative;width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;background:linear-gradient(135deg,#2a1647,#111d3a)}
@@ -209,15 +214,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="session-switcher" role="tablist" aria-label="Main Sessions">
  <button type="button" class="session-card active" id="sessionMusicBtn">
   <div>
-   <b id="sessMusicTitle">🎵 Music Session</b>
-   <small id="sessMusicSub">Songs player, filters & auto queue</small>
+   <b id="sessMusicTitle">🎵 ਮਿਊਜ਼ਿਕ ਸੈਸ਼ਨ</b>
+   <small id="sessMusicSub">ਮਿਊਜ਼ਿਕ ਪਲੇਅਰ, ਫਿਲਟਰ ਅਤੇ ਆਟੋ ਪਲੇ</small>
   </div>
   <span>▶</span>
  </button>
  <button type="button" class="session-card" id="sessionVideoBtn">
   <div>
-   <b id="sessVideoTitle">🎬 Video Session</b>
-   <small id="sessVideoSub">Banners, series, drama & sports channels</small>
+   <b id="sessVideoTitle">🎬 ਵੀਡੀਓ ਸੈਸ਼ਨ</b>
+   <small id="sessVideoSub">ਬੈਨਰ, ਸੀਰੀਜ਼, ਡਰਾਮਾ, ਸਪੋਰਟਸ ਅਤੇ YouTube 50</small>
   </div>
   <span>↗</span>
  </button>
@@ -264,30 +269,43 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
  <div class="tabs">
   <button class="tab active" data-tab="latest" id="tabLatest">✨ ਨਵੇਂ ਗਾਣੇ</button>
-  <button class="tab" data-tab="top10" id="tabTop10">🔥 ਟਾਪ 10</button>
-  <button class="tab" data-tab="top20" id="tabTop20">🏆 ਟਾਪ 20</button>
+  <button class="tab" data-tab="top50" id="tabTop50">🏆 ਟਾਪ 50</button>
  </div>
  <div class="section-head"><h2 id="sectionTitle">ਨਵੇਂ ਗਾਣੇ</h2><small id="updated">ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ</small></div>
  <div id="songGrid" class="grid"><div class="empty" id="initialEmptyMsg">ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</div></div>
+ <div id="scrollStatus" class="scroll-more-box"></div>
 </div>
 
 <!-- VIDEO SESSION -->
 <div id="videoSessionView" style="display:none">
  <div class="section-head">
-  <h2 id="videoHubTitle">🎬 Video Catalog & Channels</h2>
-  <small id="videoHubSub">Click any banner, series, drama or sports card to open its video link</small>
+  <h2 id="videoHubTitle">🎬 ਵੀਡੀਓ ਕੈਟਾਲਾਗ ਅਤੇ ਚੈਨਲ</h2>
+  <small id="videoHubSub">ਕਿਸੇ ਵੀ ਬੈਨਰ, ਸੀਰੀਜ਼, ਡਰਾਮਾ ਜਾਂ ਸਪੋਰਟਸ ਕਾਰਡ 'ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਲਿੰਕ ਖੋਲ੍ਹੋ</small>
  </div>
 
  <div class="tabs" id="videoCatTabs">
-  <button type="button" class="tab active" data-vcat="all" id="vTabAll">All</button>
-  <button type="button" class="tab" data-vcat="banners" id="vTabBanners">Featured Banners</button>
-  <button type="button" class="tab" data-vcat="series" id="vTabSeries">Series & Drama</button>
-  <button type="button" class="tab" data-vcat="sports" id="vTabSports">Sports Channels</button>
+  <button type="button" class="tab active" data-vcat="all" id="vTabAll">ਸਭ</button>
+  <button type="button" class="tab" data-vcat="banners" id="vTabBanners">ਬੈਨਰ</button>
+  <button type="button" class="tab" data-vcat="series" id="vTabSeries">ਸੀਰੀਜ਼ ਅਤੇ ਡਰਾਮਾ</button>
+  <button type="button" class="tab" data-vcat="sports" id="vTabSports">ਸਪੋਰਟਸ ਚੈਨਲ</button>
  </div>
 
  <div class="video-banner-grid" id="videoBannerGrid"></div>
- <div class="section-head"><h2 id="videoItemsHeading">Video Catalog</h2><small id="videoItemsCount"></small></div>
+ <div class="section-head"><h2 id="videoItemsHeading">ਵੀਡੀਓ ਕੈਟਾਲਾਗ</h2><small id="videoItemsCount"></small></div>
  <div class="v-grid" id="videoItemsGrid"></div>
+
+ <!-- YouTube Latest 50 Videos Inside Video Session -->
+ <div class="yt50-box">
+  <div class="eyebrow" id="yt50Eyebrow">YouTube Feed · Up to 50 Latest Videos</div>
+  <h2 id="yt50Heading" style="margin:6px 0">📺 YouTube Latest 50 Videos</h2>
+  <p id="yt50Desc" class="meta" style="margin:0">ਸਰਚ ਕੀਵਰਡ ਜਾਂ YouTube Channel ID (UC...) ਭਰੋ ਅਤੇ ਸਿੱਧਾ ਇੱਥੇ 50 ਤੱਕ ਨਵੀਆਂ ਵੀਡੀਓਜ਼ ਲੋਡ ਕਰਕੇ ਪਲੇ ਕਰੋ।</p>
+  <div class="yt50-controls">
+   <input class="field" id="yt50QueryInput" placeholder="Search topic (e.g. Punjabi song, drama, cricket) or Channel ID (UC...)">
+   <button type="button" id="yt50LoadBtn">Load Latest 50</button>
+  </div>
+  <div id="yt50Status" class="meta" style="margin-bottom:12px"></div>
+  <div id="yt50Grid" class="grid"></div>
+ </div>
 </div>
 
 <section id="donateSection" class="donate-banner">
@@ -376,6 +394,8 @@ const MEDIA_MODE_STORAGE_KEY = "asmeMusicMediaMode";
 // Strict song duration: 2:15 (135s) to 7:00 (420s)
 const MIN_SONG_SEC = 135;
 const MAX_SONG_SEC = 420;
+const SCROLL_STEP = 12;
+const TARGET_MAX_SONGS = 50;
 
 // Video Catalog links (you can edit any URL here)
 const VIDEO_CATALOG = [
@@ -399,14 +419,19 @@ const I18N = {
   heroDesc: "ਭਾਰਤ ਅਤੇ ਦੁਨੀਆ ਦੇ ਕਿਸੇ ਵੀ ਦੇਸ਼ ਦੇ ਅਤੇ ਹਰ ਭਾਸ਼ਾ ਦੇ ਗਾਣੇ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਇੰਗਲਿਸ਼, ਬੰਗਾਲੀ, ਮਲਿਆਲਮ, ਤਾਮਿਲ, ਤੇਲਗੂ, ਚਾਈਨੀਜ਼ ਜਾਂ ਕੋਈ ਵੀ — ਇੱਕ ਥਾਂ ਸਰਚ ਅਤੇ ਪਲੇ ਕਰੋ।",
   startBtn: "▶ ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ",
   sessMusicTitle: "🎵 ਮਿਊਜ਼ਿਕ ਸੈਸ਼ਨ", sessMusicSub: "ਮਿਊਜ਼ਿਕ ਪਲੇਅਰ, ਫਿਲਟਰ ਅਤੇ ਆਟੋ ਪਲੇ",
-  sessVideoTitle: "🎬 ਵੀਡੀਓ ਸੈਸ਼ਨ", sessVideoSub: "ਬੈਨਰ, ਸੀਰੀਜ਼, ਡਰਾਮਾ ਅਤੇ ਸਪੋਰਟਸ ਚੈਨਲ",
+  sessVideoTitle: "🎬 ਵੀਡੀਓ ਸੈਸ਼ਨ", sessVideoSub: "ਬੈਨਰ, ਸੀਰੀਜ਼, ਡਰਾਮਾ, ਸਪੋਰਟਸ ਅਤੇ YouTube 50",
   videoHubTitle: "🎬 ਵੀਡੀਓ ਕੈਟਾਲਾਗ ਅਤੇ ਚੈਨਲ",
   videoHubSub: "ਕਿਸੇ ਵੀ ਬੈਨਰ, ਸੀਰੀਜ਼, ਡਰਾਮਾ ਜਾਂ ਸਪੋਰਟਸ ਕਾਰਡ 'ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਲਿੰਕ ਖੋਲ੍ਹੋ",
   vTabAll: "ਸਭ", vTabBanners: "ਬੈਨਰ", vTabSeries: "ਸੀਰੀਜ਼ ਅਤੇ ਡਰਾਮਾ", vTabSports: "ਸਪੋਰਟਸ ਚੈਨਲ",
   videoItemsHeading: "ਵੀਡੀਓ ਕੈਟਾਲਾਗ",
+  yt50Eyebrow: "YouTube Feed · 50 ਤੱਕ ਨਵੀਆਂ ਵੀਡੀਓਜ਼",
+  yt50Heading: "📺 YouTube ਲੇਟੈਸਟ 50 ਵੀਡੀਓਜ਼",
+  yt50Desc: "ਕੋਈ ਸਰਚ ਸ਼ਬਦ ਜਾਂ YouTube Channel ID (UC...) ਭਰੋ ਅਤੇ ਸਿੱਧਾ ਇੱਥੇ 50 ਤੱਕ ਲੇਟੈਸਟ ਵੀਡੀਓਜ਼ ਲੋਡ ਕਰਕੇ ਚਲਾਓ।",
+  yt50QueryInput: "ਸਰਚ ਸ਼ਬਦ (ਜਿਵੇਂ Punjabi song, drama) ਜਾਂ Channel ID (UC...) ਭਰੋ",
+  yt50LoadBtn: "ਲੇਟੈਸਟ 50 ਲੋਡ ਕਰੋ",
   searchPlaceholder: "ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…",
   searchBtn: "ਸਰਚ", refreshBtn: "↻ ਰਿਫ੍ਰੈਸ਼",
-  tabLatest: "✨ ਨਵੇਂ ਗਾਣੇ", tabTop10: "🔥 ਟਾਪ 10", tabTop20: "🏆 ਟਾਪ 20",
+  tabLatest: "✨ ਨਵੇਂ ਗਾਣੇ", tabTop50: "🏆 ਟਾਪ 50",
   feedReady: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ", loadingFeed: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…", noMatchingSongs: "ਕੋਈ ਮੈਚਿੰਗ ਗਾਣਾ ਨਹੀਂ ਮਿਲਿਆ।",
   donateEyebrow: "ਵਿਕਲਪਿਕ ਸਹਿਯੋਗ · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ", donateHeading: "💝 ASME Music ਨੂੰ ਸਪੋਰਟ ਕਰੋ (Donate)",
   donateDesc: "ਅਗਰ ਕੋਈ Donate ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
@@ -435,14 +460,19 @@ const I18N = {
   heroDesc: "Search and play songs from any country worldwide and in any language — English, Punjabi, Hindi, Bengali, Malayalam, Tamil, Telugu, Chinese, or more.",
   startBtn: "▶ Start listening",
   sessMusicTitle: "🎵 Music Session", sessMusicSub: "Music player, filters & auto queue",
-  sessVideoTitle: "🎬 Video Session", sessVideoSub: "Banners, series, drama & sports channels",
+  sessVideoTitle: "🎬 Video Session", sessVideoSub: "Banners, series, drama, sports & YouTube 50",
   videoHubTitle: "🎬 Video Catalog & Channels",
   videoHubSub: "Click any banner, series, drama or sports card to open its link",
   vTabAll: "All", vTabBanners: "Banners", vTabSeries: "Series & Drama", vTabSports: "Sports Channels",
   videoItemsHeading: "Video Catalog",
+  yt50Eyebrow: "YouTube Feed · Up to 50 Latest Videos",
+  yt50Heading: "📺 YouTube Latest 50 Videos",
+  yt50Desc: "Enter a search query or YouTube Channel ID (UC...) to load and play up to 50 latest videos right here.",
+  yt50QueryInput: "Search topic (e.g. Punjabi song, drama) or Channel ID (UC...)",
+  yt50LoadBtn: "Load Latest 50",
   searchPlaceholder: "Search any song, artist or language (English, Bengali, Malayalam, Chinese, Cheema)…",
   searchBtn: "Search", refreshBtn: "↻ Refresh",
-  tabLatest: "✨ Latest releases", tabTop10: "🔥 Top 10", tabTop20: "🏆 Top 20",
+  tabLatest: "✨ Latest releases", tabTop50: "🏆 Top 50",
   feedReady: "Music feed ready", loadingFeed: "Loading music feed…", noMatchingSongs: "No matching songs found.",
   donateEyebrow: "Optional Support · No Requirement", donateHeading: "💝 Support ASME Music (Donate)",
   donateDesc: "If anyone wants to Donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
@@ -480,8 +510,11 @@ function safeStorageRemove(key){
 
 let uiLang = (safeStorageGet(UI_LANG_STORAGE_KEY) === 'en') ? 'en' : 'pa';
 let mediaMode = (safeStorageGet(MEDIA_MODE_STORAGE_KEY) === 'video') ? 'video' : 'audio';
-let activeSessionTab = 'music'; // 'music' | 'video'
+let activeSessionTab = 'music';
 let activeVideoCat = 'all';
+let visibleCount = SCROLL_STEP;
+let isFetchingMorePage = false;
+let yt50Items = [];
 
 function loadSavedSession(){
  try{
@@ -519,7 +552,10 @@ function setMainSession(mode){
  $('sessionVideoBtn').classList.toggle('active', isVideo);
  $('musicSessionView').style.display = isVideo ? 'none' : 'block';
  $('videoSessionView').style.display = isVideo ? 'block' : 'none';
- if(isVideo) renderVideoCatalog();
+ if(isVideo){
+  renderVideoCatalog();
+  if(!yt50Items.length && apiKey) loadYt50Videos();
+ }
 }
 
 function renderVideoCatalog(){
@@ -559,6 +595,98 @@ function renderVideoCatalog(){
  });
 }
 
+function renderYt50Grid(){
+ if(!yt50Items.length){
+  $('yt50Grid').innerHTML = '<div class="empty">' + (uiLang === 'pa' ? '50 ਲੇਟੈਸਟ ਵੀਡੀਓਜ਼ ਲੋਡ ਕਰਨ ਲਈ ਉੱਪਰ ਸਰਚ ਜਾਂ Channel ID ਭਰੋ।' : 'Enter a query or Channel ID above to load up to 50 latest videos.') + '</div>';
+  return;
+ }
+ $('yt50Grid').innerHTML = yt50Items.slice(0, 50).map((v, i) => {
+  const gIdx = i % 6;
+  const isPlaying = (v.id === currentPlayingId) ? ' playing' : '';
+  return `<article class="song${isPlaying}" data-yt50-id="${esc(v.id)}">
+   <div class="fx-cover fx-g${gIdx}" aria-hidden="true">
+    <span class="note-badge">🎬</span>
+    <div class="fx-eq"><span></span><span></span><span></span><span></span><span></span></div>
+   </div>
+   <div class="song-info">
+    <div class="song-title"><span class="rank">#${i + 1}</span>${esc(v.title)}</div>
+    <div class="meta">${esc(v.channel)} · ${formatViews(v.views)}</div>
+   </div>
+  </article>`;
+ }).join('');
+
+ document.querySelectorAll('[data-yt50-id]').forEach(el => {
+  el.addEventListener('click', () => {
+   const vid = el.getAttribute('data-yt50-id');
+   const item = yt50Items.find(x => x.id === vid);
+   if(!item) return;
+   setMediaMode('video');
+   queue = yt50Items.slice(0, 50);
+   current = queue.findIndex(x => x.id === vid);
+   loadCurrent(true);
+  });
+ });
+}
+
+async function loadYt50Videos(){
+ if(!apiKey){
+  $('yt50Status').textContent = uiLang === 'pa' ? 'YouTube API key ਸੈੱਟ ਨਹੀਂ ਹੈ (ਮੀਨੂ → API ਸੈਟਿੰਗਜ਼)।' : 'YouTube API key not configured yet (Menu → API Settings).';
+  renderYt50Grid();
+  return;
+ }
+ const rawInput = ($('yt50QueryInput').value || '').trim();
+ const isChannelId = /^UC[a-zA-Z0-9_-]{10,}$/.test(rawInput);
+ $('yt50Status').textContent = uiLang === 'pa' ? 'YouTube ਤੋਂ 50 ਲੇਟੈਸਟ ਵੀਡੀਓਜ਼ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…' : 'Loading up to 50 latest YouTube videos…';
+ try{
+  const collectedIds = [];
+  let pageToken = '';
+  for(let p = 0; p < 2 && collectedIds.length < 50; p++){
+   const params = {
+    part: 'snippet',
+    type: 'video',
+    order: 'date',
+    maxResults: '25',
+    pageToken
+   };
+   if(isChannelId){
+    params.channelId = rawInput;
+   }else{
+    params.q = (rawInput || 'latest music video song') + ' -shorts';
+   }
+   const res = await yt('search', params);
+   (res.items || []).forEach(it => {
+    const vid = it.id && it.id.videoId;
+    if(vid && !collectedIds.includes(vid)) collectedIds.push(vid);
+   });
+   pageToken = res.nextPageToken || '';
+   if(!pageToken) break;
+  }
+
+  const targetIds = collectedIds.slice(0, 50);
+  const details = [];
+  for(let i = 0; i < targetIds.length; i += 25){
+   const chunk = targetIds.slice(i, i + 25);
+   const det = await yt('videos', { part: 'snippet,statistics,contentDetails', id: chunk.join(',') });
+   details.push(...(det.items || []));
+  }
+
+  yt50Items = details.map(v => ({
+   id: v.id,
+   title: v.snippet.title,
+   channel: v.snippet.channelTitle,
+   date: v.snippet.publishedAt,
+   views: Number((v.statistics && v.statistics.viewCount) || 0),
+   durationSec: parseDurationSec(v.contentDetails?.duration)
+  })).slice(0, 50);
+
+  renderYt50Grid();
+  $('yt50Status').textContent = uiLang === 'pa' ? yt50Items.length + ' ਲੇਟੈਸਟ ਵੀਡੀਓਜ਼ ਲੋਡ ਹੋ ਗਈਆਂ।' : 'Loaded ' + yt50Items.length + ' latest videos.';
+ }catch(err){
+  $('yt50Status').textContent = err.message || 'Failed to load YouTube videos.';
+  renderYt50Grid();
+ }
+}
+
 function syncMediaModeUI(){
  const isVideo = mediaMode === 'video';
  $('mediaModeBtn').textContent = isVideo ? '🎬 Video' : '🎵 Audio';
@@ -596,8 +724,9 @@ function applyUiLanguage(lang){
    'heroEyebrow','heroDesc','startBtn',
    'sessMusicTitle','sessMusicSub','sessVideoTitle','sessVideoSub',
    'videoHubTitle','videoHubSub','vTabAll','vTabBanners','vTabSeries','vTabSports','videoItemsHeading',
+   'yt50Eyebrow','yt50Heading','yt50Desc','yt50LoadBtn',
    'searchBtn','refreshBtn',
-   'tabLatest','tabTop10','tabTop20',
+   'tabLatest','tabTop50',
    'donateEyebrow','donateHeading','donateDesc','donateQrHint',
    'adminToolsBtn','adminModalTitle','adminModalSub','footerText',
    'loginDialogTitle','loginDialogDesc','lblLoginEmail','closeLoginStep1','sendOtpBtn',
@@ -609,6 +738,7 @@ function applyUiLanguage(lang){
   if($('heroTitle')) $('heroTitle').innerHTML = t.heroTitle;
   if($('settingsDesc')) $('settingsDesc').innerHTML = t.settingsDesc;
   if($('searchBox')) $('searchBox').placeholder = t.searchPlaceholder;
+  if($('yt50QueryInput')) $('yt50QueryInput').placeholder = t.yt50QueryInput;
   if($('otpCodeInput')) $('otpCodeInput').placeholder = t.otpCodeInput;
   if($('apiKey')) $('apiKey').placeholder = t.apiKey;
 
@@ -624,6 +754,7 @@ function applyUiLanguage(lang){
   $('autoBtn').textContent = (uiLang === 'pa' ? 'ਆਟੋ: ' : 'Auto: ') + (autoPlay ? (uiLang === 'pa' ? 'ਚਾਲੂ' : 'ON') : (uiLang === 'pa' ? 'ਬੰਦ' : 'OFF'));
   syncMediaModeUI();
   renderVideoCatalog();
+  renderYt50Grid();
 
   syncAuthUI();
   render();
@@ -808,8 +939,8 @@ function getFilterSignature(){
  const la = ($('language') && $('language').value) || 'all';
  return co + '__' + la;
 }
-function cacheKey(){return 'asmeMusicCacheV6_' + getFilterSignature();}
-function searchCacheKey(q){return 'asmeMusicSearchV5_' + getFilterSignature() + '_' + q.toLowerCase();}
+function cacheKey(){return 'asmeMusicCacheV7_' + getFilterSignature();}
+function searchCacheKey(q){return 'asmeMusicSearchV6_' + getFilterSignature() + '_' + q.toLowerCase();}
 
 function readSearchCache(q){
  try{
@@ -838,12 +969,13 @@ function writeCache(payload){
 
 function applyFeedData(data,fromCache){
  const rawAll = data.all || [];
- const all = rawAll.filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec)));
+ const all = rawAll.filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec))).slice(0, TARGET_MAX_SONGS);
  songs = all;
  window.latestSongs = ((data.latestSongs && data.latestSongs.length) ? data.latestSongs : all)
-  .filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec)));
+  .filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec))).slice(0, TARGET_MAX_SONGS);
  window.topSongs = ((data.topSongs && data.topSongs.length) ? data.topSongs : all)
-  .filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec)));
+  .filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec))).slice(0, TARGET_MAX_SONGS);
+ visibleCount = SCROLL_STEP;
  render();
  const timeStr=new Date(data.ts||Date.now()).toLocaleTimeString();
  $('updated').textContent=fromCache
@@ -906,14 +1038,14 @@ async function fetchFeed(forceRefresh=false){
    topicId:'/m/04rlf',
    regionCode,
    relevanceLanguage: audioLang,
-   maxResults:'25',
+   maxResults:'50',
    q
   };
   const [latestRes, topLatestRes]=await Promise.all([
    yt('search',{...baseParams,order:'date'}),
    yt('search',{...baseParams,order:'viewCount'})
   ]);
-  const ids=[...new Set([...(latestRes.items||[]),...(topLatestRes.items||[])].map(x=>x.id&&x.id.videoId).filter(Boolean))];
+  const ids=[...new Set([...(latestRes.items||[]),...(topLatestRes.items||[])].map(x=>x.id&&x.id.videoId).filter(Boolean))].slice(0, 75);
   if(!ids.length)throw new Error('No songs found for this selection. Try Refresh.');
 
   const items=[];
@@ -928,15 +1060,15 @@ async function fetchFeed(forceRefresh=false){
    date:v.snippet.publishedAt, views:Number((v.statistics&&v.statistics.viewCount)||0),
    durationSec:parseDurationSec(v.contentDetails?.duration),
    offScore:officialScore(v)
-  }));
+  })).slice(0, TARGET_MAX_SONGS);
   if(!valid.length)throw new Error('No full songs (2:15 - 7:00 min) matched after filtering. Click Refresh.');
 
   const latestIds=new Set((latestRes.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean));
   const latestSongs=[...valid]
    .filter(x=>latestIds.has(x.id))
    .sort((a,b)=>(b.offScore - a.offScore) || (new Date(b.date) - new Date(a.date)));
-  const finalLatest=latestSongs.length>=8?latestSongs:[...valid].sort((a,b)=>(b.offScore - a.offScore) || (new Date(b.date) - new Date(a.date)));
-  const topSongs=[...valid].sort((a,b)=>(b.views - a.views) || (b.offScore - a.offScore));
+  const finalLatest=(latestSongs.length>=8?latestSongs:[...valid].sort((a,b)=>(b.offScore - a.offScore) || (new Date(b.date) - new Date(a.date)))).slice(0, TARGET_MAX_SONGS);
+  const topSongs=[...valid].sort((a,b)=>(b.views - a.views) || (b.offScore - a.offScore)).slice(0, TARGET_MAX_SONGS);
 
   const payload={all:valid,latestSongs:finalLatest,topSongs,ts:Date.now()};
   writeCache(payload);
@@ -950,6 +1082,66 @@ async function fetchFeed(forceRefresh=false){
    $('updated').textContent = uiLang==='pa' ? 'ਫੀਡ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ' : 'Could not load feed';
    $('songGrid').innerHTML='<div class="empty">'+esc(e.message)+'</div>';
   }
+ }
+}
+
+async function expandFeedWithMoreSongs(){
+ if(isFetchingMorePage || !apiKey || activeQuery) return;
+ const pool = tab === 'latest' ? (window.latestSongs || []) : (window.topSongs || []);
+ if(pool.length >= TARGET_MAX_SONGS) return;
+ isFetchingMorePage = true;
+ $('scrollStatus').textContent = uiLang === 'pa' ? 'ਹੋਰ ਗਾਣੇ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…' : 'Loading more songs…';
+ try{
+  const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
+  const la = ($('language') && $('language').value) || 'all';
+  const audioLang = LANG_AUDIO_MAP[la] || '';
+  const regionCode = co === 'GLOBAL' ? '' : co;
+  const extraQueries = [
+   buildFeedQuery() + ' trending',
+   (la !== 'all' ? la : 'popular') + ' hits audio song -cover -remix -dj -shorts'
+  ];
+  const existingIds = new Set((pool || []).map(x => x.id));
+  const newIds = [];
+  for(const qExtra of extraQueries){
+   const res = await yt('search', {
+    part: 'snippet', type: 'video', videoCategoryId: '10', topicId: '/m/04rlf',
+    regionCode, relevanceLanguage: audioLang, maxResults: '25', q: qExtra
+   });
+   (res.items || []).forEach(it => {
+    const vid = it.id && it.id.videoId;
+    if(vid && !existingIds.has(vid) && !newIds.includes(vid)) newIds.push(vid);
+   });
+   if(newIds.length >= 25) break;
+  }
+  if(newIds.length){
+   const det = await yt('videos', { part: 'snippet,statistics,contentDetails', id: newIds.slice(0, 25).join(',') });
+   const extraSongs = (det.items || []).filter(v => isValidSong(v, false)).map(v => ({
+    id: v.id, title: v.snippet.title, channel: v.snippet.channelTitle,
+    date: v.snippet.publishedAt, views: Number((v.statistics && v.statistics.viewCount) || 0),
+    durationSec: parseDurationSec(v.contentDetails?.duration),
+    offScore: officialScore(v)
+   }));
+   extraSongs.forEach(s => {
+    if(!existingIds.has(s.id) && pool.length < TARGET_MAX_SONGS){
+     existingIds.add(s.id);
+     pool.push(s);
+     songs.push(s);
+    }
+   });
+   if(tab === 'latest') window.latestSongs = pool.slice(0, TARGET_MAX_SONGS);
+   else window.topSongs = pool.sort((a,b)=>(b.views - a.views) || (b.offScore - a.offScore)).slice(0, TARGET_MAX_SONGS);
+   const cached = readCache(true) || {};
+   writeCache({
+    all: songs.slice(0, TARGET_MAX_SONGS),
+    latestSongs: (window.latestSongs || []).slice(0, TARGET_MAX_SONGS),
+    topSongs: (window.topSongs || []).slice(0, TARGET_MAX_SONGS),
+    ts: cached.ts || Date.now()
+   });
+  }
+ }catch(_err){
+ }finally{
+  isFetchingMorePage = false;
+  render();
  }
 }
 
@@ -969,6 +1161,7 @@ function getLocalMatches(q){
 async function performSearch(rawQuery){
  const q=(rawQuery||'').trim();
  activeQuery=q;
+ visibleCount=SCROLL_STEP;
  if(!q){ searchResults=[]; render(); return; }
 
  const localMatches=getLocalMatches(q);
@@ -977,7 +1170,7 @@ async function performSearch(rawQuery){
  if(!apiKey){
   const merged=new Map();
   [...cachedSearch,...localMatches].forEach(item=>{if(item && item.id && !merged.has(item.id))merged.set(item.id,item);});
-  searchResults=Array.from(merged.values());
+  searchResults=Array.from(merged.values()).slice(0, TARGET_MAX_SONGS);
   render();
   $('updated').textContent = uiLang==='pa' ? 'ਸੇਵ ਕੀਤੀ ਲਿਸਟ ਵਿੱਚੋਂ '+searchResults.length+' ਗਾਣੇ ਮਿਲੇ।' : 'Showing '+searchResults.length+' matching songs from saved list.';
   return;
@@ -1001,10 +1194,10 @@ async function performSearch(rawQuery){
    topicId:'/m/04rlf',
    regionCode,
    relevanceLanguage:audioLang,
-   maxResults:'25',
+   maxResults:'50',
    q:queryParts.join(' ')
   });
-  const ids=[...new Set((res.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean))];
+  const ids=[...new Set((res.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean))].slice(0, 60);
   let fetched=[];
   if(ids.length){
    const details=[];
@@ -1024,14 +1217,14 @@ async function performSearch(rawQuery){
 
   const combinedMap=new Map();
   [...fetched,...cachedSearch,...localMatches].forEach(item=>{ if(item && item.id && !combinedMap.has(item.id)) combinedMap.set(item.id,item); });
-  searchResults=Array.from(combinedMap.values());
+  searchResults=Array.from(combinedMap.values()).slice(0, TARGET_MAX_SONGS);
   if(searchResults.length) writeSearchCache(q,searchResults);
   render();
   $('updated').textContent = uiLang==='pa' ? '"'+q+'" ਲਈ '+searchResults.length+' ਗਾਣੇ ਮਿਲੇ' : 'Found '+searchResults.length+' matching songs for "'+q+'"';
  }catch(e){
   const fallbackMap=new Map();
   [...cachedSearch,...localMatches].forEach(item=>{ if(item && item.id && !fallbackMap.has(item.id)) fallbackMap.set(item.id,item); });
-  searchResults=Array.from(fallbackMap.values());
+  searchResults=Array.from(fallbackMap.values()).slice(0, TARGET_MAX_SONGS);
   render();
   const isQuota=String(e.message||'').toLowerCase().includes('quota');
   $('updated').textContent = isQuota
@@ -1041,8 +1234,8 @@ async function performSearch(rawQuery){
 }
 
 function currentList(){
- if(activeQuery)return searchResults||[];
- return tab==='latest'?(window.latestSongs||[]):(window.topSongs||[]);
+ if(activeQuery)return (searchResults||[]).slice(0, TARGET_MAX_SONGS);
+ return (tab==='latest'?(window.latestSongs||[]):(window.topSongs||[])).slice(0, TARGET_MAX_SONGS);
 }
 function getSelectedLabel(selectId, fallbackPa, fallbackEn){
  const sel = $(selectId);
@@ -1066,11 +1259,11 @@ function render(){
  }else{
   const scope = countryLabel + ' · ' + langLabel;
   $('sectionTitle').textContent = uiLang==='pa'
-   ? (tab==='latest' ? 'ਨਵੇਂ ਗਾਣੇ ('+scope+')' : tab==='top10' ? 'ਟਾਪ 10 ਗਾਣੇ ('+scope+')' : 'ਟਾਪ 20 ਗਾਣੇ ('+scope+')')
-   : (tab==='latest' ? 'Latest songs ('+scope+')' : tab==='top10' ? 'Top 10 songs ('+scope+')' : 'Top 20 songs ('+scope+')');
+   ? (tab==='latest' ? 'ਨਵੇਂ ਗਾਣੇ ('+scope+')' : 'ਟਾਪ 50 ਗਾਣੇ ('+scope+')')
+   : (tab==='latest' ? 'Latest songs ('+scope+')' : 'Top 50 songs ('+scope+')');
  }
 
- const shown=activeQuery?list:(tab==='top10'?list.slice(0,10):tab==='top20'?list.slice(0,20):list);
+ const shown=list.slice(0, Math.min(visibleCount, list.length, TARGET_MAX_SONGS));
  $('songGrid').innerHTML=shown.length?shown.map((s,i)=>{
   const gIdx = i % 6;
   const isPlaying = (s.id === currentPlayingId) ? ' playing' : '';
@@ -1086,11 +1279,44 @@ function render(){
   </article>`;
  }).join(''):'<div class="empty">'+esc(t.noMatchingSongs)+'</div>';
  document.querySelectorAll('.song[data-id]').forEach(el=>el.addEventListener('click',()=>playSong(el.dataset.id)));
+
+ if(!shown.length){
+  $('scrollStatus').textContent = '';
+ }else if(shown.length < list.length){
+  $('scrollStatus').textContent = uiLang === 'pa'
+   ? `ਦਿਖ ਰਹੇ ਹਨ ${shown.length} / ${list.length} ਗਾਣੇ · ਹੋਰ ਦੇਖਣ ਲਈ ਹੇਠਾਂ ਸਕ੍ਰੋਲ ਕਰੋ`
+   : `Showing ${shown.length} of ${list.length} songs · scroll down for more`;
+ }else if(!activeQuery && list.length < TARGET_MAX_SONGS && apiKey){
+  $('scrollStatus').textContent = uiLang === 'pa'
+   ? `ਦਿਖ ਰਹੇ ਹਨ ${shown.length} ਗਾਣੇ · 50 ਤੱਕ ਹੋਰ ਗਾਣੇ ਲਿਆਉਣ ਲਈ ਹੇਠਾਂ ਸਕ੍ਰੋਲ ਕਰੋ`
+   : `Showing ${shown.length} songs · scroll down to fetch up to 50`;
+ }else{
+  $('scrollStatus').textContent = uiLang === 'pa' ? `ਕੁੱਲ ${shown.length} ਗਾਣੇ ਦਿਖ ਰਹੇ ਹਨ` : `Showing all ${shown.length} songs`;
+ }
+}
+
+function handleScrollLoadMore(){
+ if(activeSessionTab !== 'music') return;
+ const list = currentList();
+ if(!list.length) return;
+ const nearBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 360);
+ if(!nearBottom) return;
+ if(visibleCount < Math.min(list.length, TARGET_MAX_SONGS)){
+  visibleCount = Math.min(list.length, TARGET_MAX_SONGS, visibleCount + SCROLL_STEP);
+  render();
+ }else if(!activeQuery && list.length < TARGET_MAX_SONGS && apiKey){
+  expandFeedWithMoreSongs().then(()=>{
+   const updatedList = currentList();
+   if(updatedList.length > visibleCount){
+    visibleCount = Math.min(updatedList.length, TARGET_MAX_SONGS, visibleCount + SCROLL_STEP);
+    render();
+   }
+  });
+ }
 }
 
 function setQueue(){
- if(activeQuery){ queue=[...(searchResults||[])]; return; }
- queue=currentList().slice(0,tab==='top10'?10:20);
+ queue=currentList().slice(0, TARGET_MAX_SONGS);
 }
 function playSong(id){
  setQueue();
@@ -1114,6 +1340,7 @@ function loadCurrent(start){
  currentPlayingId = s.id;
  syncPlayingCardHighlight();
  syncMediaModeUI();
+ renderYt50Grid();
  $('nowTitle').textContent=s.title;$('nowArtist').textContent=s.channel;
  $('nowFx').classList.toggle('active', !!start);
  $('seekLine').value=0;$('curTimeLbl').textContent='00:00';$('durTimeLbl').textContent='00:00';
@@ -1161,8 +1388,13 @@ function seekBy(sec){
 function next(){if(!queue.length)return;current=(current+1)%queue.length;loadCurrent(true);}
 function prev(){if(!queue.length)return;current=(current-1+queue.length)%queue.length;loadCurrent(true);}
 
+window.addEventListener('scroll', handleScrollLoadMore, { passive: true });
 $('sessionMusicBtn').onclick = () => setMainSession('music');
 $('sessionVideoBtn').onclick = () => setMainSession('video');
+$('yt50LoadBtn').onclick = loadYt50Videos;
+$('yt50QueryInput').addEventListener('keydown', e => {
+ if(e.key === 'Enter'){ e.preventDefault(); loadYt50Videos(); }
+});
 document.querySelectorAll('#videoCatTabs .tab').forEach(btn => {
  btn.onclick = () => {
   document.querySelectorAll('#videoCatTabs .tab').forEach(x => x.classList.remove('active'));
@@ -1243,18 +1475,18 @@ $('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefau
 $('searchBox').addEventListener('input',()=>{
  clearTimeout(searchDebounce);
  const val=$('searchBox').value.trim();
- if(!val){ activeQuery=''; searchResults=[]; render(); return; }
+ if(!val){ activeQuery=''; searchResults=[]; visibleCount=SCROLL_STEP; render(); return; }
  searchDebounce=setTimeout(()=>performSearch(val),650);
 });
 $('clearSearchBtn').onclick=()=>{
- clearTimeout(searchDebounce); $('searchBox').value=''; activeQuery=''; searchResults=[]; render(); $('searchBox').focus();
+ clearTimeout(searchDebounce); $('searchBox').value=''; activeQuery=''; searchResults=[]; visibleCount=SCROLL_STEP; render(); $('searchBox').focus();
 };
-function onFilterChange(){ queue=[];current=-1; if(activeQuery){performSearch(activeQuery);}else{fetchFeed(false);} }
+function onFilterChange(){ queue=[];current=-1; visibleCount=SCROLL_STEP; if(activeQuery){performSearch(activeQuery);}else{fetchFeed(false);} }
 $('language').onchange = onFilterChange;
 $('countryFilter').onchange = onFilterChange;
 document.querySelectorAll('#musicSessionView .tab').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#musicSessionView .tab').forEach(x=>x.classList.remove('active'));
- b.classList.add('active'); tab=b.dataset.tab; activeQuery=''; searchResults=[]; $('searchBox').value=''; render();
+ b.classList.add('active'); tab=b.dataset.tab; activeQuery=''; searchResults=[]; visibleCount=SCROLL_STEP; $('searchBox').value=''; render();
 });
 $('nextBtn').onclick=next;$('prevBtn').onclick=prev;
 $('back10Btn').onclick=()=>seekBy(-10);
@@ -1274,6 +1506,7 @@ $('seekLine').addEventListener('change',()=>{
 
 applyUiLanguage(uiLang);
 setMainSession('music');
+renderYt50Grid();
 fetchFeed(false);
 
 function openAdmin(){
