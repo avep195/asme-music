@@ -99,12 +99,7 @@ main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .meta{font-size:12px;color:var(--muted);margin-top:6px}
 .rank{color:#ff8ba6;font-weight:900;margin-right:6px}
 .empty{background:var(--panel);border:1px dashed #ffffff30;border-radius:16px;padding:25px;color:var(--muted);text-align:center}
-.release-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
-.release-card{background:var(--panel);border:1px solid #ffffff14;border-radius:18px;padding:20px}
-.release-form{display:grid;gap:10px;margin-top:12px}
-.qr-card{background:var(--panel);border:1px solid #ffffff14;border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.qr-card img{width:210px;height:210px;object-fit:contain;background:#0f0f1a;padding:6px;border-radius:14px;border:1px solid #ffffff1a}
-.donate-banner{background:linear-gradient(120deg,#29193b,#182038 65%,#221c33);border:1px solid #ff91ae44;border-radius:20px;padding:22px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;margin-top:18px}
+.donate-banner{background:linear-gradient(120deg,#29193b,#182038 65%,#221c33);border:1px solid #ff91ae44;border-radius:20px;padding:22px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;margin-top:24px}
 .donate-qr-box{background:var(--panel);border:1px solid #ffffff1a;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .donate-qr-box img{width:200px;height:200px;object-fit:contain;border-radius:12px;background:#0f0f1a;padding:6px}
 .player{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#11111df5;border-top:1px solid #ffffff20;backdrop-filter:blur(15px);padding:10px 18px}
@@ -151,7 +146,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="nav">
   <div class="logo">ASME <span>Music 🎵</span></div>
   <div class="header-right">
-   <button type="button" id="navDonateBtn" onclick="document.getElementById('donateSection').scrollIntoView({behavior:'smooth'})">💝 ਡੋਨੇਟ</button>
+   <button type="button" id="navDonateBtn" onclick="document.getElementById('donateSection').scrollIntoView({behavior:'smooth'})">💝 Donate</button>
    <button type="button" class="secondary" id="menuToggleBtn" aria-expanded="false" aria-controls="menuPanel">☰ ਮੀਨੂ</button>
   </div>
  </div>
@@ -166,8 +161,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </div>
  </div>
  <span id="userStatusBadge" class="user-pill" style="display:none"></span>
- <button type="button" class="menu-item" id="navNewReleaseBtn">🎶 ਨਵਾਂ ਰਿਲੀਜ਼</button>
- <button type="button" class="menu-item" id="navEarnBtn">💸 ਸਾਡੇ ਨਾਲ ਕਮਾਈ ਕਰੋ</button>
  <div class="menu-divider"></div>
  <button type="button" class="menu-item" id="loginBtn">✉ ਈਮੇਲ ਲੌਗਇਨ</button>
  <button type="button" class="menu-item" id="logoutBtn" style="display:none">ਲੌਗਆਊਟ</button>
@@ -224,7 +217,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </div>
 
 <div class="tabs">
- <button class="tab active" data-tab="latest" id="tabLatest">✨ ਨਵੇਂ ਰਿਲੀਜ਼</button>
+ <button class="tab active" data-tab="latest" id="tabLatest">✨ ਨਵੇਂ ਗਾਣੇ</button>
  <button class="tab" data-tab="top10" id="tabTop10">🔥 ਟਾਪ 10</button>
  <button class="tab" data-tab="top20" id="tabTop20">🏆 ਟਾਪ 20</button>
 </div>
@@ -234,76 +227,20 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <section id="donateSection" class="donate-banner">
  <div>
   <div class="eyebrow" id="donateEyebrow">ਵਿਕਲਪਿਕ ਸਹਿਯੋਗ · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ</div>
-  <h2 id="donateHeading" style="margin:8px 0;font-size:26px">💝 ASME Music ਨੂੰ ਸਪੋਰਟ ਕਰੋ (ਡੋਨੇਟ)</h2>
+  <h2 id="donateHeading" style="margin:8px 0;font-size:26px">💝 ASME Music ਨੂੰ ਸਪੋਰਟ ਕਰੋ (Donate)</h2>
   <p id="donateDesc" style="color:#e3def2;line-height:1.55;margin:0">
-   ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।
+   ਅਗਰ ਕੋਈ Donate ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।
   </p>
  </div>
  <div class="donate-qr-box">
   <img src="donate-qr.png" alt="ASME Music Donate QR Code" onerror="this.onerror=null;this.src='whatsapp-qr.png';">
-  <span id="donateQrHint" class="meta" style="margin:0">UPI ਜਾਂ ਕੈਮਰੇ ਨਾਲ ਸਕੈਨ ਕਰਕੇ ਡੋਨੇਟ ਕਰੋ</span>
+  <span id="donateQrHint" class="meta" style="margin:0">UPI ਜਾਂ ਕੈਮਰੇ ਨਾਲ ਸਕੈਨ ਕਰਕੇ Donate ਕਰੋ</span>
  </div>
 </section>
 
-<section id="newReleaseSection" class="release-qr-grid">
- <div class="release-card">
-  <div class="eyebrow" id="nrEyebrow">ਕਲਾਕਾਰ ਅਤੇ ਲੇਬਲ ਡੈਸਕ</div>
-  <h2 id="nrHeading" style="margin:6px 0">🎶 ਨਵਾਂ ਰਿਲੀਜ਼ / ਗਾਣਾ ਭੇਜੋ</h2>
-  <p id="nrDesc" class="meta">ਕੀ ਤੁਸੀਂ ਆਪਣਾ ਗਾਣਾ ASME Music 'ਤੇ ਲਿਆਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਹੇਠਾਂ ਵੇਰਵੇ ਭਰੋ ਅਤੇ WhatsApp ਸੁਨੇਹਾ ਤਿਆਰ ਕਰੋ।</p>
-  <form id="newReleaseForm" class="release-form">
-   <input class="field" id="nrTitle" placeholder="ਗਾਣੇ ਦਾ ਨਾਮ *" required>
-   <input class="field" id="nrArtist" placeholder="ਕਲਾਕਾਰ / ਗਾਇਕ ਦਾ ਨਾਮ *" required>
-   <select class="field" id="nrLang">
-    <option value="Punjabi">Punjabi</option>
-    <option value="Hindi">Hindi</option>
-    <option value="English">English</option>
-    <option value="Bengali">Bengali</option>
-    <option value="Malayalam">Malayalam</option>
-    <option value="Tamil">Tamil</option>
-    <option value="Telugu">Telugu</option>
-    <option value="Kannada">Kannada</option>
-    <option value="Marathi">Marathi</option>
-    <option value="Haryanvi">Haryanvi</option>
-    <option value="Other / Global">Other / Global</option>
-   </select>
-   <input class="field" id="nrLink" type="url" placeholder="YouTube / Audio Link (https://...)">
-   <textarea class="field" id="nrNotes" rows="2" placeholder="ਰਿਲੀਜ਼ ਤਾਰੀਖ, ਪ੍ਰਮੋਸ਼ਨ ਨੋਟ ਜਾਂ ਸੰਪਰਕ ਜਾਣਕਾਰੀ..."></textarea>
-   <button type="submit" id="nrSubmitBtn">ਨਵੇਂ ਰਿਲੀਜ਼ ਦੀ ਬੇਨਤੀ ਭੇਜੋ</button>
-  </form>
-  <p id="nrStatus" class="meta" style="margin-top:10px"></p>
- </div>
+<div id="adminModal" style="display:none;position:fixed;inset:0;background:#000d;z-index:31;overflow:auto;padding:20px"><div style="max-width:560px;margin:5vh auto;background:#171725;border:1px solid #ffffff30;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="adminModalTitle" style="margin:0">ਐਡਮਿਨ ਟੂਲਜ਼</h2><button class="secondary" onclick="document.getElementById('adminModal').style.display='none'">✕</button></div><p id="adminModalSub" class="meta">ਸਿਰਫ਼ ਵੈਰੀਫਾਈਡ ਐਡਮਿਨ ਈਮੇਲ ਸੈਸ਼ਨ ਲਈ।</p><div id="adminSummary" class="empty"></div></div></div>
 
- <div class="qr-card">
-  <div class="eyebrow" id="waEyebrow">ਸਿੱਧੀ WhatsApp ਪੁੱਛਗਿੱਛ</div>
-  <h2 id="waHeading" style="margin:4px 0">WhatsApp ਲਈ QR ਸਕੈਨ ਕਰੋ</h2>
-  <p id="waDesc" class="meta">ਗਾਣੇ ਭੇਜਣ, ਪ੍ਰਮੋਸ਼ਨ ਜਾਂ ਪੁੱਛਗਿੱਛ ਲਈ ਫ਼ੋਨ ਕੈਮਰੇ ਜਾਂ WhatsApp ਸਕੈਨਰ ਨਾਲ QR ਸਕੈਨ ਕਰੋ।</p>
-  <img src="whatsapp-qr.png" alt="ASME Music WhatsApp QR Code" onerror="this.alt='Upload whatsapp-qr.png to GitHub repository';this.style.height='auto';">
-  <a id="waDirectBtn" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none"><button type="button" class="secondary" id="waOpenChatBtn">WhatsApp ਚੈਟ ਖੋਲ੍ਹੋ</button></a>
- </div>
-</section>
-
-<section id="earn" style="margin-top:34px">
- <div class="section-head"><h2 id="earnHeading">💸 ASME Music ਨਾਲ ਕਮਾਈ ਕਰੋ</h2><small id="earnSub">ਸੰਗੀਤ, ਕਰੀਏਟਰ ਅਤੇ ਬ੍ਰਾਂਡ ਭਾਈਵਾਲੀ</small></div>
- <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">🎤</div><h3 id="c1Title">ਆਪਣੇ ਗਾਣੇ ਦੀ ਪ੍ਰਮੋਸ਼ਨ</h3><p id="c1Desc" class="meta">ਆਪਣੇ ਨਵੇਂ ਗਾਣੇ ਨੂੰ ਪ੍ਰਮੋਸ਼ਨ ਸੈਕਸ਼ਨ ਵਿੱਚ ਫੀਚਰ ਕਰਵਾਉਣ ਲਈ ਵੇਰਵੇ ਭੇਜੋ।</p><button id="c1Btn" onclick="openLead('Artist song promotion')">ਗਾਣਾ ਭੇਜੋ</button></article>
-  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">📢</div><h3 id="c2Title">ਸਾਡੇ ਨਾਲ ਇਸ਼ਤਿਹਾਰ ਦਿਓ</h3><p id="c2Desc" class="meta">ਆਪਣੇ ਬ੍ਰਾਂਡ, ਇਵੈਂਟ, ਸਟੂਡੀਓ, DJ ਸਰਵਿਸ ਜਾਂ ਮਿਊਜ਼ਿਕ ਕਾਰੋਬਾਰ ਦਾ ਪ੍ਰਚਾਰ ਕਰੋ।</p><button id="c2Btn" onclick="openLead('Brand advertising')">ਇਸ਼ਤਿਹਾਰ ਲਈ ਬੇਨਤੀ</button></article>
-  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">🛍️</div><h3 id="c3Title">ਮਿਊਜ਼ਿਕ ਐਕਸੈਸਰੀਜ਼</h3><p id="c3Desc" class="meta">ਹੈੱਡਫੋਨ, ਸਪੀਕਰ, ਮਾਈਕ੍ਰੋਫੋਨ ਅਤੇ ਕਰੀਏਟਰ ਗੀਅਰ ਲਈ ਆਉਣ ਵਾਲਾ ਐਫੀਲੀਏਟ ਸੈਕਸ਼ਨ।</p><button class="secondary" id="c3Btn" onclick="document.getElementById('affiliateInfo').scrollIntoView({behavior:'smooth'})">ਸਟੋਰ ਜਾਣਕਾਰੀ ਦੇਖੋ</button></article>
-  <article class="song" style="padding:18px;cursor:default"><div style="font-size:28px">📰</div><h3 id="c4Title">ਮਿਊਜ਼ਿਕ ਖ਼ਬਰਾਂ ਅਤੇ ਫੀਚਰ</h3><p id="c4Desc" class="meta">ਕਲਾਕਾਰਾਂ ਦੀਆਂ ਇੰਟਰਵਿਊ, ਰਿਲੀਜ਼ ਕਹਾਣੀਆਂ ਅਤੇ ਸੰਗੀਤ ਨਾਲ ਜੁੜੀਆਂ ਖ਼ਬਰਾਂ।</p><button class="secondary" id="c4Btn" onclick="openLead('Music news / artist feature')">ਕਹਾਣੀ ਭੇਜੋ</button></article>
- </div>
- <div class="section-head" style="margin-top:24px"><h2 id="sponHeading">ਸਪਾਂਸਰਡ ਸਪੌਟਲਾਈਟ</h2><small id="sponSub">ਇਸ਼ਤਿਹਾਰ ਥਾਂ</small></div>
- <div class="empty" id="adPromiseBox" style="margin-bottom:14px"><b>ASME Music ਵਿਗਿਆਪਨ ਵਾਅਦਾ</b><br>ਸਾਡੀ ਵੈੱਬਸਾਈਟ ਦੇ ਵਿਗਿਆਪਨ ਸਿਰਫ਼ ਬੈਨਰ ਥਾਵਾਂ 'ਤੇ ਰਹਿੰਦੇ ਹਨ। ਅਸੀਂ ਗਾਣੇ ਦੌਰਾਨ ਆਪਣੇ ਆਪ ਕੋਈ ਆਡੀਓ/ਵੀਡੀਓ ਵਿਗਿਆਪਨ ਨਹੀਂ ਪਾਉਂਦੇ। YouTube ਪਲੇਅਰ ਦੇ ਅੰਦਰ ਆਉਣ ਵਾਲੇ ਵਿਗਿਆਪਨ YouTube ਦੇ ਆਪਣੇ ਸਿਸਟਮ ਅਨੁਸਾਰ ਹੋ ਸਕਦੇ ਹਨ।</div>
- <div style="border:1px dashed #ff91ae88;background:linear-gradient(100deg,#281b35,#19192a);padding:22px;border-radius:16px;text-align:center"><div class="eyebrow" id="sponEyebrow">ਤੁਹਾਡਾ ਬ੍ਰਾਂਡ ਇੱਥੇ ਦਿਖ ਸਕਦਾ ਹੈ</div><h3 id="sponTitle" style="margin:9px 0">ASME Music 'ਤੇ ਸੰਗੀਤ ਪ੍ਰੇਮੀਆਂ ਤੱਕ ਪਹੁੰਚੋ</h3><p id="sponDesc" class="meta">ਸਪਾਂਸਰਡ ਬੈਨਰ ਥਾਂ ਸਮਝੌਤੇ ਤੋਂ ਬਾਅਦ ਉਪਲਬਧ ਹੈ। ਇਸ ਵੈੱਬਸਾਈਟ ਦੇ ਵਿਗਿਆਪਨ ਗਾਣਾ ਨਹੀਂ ਰੋਕਦੇ।</p><button id="sponBtn" onclick="openLead('Sponsored banner enquiry')">ਸਪਾਂਸਰਡ ਥਾਂ ਬੁੱਕ ਕਰੋ</button></div>
- <div id="affiliateInfo" class="section-head" style="margin-top:24px"><h2 id="affHeading">🎧 ਕਰੀਏਟਰ ਅਤੇ ਆਡੀਓ ਗੀਅਰ</h2><small id="affSub">ਐਫੀਲੀਏਟ ਸ਼ਾਪ ਖੇਤਰ</small></div>
- <div class="empty" id="affDesc">ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਐਫੀਲੀਏਟ ਲਿੰਕ ਜੋੜਨ ਤੋਂ ਬਾਅਦ ਪ੍ਰੋਡਕਟ ਕਾਰਡ ਸਰਗਰਮ ਕੀਤੇ ਜਾਣਗੇ।</div>
- <div class="section-head" style="margin-top:24px"><h2 id="bizHeading">ਕਲਾਕਾਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਲਈ</h2><small id="bizSub">ਰਜਿਸਟ੍ਰੇਸ਼ਨ / ਪੁੱਛਗਿੱਛ</small></div>
- <div class="empty" id="bizDesc">ਗਾਣੇ ਦੀ ਪ੍ਰਮੋਸ਼ਨ, ਸਪਾਂਸਰਡ ਥਾਂ ਜਾਂ ਭਾਈਵਾਲੀ ਲਈ ਪੁੱਛਗਿੱਛ ਫਾਰਮ ਵਰਤੋ।</div>
-</section>
-
-<div id="leadModal" style="display:none;position:fixed;inset:0;background:#000b;z-index:30;overflow:auto;padding:20px"><div style="max-width:520px;margin:5vh auto;background:#171725;border:1px solid #ffffff30;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="leadHeading" style="margin:0">ਪੁੱਛਗਿੱਛ</h2><button class="secondary" onclick="closeLead()">✕</button></div><p id="leadNote" class="meta">ਆਪਣੇ ਵੇਰਵੇ ਭਰੋ। ਇਹ ਡੈਮੋ ਪੁੱਛਗਿੱਛ ਨੂੰ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਕਰਦਾ ਹੈ।</p><form id="leadForm"><label id="lblLeadName">ਨਾਮ / ਕਾਰੋਬਾਰ</label><input class="field" id="leadName" required style="width:100%;margin:6px 0 12px"><label id="lblLeadPhone">ਫ਼ੋਨ / WhatsApp</label><input class="field" id="leadPhone" required style="width:100%;margin:6px 0 12px"><label id="lblLeadEmail">ਈਮੇਲ</label><input class="field" id="leadEmail" type="email" style="width:100%;margin:6px 0 12px"><label id="lblLeadDetails">ਗਾਣਾ / ਵੈੱਬਸਾਈਟ / ਵੇਰਵੇ</label><textarea class="field" id="leadDetails" rows="4" style="width:100%;margin:6px 0 12px;resize:vertical"></textarea><button type="submit" id="leadSaveBtn">ਪੁੱਛਗਿੱਛ ਸੇਵ ਕਰੋ</button></form><p id="leadStatus" class="meta"></p></div></div>
-
-<div id="adminModal" style="display:none;position:fixed;inset:0;background:#000d;z-index:31;overflow:auto;padding:20px"><div style="max-width:560px;margin:5vh auto;background:#171725;border:1px solid #ffffff30;border-radius:18px;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="adminModalTitle" style="margin:0">ਐਡਮਿਨ ਟੂਲਜ਼</h2><button class="secondary" onclick="document.getElementById('adminModal').style.display='none'">✕</button></div><p id="adminModalSub" class="meta">ਸਿਰਫ਼ ਵੈਰੀਫਾਈਡ ਐਡਮਿਨ ਈਮੇਲ ਸੈਸ਼ਨ ਲਈ।</p><div id="adminSummary" class="empty"></div><button class="secondary" id="exportCsvBtn" style="margin-top:12px" onclick="exportLeads()">ਪੁੱਛਗਿੱਛਾਂ ਦੀ CSV ਡਾਊਨਲੋਡ ਕਰੋ</button></div></div>
-
-<footer id="footerText">ASME Music 🎵 · ਮਿਊਜ਼ਿਕ YouTube ਪਲੇਅਰ ਰਾਹੀਂ ਚਲਾਇਆ ਜਾਂਦਾ ਹੈ। ਡੋਨੇਟ ਕਰਨਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਪਣੀ ਮਰਜ਼ੀ 'ਤੇ ਹੈ, ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ ਹੈ।</footer>
+<footer id="footerText">ASME Music 🎵 · ਮਿਊਜ਼ਿਕ YouTube ਪਲੇਅਰ ਰਾਹੀਂ ਚਲਾਇਆ ਜਾਂਦਾ ਹੈ। Donate ਕਰਨਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਪਣੀ ਮਰਜ਼ੀ 'ਤੇ ਹੈ, ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ ਹੈ।</footer>
 </main>
 
 <div class="player"><div class="player-inner">
@@ -364,7 +301,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 <script>
 const ADMIN_EMAIL = "armaaneditormks@gmail.com";
-const WHATSAPP_NUMBER = "";
 const APPS_SCRIPT_OTP_URL = "https://script.google.com/macros/s/AKfycbzPYFLML9IAEb3HkVbs9jvOvSoxeKbcFaP0is6AL1HyOD_fEyoCo2bscAIfkySDGJ9sXw/exec";
 const SESSION_STORAGE_KEY = "asmeMusicSessionV1";
 const UI_LANG_STORAGE_KEY = "asmeMusicUiLang";
@@ -375,7 +311,7 @@ const I18N = {
  pa: {
   langBoxLabel: "ਭਾਸ਼ਾ / Language",
   menuToggleBtn: "☰ ਮੀਨੂ",
-  navNewRelease: "🎶 ਨਵਾਂ ਰਿਲੀਜ਼", navDonate: "💝 ਡੋਨੇਟ", navEarn: "💸 ਸਾਡੇ ਨਾਲ ਕਮਾਈ ਕਰੋ",
+  navDonate: "💝 Donate",
   loginBtn: "✉ ਈਮੇਲ ਲੌਗਇਨ", logoutBtn: "ਲੌਗਆਊਟ", settingsBtn: "⚙ API ਸੈਟਿੰਗਜ਼",
   heroEyebrow: "ਕੰਟਰੀ ਵਾਈਜ਼ · ਹਰ ਭਾਸ਼ਾ",
   heroTitle: 'ਬੀਟ ਮਹਿਸੂਸ ਕਰੋ।<br><span style="color:#ff91ae">ਆਪਣਾ ਮੂਡ ਚਲਾਓ।</span>',
@@ -383,36 +319,14 @@ const I18N = {
   startBtn: "▶ ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ",
   searchPlaceholder: "ਕੋਈ ਵੀ ਗਾਣਾ, ਸਿੰਗਰ ਜਾਂ ਭਾਸ਼ਾ ਸਰਚ ਕਰੋ (English, Bengali, Malayalam, Chinese, Cheema)…",
   searchBtn: "ਸਰਚ", refreshBtn: "↻ ਰਿਫ੍ਰੈਸ਼",
-  tabLatest: "✨ ਨਵੇਂ ਰਿਲੀਜ਼", tabTop10: "🔥 ਟਾਪ 10", tabTop20: "🏆 ਟਾਪ 20",
+  tabLatest: "✨ ਨਵੇਂ ਗਾਣੇ", tabTop10: "🔥 ਟਾਪ 10", tabTop20: "🏆 ਟਾਪ 20",
   feedReady: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਤਿਆਰ ਹੈ", loadingFeed: "ਮਿਊਜ਼ਿਕ ਫੀਡ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…", noMatchingSongs: "ਕੋਈ ਮੈਚਿੰਗ ਗਾਣਾ ਨਹੀਂ ਮਿਲਿਆ।",
-  donateEyebrow: "ਵਿਕਲਪਿਕ ਸਹਿਯੋਗ · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ", donateHeading: "💝 ASME Music ਨੂੰ ਸਪੋਰਟ ਕਰੋ (ਡੋਨੇਟ)",
-  donateDesc: "ਅਗਰ ਕੋਈ ਡੋਨੇਟ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
-  donateQrHint: "UPI ਜਾਂ ਕੈਮਰੇ ਨਾਲ ਸਕੈਨ ਕਰਕੇ ਡੋਨੇਟ ਕਰੋ",
-  nrEyebrow: "ਕਲਾਕਾਰ ਅਤੇ ਲੇਬਲ ਡੈਸਕ", nrHeading: "🎶 ਨਵਾਂ ਰਿਲੀਜ਼ / ਗਾਣਾ ਭੇਜੋ",
-  nrDesc: "ਕੀ ਤੁਸੀਂ ਆਪਣਾ ਗਾਣਾ ASME Music 'ਤੇ ਲਿਆਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਹੇਠਾਂ ਵੇਰਵੇ ਭਰੋ ਅਤੇ WhatsApp ਸੁਨੇਹਾ ਤਿਆਰ ਕਰੋ।",
-  nrTitle: "ਗਾਣੇ ਦਾ ਨਾਮ *", nrArtist: "ਕਲਾਕਾਰ / ਗਾਇਕ ਦਾ ਨਾਮ *", nrLink: "YouTube / Audio Link (https://...)",
-  nrNotes: "ਰਿਲੀਜ਼ ਤਾਰੀਖ, ਪ੍ਰਮੋਸ਼ਨ ਨੋਟ ਜਾਂ ਸੰਪਰਕ ਜਾਣਕਾਰੀ...", nrSubmitBtn: "ਨਵੇਂ ਰਿਲੀਜ਼ ਦੀ ਬੇਨਤੀ ਭੇਜੋ",
-  waEyebrow: "ਸਿੱਧੀ WhatsApp ਪੁੱਛਗਿੱਛ", waHeading: "WhatsApp ਲਈ QR ਸਕੈਨ ਕਰੋ",
-  waDesc: "ਗਾਣੇ ਭੇਜਣ, ਪ੍ਰਮੋਸ਼ਨ ਜਾਂ ਪੁੱਛਗਿੱਛ ਲਈ ਫ਼ੋਨ ਕੈਮਰੇ ਜਾਂ WhatsApp ਸਕੈਨਰ ਨਾਲ QR ਸਕੈਨ ਕਰੋ।", waOpenChatBtn: "WhatsApp ਚੈਟ ਖੋਲ੍ਹੋ",
-  earnHeading: "💸 ASME Music ਨਾਲ ਕਮਾਈ ਕਰੋ", earnSub: "ਸੰਗੀਤ, ਕਰੀਏਟਰ ਅਤੇ ਬ੍ਰਾਂਡ ਭਾਈਵਾਲੀ",
-  c1Title: "ਆਪਣੇ ਗਾਣੇ ਦੀ ਪ੍ਰਮੋਸ਼ਨ", c1Desc: "ਆਪਣੇ ਨਵੇਂ ਗਾਣੇ ਨੂੰ ਪ੍ਰਮੋਸ਼ਨ ਸੈਕਸ਼ਨ ਵਿੱਚ ਫੀਚਰ ਕਰਵਾਉਣ ਲਈ ਵੇਰਵੇ ਭੇਜੋ।", c1Btn: "ਗਾਣਾ ਭੇਜੋ",
-  c2Title: "ਸਾਡੇ ਨਾਲ ਇਸ਼ਤਿਹਾਰ ਦਿਓ", c2Desc: "ਆਪਣੇ ਬ੍ਰਾਂਡ, ਇਵੈਂਟ, ਸਟੂਡੀਓ, DJ ਸਰਵਿਸ ਜਾਂ ਮਿਊਜ਼ਿਕ ਕਾਰੋਬਾਰ ਦਾ ਪ੍ਰਚਾਰ ਕਰੋ।", c2Btn: "ਇਸ਼ਤਿਹਾਰ ਲਈ ਬੇਨਤੀ",
-  c3Title: "ਮਿਊਜ਼ਿਕ ਐਕਸੈਸਰੀਜ਼", c3Desc: "ਹੈੱਡਫੋਨ, ਸਪੀਕਰ, ਮਾਈਕ੍ਰੋਫੋਨ ਅਤੇ ਕਰੀਏਟਰ ਗੀਅਰ ਲਈ ਆਉਣ ਵਾਲਾ ਐਫੀਲੀਏਟ ਸੈਕਸ਼ਨ।", c3Btn: "ਸਟੋਰ ਜਾਣਕਾਰੀ ਦੇਖੋ",
-  c4Title: "ਮਿਊਜ਼ਿਕ ਖ਼ਬਰਾਂ ਅਤੇ ਫੀਚਰ", c4Desc: "ਕਲਾਕਾਰਾਂ ਦੀਆਂ ਇੰਟਰਵਿਊ, ਰਿਲੀਜ਼ ਕਹਾਣੀਆਂ ਅਤੇ ਸੰਗੀਤ ਨਾਲ ਜੁੜੀਆਂ ਖ਼ਬਰਾਂ।", c4Btn: "ਕਹਾਣੀ ਭੇਜੋ",
-  sponHeading: "ਸਪਾਂਸਰਡ ਸਪੌਟਲਾਈਟ", sponSub: "ਇਸ਼ਤਿਹਾਰ ਥਾਂ",
-  adPromiseBox: "<b>ASME Music ਵਿਗਿਆਪਨ ਵਾਅਦਾ</b><br>ਸਾਡੀ ਵੈੱਬਸਾਈਟ ਦੇ ਵਿਗਿਆਪਨ ਸਿਰਫ਼ ਬੈਨਰ ਥਾਵਾਂ 'ਤੇ ਰਹਿੰਦੇ ਹਨ। ਅਸੀਂ ਗਾਣੇ ਦੌਰਾਨ ਆਪਣੇ ਆਪ ਕੋਈ ਆਡੀਓ/ਵੀਡੀਓ ਵਿਗਿਆਪਨ ਨਹੀਂ ਪਾਉਂਦੇ। YouTube ਪਲੇਅਰ ਦੇ ਅੰਦਰ ਆਉਣ ਵਾਲੇ ਵਿਗਿਆਪਨ YouTube ਦੇ ਆਪਣੇ ਸਿਸਟਮ ਅਨੁਸਾਰ ਹੋ ਸਕਦੇ ਹਨ।",
-  sponEyebrow: "ਤੁਹਾਡਾ ਬ੍ਰਾਂਡ ਇੱਥੇ ਦਿਖ ਸਕਦਾ ਹੈ", sponTitle: "ASME Music 'ਤੇ ਸੰਗੀਤ ਪ੍ਰੇਮੀਆਂ ਤੱਕ ਪਹੁੰਚੋ",
-  sponDesc: "ਸਪਾਂਸਰਡ ਬੈਨਰ ਥਾਂ ਸਮਝੌਤੇ ਤੋਂ ਬਾਅਦ ਉਪਲਬਧ ਹੈ। ਇਸ ਵੈੱਬਸਾਈਟ ਦੇ ਵਿਗਿਆਪਨ ਗਾਣਾ ਨਹੀਂ ਰੋਕਦੇ।", sponBtn: "ਸਪਾਂਸਰਡ ਥਾਂ ਬੁੱਕ ਕਰੋ",
-  affHeading: "🎧 ਕਰੀਏਟਰ ਅਤੇ ਆਡੀਓ ਗੀਅਰ", affSub: "ਐਫੀਲੀਏਟ ਸ਼ਾਪ ਖੇਤਰ",
-  affDesc: "ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਐਫੀਲੀਏਟ ਲਿੰਕ ਜੋੜਨ ਤੋਂ ਬਾਅਦ ਪ੍ਰੋਡਕਟ ਕਾਰਡ ਸਰਗਰਮ ਕੀਤੇ ਜਾਣਗੇ।",
-  bizHeading: "ਕਲਾਕਾਰਾਂ ਅਤੇ ਕਾਰੋਬਾਰਾਂ ਲਈ", bizSub: "ਰਜਿਸਟ੍ਰੇਸ਼ਨ / ਪੁੱਛਗਿੱਛ",
-  bizDesc: "ਗਾਣੇ ਦੀ ਪ੍ਰਮੋਸ਼ਨ, ਸਪਾਂਸਰਡ ਥਾਂ ਜਾਂ ਭਾਈਵਾਲੀ ਲਈ ਪੁੱਛਗਿੱਛ ਫਾਰਮ ਵਰਤੋ।",
-  adminToolsBtn: "🛠 ਐਡਮਿਨ ਟੂਲਜ਼", leadNote: "ਆਪਣੇ ਵੇਰਵੇ ਭਰੋ। ਇਹ ਡੈਮੋ ਪੁੱਛਗਿੱਛ ਨੂੰ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਕਰਦਾ ਹੈ।",
-  lblLeadName: "ਨਾਮ / ਕਾਰੋਬਾਰ", lblLeadPhone: "ਫ਼ੋਨ / WhatsApp", lblLeadEmail: "ਈਮੇਲ",
-  lblLeadDetails: "ਗਾਣਾ / ਵੈੱਬਸਾਈਟ / ਵੇਰਵੇ", leadSaveBtn: "ਪੁੱਛਗਿੱਛ ਸੇਵ ਕਰੋ",
+  donateEyebrow: "ਵਿਕਲਪਿਕ ਸਹਿਯੋਗ · ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ", donateHeading: "💝 ASME Music ਨੂੰ ਸਪੋਰਟ ਕਰੋ (Donate)",
+  donateDesc: "ਅਗਰ ਕੋਈ Donate ਕਰਨਾ ਚਾਹੁੰਦਾ ਹੈ ਤਾਂ ਇਸ QR ਕੋਡ ਰਾਹੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕਰ ਸਕਦਾ ਹੈ — ਇਸਦੇ ਲਈ ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਨਹੀਂ ਹੈ।",
+  donateQrHint: "UPI ਜਾਂ ਕੈਮਰੇ ਨਾਲ ਸਕੈਨ ਕਰਕੇ Donate ਕਰੋ",
+  adminToolsBtn: "🛠 ਐਡਮਿਨ ਟੂਲਜ਼",
   adminModalTitle: "ਐਡਮਿਨ ਟੂਲਜ਼", adminModalSub: "ਸਿਰਫ਼ ਵੈਰੀਫਾਈਡ ਐਡਮਿਨ ਈਮੇਲ ਸੈਸ਼ਨ ਲਈ।",
-  exportCsvBtn: "ਪੁੱਛਗਿੱਛਾਂ ਦੀ CSV ਡਾਊਨਲੋਡ ਕਰੋ",
-  footerText: "ASME Music 🎵 · ਮਿਊਜ਼ਿਕ YouTube ਪਲੇਅਰ ਰਾਹੀਂ ਚਲਾਇਆ ਜਾਂਦਾ ਹੈ। ਡੋਨੇਟ ਕਰਨਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਪਣੀ ਮਰਜ਼ੀ 'ਤੇ ਹੈ, ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ ਹੈ।",
+  footerText: "ASME Music 🎵 · ਮਿਊਜ਼ਿਕ YouTube ਪਲੇਅਰ ਰਾਹੀਂ ਚਲਾਇਆ ਜਾਂਦਾ ਹੈ। Donate ਕਰਨਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਪਣੀ ਮਰਜ਼ੀ 'ਤੇ ਹੈ, ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ ਹੈ।",
   nowTitleIdle: "ਕੋਈ ਗਾਣਾ ਨਹੀਂ ਚੱਲ ਰਿਹਾ", nowArtistIdle: "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ ਗਾਣਾ ਚੁਣੋ",
   loginDialogTitle: "ਈਮੇਲ ਅਤੇ OTP ਨਾਲ ਲੌਗਇਨ",
   loginDialogDesc: "ਆਪਣੇ Gmail ਇਨਬੌਕਸ ਵਿੱਚ 6-ਅੰਕਾਂ ਦਾ One-Time Password (OTP) ਮੰਗਵਾਉਣ ਲਈ ਈਮੇਲ ID ਭਰੋ।",
@@ -427,7 +341,7 @@ const I18N = {
  en: {
   langBoxLabel: "Language",
   menuToggleBtn: "☰ Menu",
-  navNewRelease: "🎶 New Release", navDonate: "💝 Donate", navEarn: "💸 Earn with us",
+  navDonate: "💝 Donate",
   loginBtn: "✉ Email Login", logoutBtn: "Logout", settingsBtn: "⚙ API Settings",
   heroEyebrow: "Country-wise · Any Language",
   heroTitle: 'Feel the beat.<br><span style="color:#ff91ae">Play your mood.</span>',
@@ -438,32 +352,10 @@ const I18N = {
   tabLatest: "✨ Latest releases", tabTop10: "🔥 Top 10", tabTop20: "🏆 Top 20",
   feedReady: "Music feed ready", loadingFeed: "Loading music feed…", noMatchingSongs: "No matching songs found.",
   donateEyebrow: "Optional Support · No Requirement", donateHeading: "💝 Support ASME Music (Donate)",
-  donateDesc: "If anyone wants to donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
+  donateDesc: "If anyone wants to Donate to support ASME Music, they can voluntarily scan this QR code. There is no requirement or obligation.",
   donateQrHint: "Scan with UPI or Camera to Donate",
-  nrEyebrow: "Artist & Label Desk", nrHeading: "🎶 New Release / Submit Song",
-  nrDesc: "Want to feature or release a song on ASME Music? Fill in the details below to prepare your WhatsApp request message.",
-  nrTitle: "Song Title *", nrArtist: "Artist / Singer Name *", nrLink: "YouTube / Audio Link (https://...)",
-  nrNotes: "Release date, promotion note or contact info...", nrSubmitBtn: "Send New Release Request",
-  waEyebrow: "Direct WhatsApp Inquiry", waHeading: "Scan QR for WhatsApp",
-  waDesc: "Scan the QR code with your phone camera or WhatsApp scanner for song submissions, promotions, and inquiries.", waOpenChatBtn: "Open WhatsApp Chat",
-  earnHeading: "💸 Earn with ASME Music", earnSub: "Music, creators & brand partnerships",
-  c1Title: "Promote your song", c1Desc: "Get your new release featured in our promotion area. Submit your details for a paid promotion quote.", c1Btn: "Submit a song",
-  c2Title: "Advertise with us", c2Desc: "Promote your brand, event, studio, DJ service or music business to our visitors.", c2Btn: "Request advertising",
-  c3Title: "Music accessories", c3Desc: "A future affiliate shelf for headphones, speakers, microphones and creator gear.", c3Btn: "View store info",
-  c4Title: "Music news & features", c4Desc: "Discover artist interviews, release stories and original music coverage.", c4Btn: "Pitch a story",
-  sponHeading: "Sponsored spotlight", sponSub: "Advertising space",
-  adPromiseBox: "<b>ASME Music Ad Promise</b><br>Our website advertisements stay in banner spaces. We will not insert our own audio/video ads during a song or pause playback for an ad. YouTube may independently show ads inside its embedded player.",
-  sponEyebrow: "Your brand can appear here", sponTitle: "Reach music lovers on ASME Music",
-  sponDesc: "Sponsored banner placement is available after an advertising agreement. Ads on this website are static banners and will never pause a song.", sponBtn: "Book a sponsored spot",
-  affHeading: "🎧 Creator & audio gear", affSub: "Affiliate shop area",
-  affDesc: "Affiliate product cards will be activated after approved affiliate links are added.",
-  bizHeading: "For artists & businesses", bizSub: "Registration / enquiry",
-  bizDesc: "Use the enquiry form to contact ASME Music about song promotion, sponsored placements, artist features or partnerships.",
-  adminToolsBtn: "🛠 Admin tools", leadNote: "Fill in your details. This demo saves the enquiry in this browser only.",
-  lblLeadName: "Name / Business", lblLeadPhone: "Phone / WhatsApp", lblLeadEmail: "Email",
-  lblLeadDetails: "Song / Website / Details", leadSaveBtn: "Save enquiry",
+  adminToolsBtn: "🛠 Admin tools",
   adminModalTitle: "Admin tools", adminModalSub: "Restricted to verified admin email session in this browser.",
-  exportCsvBtn: "Export enquiries CSV",
   footerText: "ASME Music 🎵 · Music is played via YouTube player. Donations are completely optional with no requirement.",
   nowTitleIdle: "Nothing playing", nowArtistIdle: "Choose a song to begin",
   loginDialogTitle: "Login with Email & One-Time Password",
@@ -546,19 +438,11 @@ function applyUiLanguage(lang){
 
   const t = I18N[uiLang];
   const textIds = [
-   'langBoxLabel','menuToggleBtn','navNewRelease','navDonate','navEarn','loginBtn','logoutBtn','settingsBtn',
+   'langBoxLabel','menuToggleBtn','navDonate','loginBtn','logoutBtn','settingsBtn',
    'heroEyebrow','heroDesc','startBtn','searchBtn','refreshBtn',
    'tabLatest','tabTop10','tabTop20',
    'donateEyebrow','donateHeading','donateDesc','donateQrHint',
-   'nrEyebrow','nrHeading','nrDesc','nrSubmitBtn',
-   'waEyebrow','waHeading','waDesc','waOpenChatBtn',
-   'earnHeading','earnSub',
-   'c1Title','c1Desc','c1Btn','c2Title','c2Desc','c2Btn',
-   'c3Title','c3Desc','c3Btn','c4Title','c4Desc','c4Btn',
-   'sponHeading','sponSub','sponEyebrow','sponTitle','sponDesc','sponBtn',
-   'affHeading','affSub','affDesc','bizHeading','bizSub','bizDesc',
-   'adminToolsBtn','leadNote','lblLeadName','lblLeadPhone','lblLeadEmail','lblLeadDetails','leadSaveBtn',
-   'adminModalTitle','adminModalSub','exportCsvBtn','footerText',
+   'adminToolsBtn','adminModalTitle','adminModalSub','footerText',
    'loginDialogTitle','loginDialogDesc','lblLoginEmail','closeLoginStep1','sendOtpBtn',
    'lblOtpCode','changeEmailBtn','resendOtpBtn','verifyOtpBtn',
    'settingsTitle','lblApiKey','settingsNote','closeSettings','saveSettings'
@@ -566,13 +450,8 @@ function applyUiLanguage(lang){
   textIds.forEach(id=>{ if($(id) && t[id] !== undefined) $(id).textContent = t[id]; });
 
   if($('heroTitle')) $('heroTitle').innerHTML = t.heroTitle;
-  if($('adPromiseBox')) $('adPromiseBox').innerHTML = t.adPromiseBox;
   if($('settingsDesc')) $('settingsDesc').innerHTML = t.settingsDesc;
   if($('searchBox')) $('searchBox').placeholder = t.searchPlaceholder;
-  if($('nrTitle')) $('nrTitle').placeholder = t.nrTitle;
-  if($('nrArtist')) $('nrArtist').placeholder = t.nrArtist;
-  if($('nrLink')) $('nrLink').placeholder = t.nrLink;
-  if($('nrNotes')) $('nrNotes').placeholder = t.nrNotes;
   if($('otpCodeInput')) $('otpCodeInput').placeholder = t.otpCodeInput;
   if($('apiKey')) $('apiKey').placeholder = t.apiKey;
 
@@ -736,10 +615,7 @@ function isValidSong(v, isSearchMode = false){
  const tags = (v.snippet?.tags || []).join(' ');
  const dur = parseDurationSec(v.contentDetails?.duration);
 
- // Only songs between 2 minutes (120s) and 15 minutes (900s)
  if(!isValidDuration(dur)) return false;
-
- // Block shorts / status / ringtone / teaser / trailer / vlog / reaction
  if(hasBlockedToken(title) || desc.toLowerCase().includes('#shorts')) return false;
  if(!isSearchMode && hasBlockedToken(tags)) return false;
 
@@ -1104,14 +980,6 @@ $('menuToggleBtn').onclick = toggleMenu;
 document.addEventListener('click', e => {
  if(!$('menuPanel').contains(e.target) && e.target !== $('menuToggleBtn')) closeMenu();
 });
-$('navNewReleaseBtn').onclick = () => {
- closeMenu();
- $('newReleaseSection').scrollIntoView({behavior:'smooth'});
-};
-$('navEarnBtn').onclick = () => {
- closeMenu();
- $('earn').scrollIntoView({behavior:'smooth'});
-};
 $('adminToolsBtn').onclick = () => {
  closeMenu();
  openAdmin();
@@ -1203,48 +1071,15 @@ $('seekLine').addEventListener('change',()=>{
  $('curTimeLbl').textContent=fmtSec(target);
  isScrubbing=false;
 });
-if(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length>=10){
- $('waDirectBtn').href='https://wa.me/'+WHATSAPP_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent('Hello ASME Music, I want to enquire / submit a new release.');
- $('waDirectBtn').style.display='inline-block';
-}
-$('newReleaseForm').addEventListener('submit',e=>{
- e.preventDefault();
- const title=$('nrTitle').value.trim(), artist=$('nrArtist').value.trim(), lang=$('nrLang').value, link=$('nrLink').value.trim(), notes=$('nrNotes').value.trim();
- const msg=['New Release Request — ASME Music:','• Song: '+title,'• Artist: '+artist,'• Language: '+lang,link?'• Link: '+link:'',notes?'• Notes: '+notes:''].filter(Boolean).join('\n');
- if(WHATSAPP_NUMBER && WHATSAPP_NUMBER.trim().length>=10){
-  window.open('https://wa.me/'+WHATSAPP_NUMBER.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank','noopener');
-  $('nrStatus').textContent='WhatsApp opened with your New Release request.';
- }else{
-  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(()=>{});
-  $('nrStatus').textContent = uiLang==='pa' ? 'ਬੇਨਤੀ ਤਿਆਰ ਅਤੇ ਕਾਪੀ ਹੋ ਗਈ ਹੈ! ਭੇਜਣ ਲਈ ਸੱਜੇ ਪਾਸੇ WhatsApp QR ਕੋਡ ਸਕੈਨ ਕਰੋ।' : 'Request ready & copied! Scan the WhatsApp QR code on the right to send it.';
- }
-});
 
 applyUiLanguage(uiLang);
 fetchFeed(false);
 
-function openLead(type){$('leadHeading').textContent=type;$('leadStatus').textContent='';$('leadModal').style.display='block';}
-function closeLead(){$('leadModal').style.display='none';}
-$('leadForm').addEventListener('submit',e=>{
- e.preventDefault();
- const leads=JSON.parse(safeStorageGet('asmeMusicLeads')||'[]');
- leads.push({type:$('leadHeading').textContent,name:$('leadName').value,phone:$('leadPhone').value,email:$('leadEmail').value,details:$('leadDetails').value,created:new Date().toISOString()});
- safeStorageSet('asmeMusicLeads',JSON.stringify(leads));
- $('leadStatus').textContent = uiLang==='pa' ? 'ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ ਹੈ।' : 'Saved in this browser demo.';
- $('leadForm').reset();
-});
 function openAdmin(){
  if(!isAdmin())return;
  const leads=JSON.parse(safeStorageGet('asmeMusicLeads')||'[]');
  $('adminSummary').innerHTML='<b>'+leads.length+'</b> enquiry/enquiries saved on this device.<br><br>'+ (leads.length?leads.map(x=>'• '+esc(x.type)+' — '+esc(x.name)+' ('+new Date(x.created).toLocaleDateString()+')').join('<br>'):'No enquiries yet.');
  $('adminModal').style.display='block';
-}
-function exportLeads(){
- if(!isAdmin())return;
- const leads=JSON.parse(safeStorageGet('asmeMusicLeads')||'[]');
- const rows=[['Type','Name','Phone','Email','Details','Created'],...leads.map(x=>[x.type,x.name,x.phone,x.email,x.details,x.created])];
- const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='asme-music-enquiries.csv';a.click();URL.revokeObjectURL(a.href);
 }
 </script>
 </body>
