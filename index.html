@@ -378,6 +378,8 @@ const WHATSAPP_NUMBER = "";
 const APPS_SCRIPT_OTP_URL = "https://script.google.com/macros/s/AKfycbzPYFLML9IAEb3HkVbs9jvOvSoxeKbcFaP0is6AL1HyOD_fEyoCo2bscAIfkySDGJ9sXw/exec";
 const SESSION_STORAGE_KEY = "asmeMusicSessionV1";
 const UI_LANG_STORAGE_KEY = "asmeMusicUiLang";
+const MIN_SONG_SEC = 120; // 2 minutes
+const MAX_SONG_SEC = 900; // 15 minutes
 
 const I18N = {
  pa: {
@@ -695,7 +697,7 @@ function openLoginModal(){
  $('loginEmailInput').focus();
 }
 
-// Strict non-song & shorts filtering (blocks anything <= 35s including 30s shorts)
+// Strict non-song & shorts filtering (only 2 min to 15 min songs)
 const NON_SONG_WORDS = [
  '#shorts','#short','shorts','short video','reel','reels','whatsapp status','wa status',
  'status','ringtone','teaser','trailer','dialogue','interview','podcast','vlog','vlogs',
@@ -719,13 +721,19 @@ function hasBlockedToken(text){
   return new RegExp('(?:^|\\s)' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\s|$)', 'i').test(norm);
  });
 }
+function isValidDuration(dur){
+ return Number.isFinite(dur) && dur >= MIN_SONG_SEC && dur <= MAX_SONG_SEC;
+}
 function isValidSong(v, isSearchMode = false){
  const title = (v.snippet?.title || '').trim();
  const desc = String(v.snippet?.description || '').slice(0, 240);
  const tags = (v.snippet?.tags || []).join(' ');
  const dur = parseDurationSec(v.contentDetails?.duration);
 
- if(dur > 0 && (dur < 35 || dur > 1800)) return false;
+ // Only songs between 2 minutes (120s) and 15 minutes (900s)
+ if(!isValidDuration(dur)) return false;
+
+ // Block shorts / status / ringtone / teaser / trailer / vlog / reaction
  if(hasBlockedToken(title) || desc.toLowerCase().includes('#shorts')) return false;
  if(!isSearchMode && hasBlockedToken(tags)) return false;
 
@@ -740,8 +748,8 @@ function getFilterSignature(){
  const la = ($('language') && $('language').value) || 'all';
  return st + '__' + co + '__' + la;
 }
-function cacheKey(){return 'asmeMusicCacheV4_' + getFilterSignature();}
-function searchCacheKey(q){return 'asmeMusicSearchV3_' + getFilterSignature() + '_' + q.toLowerCase();}
+function cacheKey(){return 'asmeMusicCacheV5_' + getFilterSignature();}
+function searchCacheKey(q){return 'asmeMusicSearchV4_' + getFilterSignature() + '_' + q.toLowerCase();}
 
 function readSearchCache(q){
  try{
@@ -770,12 +778,12 @@ function writeCache(payload){
 
 function applyFeedData(data,fromCache){
  const rawAll = data.all || [];
- const all = rawAll.filter(s => !hasBlockedToken(s.title) && (!s.durationSec || s.durationSec >= 35));
+ const all = rawAll.filter(s => !hasBlockedToken(s.title) && isValidDuration(Number(s.durationSec)));
  songs = all;
  window.latestSongs = ((data.latestSongs && data.latestSongs.length) ? data.latestSongs : all)
-  .filter(s => !hasBlockedToken(s.title) && (!s.durationSec || s.durationSec >= 35));
+  .filter(s => !hasBlockedToken(s.title) && isValidDuration(Number(s.durationSec)));
  window.topSongs = ((data.topSongs && data.topSongs.length) ? data.topSongs : all)
-  .filter(s => !hasBlockedToken(s.title) && (!s.durationSec || s.durationSec >= 35));
+  .filter(s => !hasBlockedToken(s.title) && isValidDuration(Number(s.durationSec)));
  render();
  const timeStr=new Date(data.ts||Date.now()).toLocaleTimeString();
  $('updated').textContent=fromCache
@@ -834,7 +842,16 @@ async function fetchFeed(forceRefresh=false){
   const regionCode = co === 'GLOBAL' ? '' : co;
   const q = buildFeedQuery();
 
-  const baseParams={ part:'snippet', type:'video', videoCategoryId:'10', regionCode, relevanceLanguage: audioLang, maxResults:'25', q };
+  const baseParams={
+   part:'snippet',
+   type:'video',
+   videoCategoryId:'10',
+   topicId:'/m/04rlf',
+   regionCode,
+   relevanceLanguage: audioLang,
+   maxResults:'25',
+   q
+  };
   const [latestRes, topLatestRes]=await Promise.all([
    yt('search',{...baseParams,order:'date'}),
    yt('search',{...baseParams,order:'viewCount'})
@@ -854,7 +871,7 @@ async function fetchFeed(forceRefresh=false){
    date:v.snippet.publishedAt, views:Number((v.statistics&&v.statistics.viewCount)||0),
    durationSec:parseDurationSec(v.contentDetails?.duration)
   }));
-  if(!valid.length)throw new Error('No full songs matched after filtering Shorts. Click Refresh.');
+  if(!valid.length)throw new Error('No full songs (2-15 min) matched after filtering. Click Refresh.');
 
   const latestIds=new Set((latestRes.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean));
   const latestSongs=[...valid].filter(x=>latestIds.has(x.id)).sort((a,b)=>new Date(b.date)-new Date(a.date));
@@ -882,7 +899,7 @@ function getLocalMatches(q){
  const seen=new Set();
  const unique=pool.filter(s=>{
   if(!s||!s.id||seen.has(s.id))return false;
-  if(hasBlockedToken(s.title) || (s.durationSec && s.durationSec < 35))return false;
+  if(hasBlockedToken(s.title) || !isValidDuration(Number(s.durationSec)))return false;
   seen.add(s.id); return true;
  });
  if(!lower)return unique;
@@ -895,7 +912,7 @@ async function performSearch(rawQuery){
  if(!q){ searchResults=[]; render(); return; }
 
  const localMatches=getLocalMatches(q);
- const cachedSearch=(readSearchCache(q) || []).filter(s=>!hasBlockedToken(s.title) && (!s.durationSec || s.durationSec >= 35));
+ const cachedSearch=(readSearchCache(q) || []).filter(s=>!hasBlockedToken(s.title) && isValidDuration(Number(s.durationSec)));
 
  if(!apiKey){
   const merged=new Map();
@@ -919,7 +936,16 @@ async function performSearch(rawQuery){
   else if(st !== 'all' && STATE_CONFIG[st] && STATE_CONFIG[st].defaultLang && !q.toLowerCase().includes(STATE_CONFIG[st].defaultLang.toLowerCase())) queryParts.push(STATE_CONFIG[st].defaultLang);
   queryParts.push('song -shorts -status -ringtone -teaser -trailer');
 
-  const res = await yt('search',{ part:'snippet', type:'video', videoCategoryId:'10', regionCode, relevanceLanguage:audioLang, maxResults:'25', q:queryParts.join(' ') });
+  const res = await yt('search',{
+   part:'snippet',
+   type:'video',
+   videoCategoryId:'10',
+   topicId:'/m/04rlf',
+   regionCode,
+   relevanceLanguage:audioLang,
+   maxResults:'25',
+   q:queryParts.join(' ')
+  });
   const ids=[...new Set((res.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean))];
   let fetched=[];
   if(ids.length){
