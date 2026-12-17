@@ -34,7 +34,7 @@ button.secondary{background:var(--panel2);border:1px solid #ffffff18;color:var(-
 .menu-item:hover{border-color:#ff4d7877;background:#222236}
 .menu-divider{height:1px;background:#ffffff14;margin:4px 0}
 
-main{max-width:1200px;margin:auto;padding:24px 22px 175px}
+main{max-width:1200px;margin:auto;padding:24px 22px 185px}
 .hero{border-radius:24px;padding:30px;background:linear-gradient(115deg,#35204c,#19223c 60%,#20203a);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;overflow:hidden}
 .hero h1{font-size:clamp(32px,5vw,58px);line-height:1.06;margin:10px 0}
 .hero p{color:#ded9ed;max-width:560px}
@@ -57,7 +57,7 @@ main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .song:hover{transform:translateY(-3px);border-color:#ff4d7866}
 .song.playing{border-color:#ff4d78;box-shadow:0 0 24px #ff4d7833}
 
-/* Musical Effect Cover (replaces YouTube thumbnails) */
+/* Musical Effect Cover */
 .fx-cover{position:relative;width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;background:linear-gradient(135deg,#2a1647,#111d3a)}
 .fx-cover::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,#ff4d7844 0,transparent 60%);animation:fxPulse 3.6s ease-in-out infinite}
 .fx-cover .note-badge{position:absolute;top:8px;right:10px;font-size:15px;opacity:.85;z-index:2;filter:drop-shadow(0 2px 6px #000a)}
@@ -102,6 +102,7 @@ main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .donate-banner{background:linear-gradient(120deg,#29193b,#182038 65%,#221c33);border:1px solid #ff91ae44;border-radius:20px;padding:22px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;margin-top:24px}
 .donate-qr-box{background:var(--panel);border:1px solid #ffffff1a;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .donate-qr-box img{width:200px;height:200px;object-fit:contain;border-radius:12px;background:#0f0f1a;padding:6px}
+
 .player{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#11111df5;border-top:1px solid #ffffff20;backdrop-filter:blur(15px);padding:10px 18px}
 .player-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
 .now{display:flex;align-items:center;gap:12px;min-width:0}
@@ -120,7 +121,12 @@ main{max-width:1200px;margin:auto;padding:24px 22px 175px}
 .seek-bar-row{grid-column:1 / -1;display:flex;align-items:center;gap:10px}
 .time-txt{font-size:12px;color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
 input[type="range"]#seekLine{flex:1;height:6px;accent-color:var(--accent);background:#ffffff24;border-radius:999px;cursor:pointer;padding:0;border:0}
-#ytHost iframe{width:0;height:0;border:0;position:absolute;pointer-events:none}
+
+/* Audio / Video Host (Hidden in Audio Mode, Visible Floating Box in Video Mode) */
+#ytHost{position:fixed;right:18px;bottom:112px;width:0;height:0;opacity:0;pointer-events:none;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px #000c;border:1px solid #ffffff26;background:#0b0b12;z-index:12;transition:width .25s ease,height .25s ease,opacity .2s ease}
+#ytHost.video-mode{width:min(340px,calc(100vw - 32px));height:192px;opacity:1;pointer-events:auto}
+#ytHost iframe{width:100%;height:100%;border:0;display:block}
+
 dialog{background:#171725;color:var(--text);border:1px solid #ffffff25;border-radius:18px;max-width:520px;width:calc(100% - 30px);padding:24px}
 dialog::backdrop{background:#000b}
 .dialog-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
@@ -131,13 +137,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   .hero-art{display:none}
   .nav{padding:13px 16px}
   .menu-panel{right:14px;top:64px}
-  main{padding:18px 15px 180px}
+  main{padding:18px 15px 185px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .song-info{padding:9px}
   .player-inner{grid-template-columns:1fr}
   .player-actions{justify-content:space-between}
   .player-actions button{padding:8px 10px}
   .player-actions .label{display:none}
+  #ytHost.video-mode{right:14px;bottom:145px;width:min(300px,calc(100vw - 28px));height:170px}
 }
 </style>
 </head>
@@ -243,6 +250,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <footer id="footerText">ASME Music 🎵 · ਮਿਊਜ਼ਿਕ YouTube ਪਲੇਅਰ ਰਾਹੀਂ ਚਲਾਇਆ ਜਾਂਦਾ ਹੈ। Donate ਕਰਨਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਪਣੀ ਮਰਜ਼ੀ 'ਤੇ ਹੈ, ਕੋਈ ਰਿਕੁਆਇਰਮੈਂਟ ਨਹੀਂ ਹੈ।</footer>
 </main>
 
+<div id="ytHost"></div>
+
 <div class="player"><div class="player-inner">
  <div class="now"><div id="nowFx" class="now-fx" aria-hidden="true"></div><div class="now-text"><b id="nowTitle">ਕੋਈ ਗਾਣਾ ਨਹੀਂ ਚੱਲ ਰਿਹਾ</b><small id="nowArtist">ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ ਗਾਣਾ ਚੁਣੋ</small></div></div>
  <div class="player-actions">
@@ -251,6 +260,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <button class="play" id="playBtn" title="Play / Pause">▶</button>
   <button class="secondary" id="fwd10Btn" title="Forward 10 seconds">+10s</button>
   <button class="secondary" id="nextBtn" title="Next song">⏭</button>
+  <button class="secondary" id="mediaModeBtn" title="Switch Audio / Video mode">🎵 Audio</button>
   <button class="secondary label" id="autoBtn">ਆਟੋ: ਚਾਲੂ</button>
  </div>
  <div class="seek-bar-row">
@@ -259,8 +269,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <span id="durTimeLbl" class="time-txt">00:00</span>
  </div>
 </div></div>
-
-<div id="ytHost"></div>
 
 <dialog id="loginDialog">
  <h2 id="loginDialogTitle" style="margin-top:0">ਈਮੇਲ ਅਤੇ OTP ਨਾਲ ਲੌਗਇਨ</h2>
@@ -304,8 +312,11 @@ const ADMIN_EMAIL = "armaaneditormks@gmail.com";
 const APPS_SCRIPT_OTP_URL = "https://script.google.com/macros/s/AKfycbzPYFLML9IAEb3HkVbs9jvOvSoxeKbcFaP0is6AL1HyOD_fEyoCo2bscAIfkySDGJ9sXw/exec";
 const SESSION_STORAGE_KEY = "asmeMusicSessionV1";
 const UI_LANG_STORAGE_KEY = "asmeMusicUiLang";
-const MIN_SONG_SEC = 120; // 2 minutes
-const MAX_SONG_SEC = 900; // 15 minutes
+const MEDIA_MODE_STORAGE_KEY = "asmeMusicMediaMode";
+
+// Strict song duration: 2:15 (135s) to 7:00 (420s)
+const MIN_SONG_SEC = 135;
+const MAX_SONG_SEC = 420;
 
 const I18N = {
  pa: {
@@ -386,6 +397,7 @@ function safeStorageRemove(key){
 }
 
 let uiLang = (safeStorageGet(UI_LANG_STORAGE_KEY) === 'en') ? 'en' : 'pa';
+let mediaMode = (safeStorageGet(MEDIA_MODE_STORAGE_KEY) === 'video') ? 'video' : 'audio';
 
 function loadSavedSession(){
  try{
@@ -415,6 +427,17 @@ window.latestSongs = [];
 window.topSongs = [];
 const CACHE_TTL=6*60*60*1000;
 const $=id=>document.getElementById(id);
+
+function syncMediaModeUI(){
+ const isVideo = mediaMode === 'video';
+ $('mediaModeBtn').textContent = isVideo ? '🎬 Video' : '🎵 Audio';
+ $('ytHost').classList.toggle('video-mode', isVideo && Boolean(currentPlayingId));
+}
+function setMediaMode(mode){
+ mediaMode = (mode === 'video') ? 'video' : 'audio';
+ safeStorageSet(MEDIA_MODE_STORAGE_KEY, mediaMode);
+ syncMediaModeUI();
+}
 
 function closeMenu(){
  $('menuPanel').classList.remove('open');
@@ -465,6 +488,7 @@ function applyUiLanguage(lang){
    $('nowArtist').textContent = t.nowArtistIdle;
   }
   $('autoBtn').textContent = (uiLang === 'pa' ? 'ਆਟੋ: ' : 'Auto: ') + (autoPlay ? (uiLang === 'pa' ? 'ਚਾਲੂ' : 'ON') : (uiLang === 'pa' ? 'ਬੰਦ' : 'OFF'));
+  syncMediaModeUI();
 
   syncAuthUI();
   render();
@@ -582,11 +606,19 @@ function openLoginModal(){
  $('loginEmailInput').focus();
 }
 
-// Strict non-song & shorts filtering (only 2 min to 15 min songs)
-const NON_SONG_WORDS = [
+// Strict Original / Official Song Filter (2:15 to 7:00 min, blocking covers/remixes/reels/copy channels)
+const BLOCKED_WORDS = [
  '#shorts','#short','shorts','short video','reel','reels','whatsapp status','wa status',
  'status','ringtone','teaser','trailer','dialogue','interview','podcast','vlog','vlogs',
- 'reaction','behind the scenes','bts','making of','tutorial','lesson','prank','meme','memes'
+ 'reaction','behind the scenes','bts','making of','tutorial','lesson','prank','meme','memes',
+ 'cover','covered','remix','remixed','recreation','recreated','dj','slowed','reverb','8d','bass boosted',
+ 'lyrics','lyric','karaoke','instrumental','mashup','medley','tribute','fan made','fanmade','dance','clip','clips'
+];
+const BLOCKED_CHANNEL_WORDS = [
+ 'status','reel','reels','shorts','edit','edits','editz','fan','lover','clips','lyric','lyrics','dj','mix','tribute','vlog'
+];
+const OFFICIAL_BOOST_WORDS = [
+ 'official music video','official video','official audio','provided to youtube','topic','official song','full video'
 ];
 
 function parseDurationSec(iso){
@@ -601,22 +633,34 @@ function fmtSec(sec){
 }
 function hasBlockedToken(text){
  const norm = ' ' + String(text || '').toLowerCase().replace(/[^a-z0-9#\u0a00-\u0a7f]+/g, ' ') + ' ';
- return NON_SONG_WORDS.some(w => {
+ return BLOCKED_WORDS.some(w => {
   if(w.startsWith('#')) return norm.includes(' ' + w.slice(1) + ' ') || String(text || '').toLowerCase().includes(w);
   return new RegExp('(?:^|\\s)' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\s|$)', 'i').test(norm);
  });
 }
+function hasBlockedChannel(channelName){
+ const norm = ' ' + String(channelName || '').toLowerCase().replace(/[^a-z0-9\u0a00-\u0a7f]+/g, ' ') + ' ';
+ return BLOCKED_CHANNEL_WORDS.some(w => new RegExp('(?:^|\\s)' + w + '(?:\\s|$)', 'i').test(norm));
+}
 function isValidDuration(dur){
  return Number.isFinite(dur) && dur >= MIN_SONG_SEC && dur <= MAX_SONG_SEC;
 }
+function officialScore(v){
+ const hay = ((v.snippet?.title || '') + ' ' + (v.snippet?.channelTitle || '') + ' ' + String(v.snippet?.description || '').slice(0, 260)).toLowerCase();
+ let score = 0;
+ OFFICIAL_BOOST_WORDS.forEach(w => { if(hay.includes(w)) score += 2; });
+ if(String(v.snippet?.channelTitle || '').includes(' - Topic')) score += 3;
+ return score;
+}
 function isValidSong(v, isSearchMode = false){
  const title = (v.snippet?.title || '').trim();
- const desc = String(v.snippet?.description || '').slice(0, 240);
+ const channel = (v.snippet?.channelTitle || '').trim();
+ const desc = String(v.snippet?.description || '').slice(0, 260).toLowerCase();
  const tags = (v.snippet?.tags || []).join(' ');
  const dur = parseDurationSec(v.contentDetails?.duration);
 
  if(!isValidDuration(dur)) return false;
- if(hasBlockedToken(title) || desc.toLowerCase().includes('#shorts')) return false;
+ if(hasBlockedToken(title) || hasBlockedChannel(channel) || desc.includes('#shorts')) return false;
  if(!isSearchMode && hasBlockedToken(tags)) return false;
 
  return true;
@@ -629,8 +673,8 @@ function getFilterSignature(){
  const la = ($('language') && $('language').value) || 'all';
  return co + '__' + la;
 }
-function cacheKey(){return 'asmeMusicCacheV5_' + getFilterSignature();}
-function searchCacheKey(q){return 'asmeMusicSearchV4_' + getFilterSignature() + '_' + q.toLowerCase();}
+function cacheKey(){return 'asmeMusicCacheV6_' + getFilterSignature();}
+function searchCacheKey(q){return 'asmeMusicSearchV5_' + getFilterSignature() + '_' + q.toLowerCase();}
 
 function readSearchCache(q){
  try{
@@ -659,12 +703,12 @@ function writeCache(payload){
 
 function applyFeedData(data,fromCache){
  const rawAll = data.all || [];
- const all = rawAll.filter(s => !hasBlockedToken(s.title) && isValidDuration(Number(s.durationSec)));
+ const all = rawAll.filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec)));
  songs = all;
  window.latestSongs = ((data.latestSongs && data.latestSongs.length) ? data.latestSongs : all)
-  .filter(s => !hasBlockedToken(s.title) && isValidDuration(Number(s.durationSec)));
+  .filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec)));
  window.topSongs = ((data.topSongs && data.topSongs.length) ? data.topSongs : all)
-  .filter(s => !hasBlockedToken(s.title) && isValidDuration(Number(s.durationSec)));
+  .filter(s => !hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec)));
  render();
  const timeStr=new Date(data.ts||Date.now()).toLocaleTimeString();
  $('updated').textContent=fromCache
@@ -687,14 +731,14 @@ function buildFeedQuery(){
  const co = ($('countryFilter') && $('countryFilter').value) || 'IN';
  const la = ($('language') && $('language').value) || 'all';
  const parts = [];
- if(la !== 'all') parts.push(la + ' song');
+ if(la !== 'all') parts.push(la + ' official song');
  if(!parts.length){
-  if(co === 'KR') parts.push('K-pop Korean song');
-  else if(co === 'CN') parts.push('Chinese song');
-  else if(co === 'US' || co === 'GB' || co === 'CA') parts.push('top English songs');
-  else parts.push('popular songs official music video');
+  if(co === 'KR') parts.push('K-pop Korean official music video');
+  else if(co === 'CN') parts.push('Chinese official music video');
+  else if(co === 'US' || co === 'GB' || co === 'CA') parts.push('official music video song');
+  else parts.push('official music video song');
  }
- parts.push('-shorts -status -ringtone -teaser -trailer');
+ parts.push('-cover -remix -dj -slowed -lyrics -status -shorts -teaser -trailer -dance');
  return parts.join(' ');
 }
 
@@ -747,14 +791,17 @@ async function fetchFeed(forceRefresh=false){
   const valid=items.filter(v=>isValidSong(v,false)).map(v=>({
    id:v.id, title:v.snippet.title, channel:v.snippet.channelTitle,
    date:v.snippet.publishedAt, views:Number((v.statistics&&v.statistics.viewCount)||0),
-   durationSec:parseDurationSec(v.contentDetails?.duration)
+   durationSec:parseDurationSec(v.contentDetails?.duration),
+   offScore:officialScore(v)
   }));
-  if(!valid.length)throw new Error('No full songs (2-15 min) matched after filtering. Click Refresh.');
+  if(!valid.length)throw new Error('No full songs (2:15 - 7:00 min) matched after filtering. Click Refresh.');
 
   const latestIds=new Set((latestRes.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean));
-  const latestSongs=[...valid].filter(x=>latestIds.has(x.id)).sort((a,b)=>new Date(b.date)-new Date(a.date));
-  const finalLatest=latestSongs.length>=8?latestSongs:[...valid].sort((a,b)=>new Date(b.date)-new Date(a.date));
-  const topSongs=[...valid].sort((a,b)=>b.views-a.views);
+  const latestSongs=[...valid]
+   .filter(x=>latestIds.has(x.id))
+   .sort((a,b)=>(b.offScore - a.offScore) || (new Date(b.date) - new Date(a.date)));
+  const finalLatest=latestSongs.length>=8?latestSongs:[...valid].sort((a,b)=>(b.offScore - a.offScore) || (new Date(b.date) - new Date(a.date)));
+  const topSongs=[...valid].sort((a,b)=>(b.views - a.views) || (b.offScore - a.offScore));
 
   const payload={all:valid,latestSongs:finalLatest,topSongs,ts:Date.now()};
   writeCache(payload);
@@ -777,7 +824,7 @@ function getLocalMatches(q){
  const seen=new Set();
  const unique=pool.filter(s=>{
   if(!s||!s.id||seen.has(s.id))return false;
-  if(hasBlockedToken(s.title) || !isValidDuration(Number(s.durationSec)))return false;
+  if(hasBlockedToken(s.title) || hasBlockedChannel(s.channel) || !isValidDuration(Number(s.durationSec)))return false;
   seen.add(s.id); return true;
  });
  if(!lower)return unique;
@@ -790,7 +837,7 @@ async function performSearch(rawQuery){
  if(!q){ searchResults=[]; render(); return; }
 
  const localMatches=getLocalMatches(q);
- const cachedSearch=(readSearchCache(q) || []).filter(s=>!hasBlockedToken(s.title) && isValidDuration(Number(s.durationSec)));
+ const cachedSearch=(readSearchCache(q) || []).filter(s=>!hasBlockedToken(s.title) && !hasBlockedChannel(s.channel) && isValidDuration(Number(s.durationSec)));
 
  if(!apiKey){
   const merged=new Map();
@@ -810,7 +857,7 @@ async function performSearch(rawQuery){
  try{
   const queryParts = [q];
   if(la !== 'all' && !q.toLowerCase().includes(la.toLowerCase())) queryParts.push(la);
-  queryParts.push('song -shorts -status -ringtone -teaser -trailer');
+  queryParts.push('official song -cover -remix -dj -slowed -lyrics -status -shorts -teaser -trailer -dance');
 
   const res = await yt('search',{
    part:'snippet',
@@ -831,11 +878,13 @@ async function performSearch(rawQuery){
     const det=await yt('videos',{part:'snippet,statistics,contentDetails',id:chunk.join(',')});
     details.push(...(det.items||[]));
    }
-   fetched=details.filter(v=>isValidSong(v,true)).map(v=>({
-    id:v.id, title:v.snippet.title, channel:v.snippet.channelTitle,
-    date:v.snippet.publishedAt, views:Number((v.statistics&&v.statistics.viewCount)||0),
-    durationSec:parseDurationSec(v.contentDetails?.duration)
-   }));
+   fetched=details.filter(v=>isValidSong(v,true))
+    .sort((a,b)=>officialScore(b) - officialScore(a))
+    .map(v=>({
+     id:v.id, title:v.snippet.title, channel:v.snippet.channelTitle,
+     date:v.snippet.publishedAt, views:Number((v.statistics&&v.statistics.viewCount)||0),
+     durationSec:parseDurationSec(v.contentDetails?.duration)
+    }));
   }
 
   const combinedMap=new Map();
@@ -929,6 +978,7 @@ function loadCurrent(start){
  const s=queue[current];if(!s)return;
  currentPlayingId = s.id;
  syncPlayingCardHighlight();
+ syncMediaModeUI();
  $('nowTitle').textContent=s.title;$('nowArtist').textContent=s.channel;
  $('nowFx').classList.toggle('active', !!start);
  $('seekLine').value=0;$('curTimeLbl').textContent='00:00';$('durTimeLbl').textContent='00:00';
@@ -936,7 +986,7 @@ function loadCurrent(start){
   const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
   window.onYouTubeIframeAPIReady=()=>{
    player=new YT.Player('ytHost',{
-    height:'0',width:'0',videoId:s.id,
+    height:'100%',width:'100%',videoId:s.id,
     playerVars:{autoplay:start?1:0,playsinline:1,rel:0},
     events:{
      onReady:e=>{ready=true;if(start)e.target.playVideo();startSeekTracker();},
@@ -1062,6 +1112,9 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
 $('nextBtn').onclick=next;$('prevBtn').onclick=prev;
 $('back10Btn').onclick=()=>seekBy(-10);
 $('fwd10Btn').onclick=()=>seekBy(10);
+$('mediaModeBtn').onclick=()=>{
+ setMediaMode(mediaMode === 'video' ? 'audio' : 'video');
+};
 $('playBtn').onclick=()=>{if(!player){$('startBtn').click();return;}if(player.getPlayerState()===1){player.pauseVideo();$('playBtn').textContent='▶';$('nowFx').classList.remove('active');}else{player.playVideo();$('playBtn').textContent='Ⅱ';$('nowFx').classList.add('active');}};
 $('autoBtn').onclick=()=>{autoPlay=!autoPlay;$('autoBtn').textContent=(uiLang==='pa'?'ਆਟੋ: ':'Auto: ')+(autoPlay?(uiLang==='pa'?'ਚਾਲੂ':'ON'):(uiLang==='pa'?'ਬੰਦ':'OFF'))};
 $('seekLine').addEventListener('input',()=>{ isScrubbing=true; $('curTimeLbl').textContent=fmtSec(Number($('seekLine').value)); });
